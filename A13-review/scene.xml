@@ -1,0 +1,175 @@
+<mujoco model="SophiRobot P03-R A13_printing">
+  <compiler angle="radian"/>
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81" cone="elliptic" impratio="10" iterations="40"/>
+  <!-- Gravity-compensated robot, approximate inertia and collision shapes. -->
+  <default><geom solref=".006 1" solimp=".95 .99 .001" rgba=".84 .88 .95 1"/></default>
+  <worldbody>
+    <camera name="head_camera" pos="0.111 0 1.785" xyaxes="0 -1 0 .92 0 .37" fovy="78"/>
+    <geom name="mobile" type="box" euler="0 0 0" size="0.3625 0.3125 0.097" pos="0 0 0.158" rgba="0.9529411764705882 0.9647058823529412 0.984313725490196 1"/>
+<geom name="bumper" type="box" euler="0 0 0" size="0.3825 0.328 0.0425" pos="0 0 0.099" rgba="0.09411764705882353 0.1450980392156863 0.21176470588235294 1"/>
+<geom name="mast" type="box" euler="0 0 0" size="0.0975 0.147 0.6985" pos="-0.042 0 0.9535" rgba="0.09411764705882353 0.1450980392156863 0.21176470588235294 1"/>
+<geom name="chest" type="box" euler="0 0 0" size="0.1005 0.15 0.174" pos="0.03 0 1.487" rgba="0.9529411764705882 0.9647058823529412 0.984313725490196 1"/>
+<geom name="vision" type="box" euler="0 0 0" size="0.0805 0.1305 0.058" pos="0 0 1.785" rgba="0.9529411764705882 0.9647058823529412 0.984313725490196 1"/>
+<geom name="gantry" type="box" euler="0 0 0" size="0.027 0.515 0.022" pos="-0.102 0 1.967" rgba="0.6823529411764706 0.7294117647058823 0.792156862745098 1"/>
+<geom name="camera-1" type="box" euler="0 0 0" size="0.059 0.0725 0.034" pos="-0.083 -0.449 1.9" rgba="0.09411764705882353 0.1450980392156863 0.21176470588235294 1"/>
+<geom name="camera1" type="box" euler="0 0 0" size="0.059 0.0725 0.034" pos="-0.083 0.449 1.9" rgba="0.09411764705882353 0.1450980392156863 0.21176470588235294 1"/>
+<geom name="computer" type="box" euler="0 0 0" size="0.1125 0.06 0.138" pos="-0.07 0.221 0.495" rgba="0.6823529411764706 0.7294117647058823 0.792156862745098 1"/>
+    <geom name="floor" type="plane" size="3 3 .05" rgba=".92 .94 .97 1"/><geom name="table" type="box" euler="0 0 0" size="0.215 0.75 0.025" pos="0.52 0 0.672" rgba="0.9529411764705882 0.9647058823529412 0.984313725490196 1"/>
+<geom name="leg-1" type="box" euler="0 0 0" size="0.0405 0.033 0.3235" pos="0.54 -0.692 0.3235" rgba="0.6823529411764706 0.7294117647058823 0.792156862745098 1"/>
+<geom name="leg1" type="box" euler="0 0 0" size="0.0405 0.033 0.3235" pos="0.54 0.692 0.3235" rgba="0.6823529411764706 0.7294117647058823 0.792156862745098 1"/>
+<geom name="printer_base" type="box" euler="0 0 0" size="0.138 0.1455 0.031" pos="0.63 0.423 0.728" rgba="0.15294117647058825 0.19607843137254902 0.2627450980392157 1"/>
+<geom name="printer_back" type="box" euler="0 0 0" size="0.008 0.1455 0.195" pos="0.759 0.423 0.951" rgba="0.8509803921568627 0.8862745098039215 0.9294117647058824 1"/>
+<geom name="printer_top" type="box" euler="0 0 0" size="0.138 0.1455 0.014" pos="0.63 0.423 1.155" rgba="0.15294117647058825 0.19607843137254902 0.2627450980392157 1"/>
+<geom name="printer_strut-1" type="box" euler="0 0 0" size="0.007 0.007 0.195" pos="0.505 0.287 0.951" rgba="0.15294117647058825 0.19607843137254902 0.2627450980392157 1"/>
+<geom name="printer_wall-1" type="box" euler="0 0 0" size="0.1245 0.0065 0.195" pos="0.631 0.284 0.951" rgba="0.8509803921568627 0.8862745098039215 0.9294117647058824 1"/>
+<geom name="bed_pin-1" type="box" euler="0 0 0" size="0.003 0.0095 0.0065" pos="0.721 0.36 0.941" rgba="0.6196078431372549 0.6823529411764706 0.7372549019607844 1"/>
+<geom name="bed_rail-1" type="box" euler="0 0 0" size="0.101 0.0065 0.006" pos="0.64 0.341 0.929" rgba="0.15294117647058825 0.19607843137254902 0.2627450980392157 1"/>
+<geom name="printer_strut1" type="box" euler="0 0 0" size="0.007 0.007 0.195" pos="0.505 0.559 0.951" rgba="0.15294117647058825 0.19607843137254902 0.2627450980392157 1"/>
+<geom name="printer_wall1" type="box" euler="0 0 0" size="0.1245 0.0065 0.195" pos="0.631 0.562 0.951" rgba="0.8509803921568627 0.8862745098039215 0.9294117647058824 1"/>
+<geom name="bed_pin1" type="box" euler="0 0 0" size="0.003 0.0095 0.0065" pos="0.721 0.486 0.941" rgba="0.6196078431372549 0.6823529411764706 0.7372549019607844 1"/>
+<geom name="bed_rail1" type="box" euler="0 0 0" size="0.101 0.0065 0.006" pos="0.64 0.505 0.929" rgba="0.15294117647058825 0.19607843137254902 0.2627450980392157 1"/>
+<geom name="hotbed" type="box" euler="0 0 0" size="0.089 0.101 0.005" pos="0.626 0.423 0.933" rgba="0.15294117647058825 0.19607843137254902 0.2627450980392157 1"/>
+<geom name="print_head" type="box" euler="0 0 0" size="0.0325 0.0325 0.036" pos="0.683 0.361 1.102" rgba="0.15294117647058825 0.19607843137254902 0.2627450980392157 1"/>
+<geom name="finished_stand" type="box" euler="0 0 -0.86" size="0.081 0.1035 0.006" pos="0.4694205589662098 -0.027120524481375738 0.822" rgba="0.6196078431372549 0.6823529411764706 0.7372549019607844 1"/>
+<geom name="blank_stand" type="box" euler="0 0 -0.51" size="0.082 0.0315 0.006" pos="0.5418746403486785 0.16681232559599726 0.802" rgba="0.8509803921568627 0.8862745098039215 0.9294117647058824 1"/>
+<geom name="blank_stand_guide-1" type="box" euler="0 0 -0.51" size="0.077 0.005 0.024" pos="0.5374810451267323 0.15895762502718552 0.829" rgba="0.21176470588235294 0.4823529411764706 0.9529411764705882 1"/>
+<geom name="blank_stand_leg-1" type="box" euler="0 0 -0.51" size="0.008 0.0275 0.0495" pos="0.48514624735170464 0.19854384664338626 0.7465" rgba="0.15294117647058825 0.19607843137254902 0.2627450980392157 1"/>
+<geom name="finished_stand_leg-1" type="box" euler="0 0 -0.86" size="0.008 0.083 0.0595" pos="0.42896943594003856 0.019865714418131432 0.7565" rgba="0.15294117647058825 0.19607843137254902 0.2627450980392157 1"/>
+<geom name="blank_stand_guide1" type="box" euler="0 0 -0.51" size="0.077 0.005 0.024" pos="0.5462682355706246 0.174667026164809 0.829" rgba="0.21176470588235294 0.4823529411764706 0.9529411764705882 1"/>
+<geom name="blank_stand_leg1" type="box" euler="0 0 -0.51" size="0.008 0.0275 0.0495" pos="0.5986030333456523 0.1350808045486083 0.7465" rgba="0.15294117647058825 0.19607843137254902 0.2627450980392157 1"/>
+<geom name="finished_stand_leg1" type="box" euler="0 0 -0.86" size="0.008 0.083 0.0595" pos="0.509871681992381 -0.07410676338088291 0.7565" rgba="0.15294117647058825 0.19607843137254902 0.2627450980392157 1"/>
+<geom name="ams_base" type="box" euler="0 0 0" size="0.075 0.044 0.01" pos="0.416 -0.504 0.707" rgba="0.15294117647058825 0.19607843137254902 0.2627450980392157 1"/>
+<geom name="ams_base_roller-1" type="box" euler="0 0 0" size="0.009 0.036 0.009" pos="0.368 -0.504 0.725" rgba="0.6196078431372549 0.6823529411764706 0.7372549019607844 1"/>
+<geom name="ams_base_roller1" type="box" euler="0 0 0" size="0.009 0.036 0.009" pos="0.464 -0.504 0.725" rgba="0.6196078431372549 0.6823529411764706 0.7372549019607844 1"/>
+<geom name="spent_stand" type="box" euler="0 0 0" size="0.075 0.044 0.01" pos="0.39 -0.193 0.707" rgba="0.8509803921568627 0.8862745098039215 0.9294117647058824 1"/>
+<geom name="spent_stand_roller-1" type="box" euler="0 0 0" size="0.009 0.036 0.009" pos="0.342 -0.193 0.725" rgba="0.6196078431372549 0.6823529411764706 0.7372549019607844 1"/>
+<geom name="spent_stand_roller1" type="box" euler="0 0 0" size="0.009 0.036 0.009" pos="0.438 -0.193 0.725" rgba="0.6196078431372549 0.6823529411764706 0.7372549019607844 1"/>
+<geom name="fresh_stand" type="box" euler="0 0 0" size="0.075 0.044 0.01" pos="0.39 -0.314 0.707" rgba="0.8509803921568627 0.8862745098039215 0.9294117647058824 1"/>
+<geom name="fresh_stand_roller-1" type="box" euler="0 0 0" size="0.009 0.036 0.009" pos="0.342 -0.314 0.725" rgba="0.6196078431372549 0.6823529411764706 0.7372549019607844 1"/>
+<geom name="fresh_stand_roller1" type="box" euler="0 0 0" size="0.009 0.036 0.009" pos="0.438 -0.314 0.725" rgba="0.6196078431372549 0.6823529411764706 0.7372549019607844 1"/>
+<geom name="ams_floor" type="box" euler="0 0 0" size="0.0995 0.149 0.006" pos="0.441 -0.572 0.703" rgba="0.15294117647058825 0.19607843137254902 0.2627450980392157 1"/>
+<geom name="ams_back" type="box" euler="0 0 0" size="0.006 0.149 0.083" pos="0.534 -0.572 0.792" rgba="0.15294117647058825 0.19607843137254902 0.2627450980392157 1"/>
+<geom name="ams_end-1" type="box" euler="0 0 0" size="0.0975 0.0045 0.0775" pos="0.441 -0.716 0.776" rgba="0.8509803921568627 0.8862745098039215 0.9294117647058824 1"/>
+<geom name="ams_end1" type="box" euler="0 0 0" size="0.0975 0.0045 0.0775" pos="0.441 -0.428 0.776" rgba="0.8509803921568627 0.8862745098039215 0.9294117647058824 1"/>
+<geom name="ams_front" type="box" euler="0 0 0" size="0.004 0.1455 0.038" pos="0.343 -0.572 0.747" rgba="0.15294117647058825 0.19607843137254902 0.2627450980392157 1"/>
+<geom name="half_spool" type="box" euler="0 0 0" size="0.0655 0.0325 0.069" pos="0.42 -0.629 0.787" rgba="0.9058823529411765 0.5764705882352941 0.21176470588235294 1"/>
+    
+    <body name="left_carriage" pos="-0.042 0.2 0.887" gravcomp="1">
+      <joint name="z_left" type="slide" axis="0 0 1" range="0 0.6" limited="true" armature="0"/>
+      <geom name="left_slide" type="box" size="0.097 0.013 0.12" pos="0 -0.013 0" mass="9" rgba=".1 .28 .98 1"/>
+      <body name="left_side_mount" quat="0.5 -0.5 0.5 0.5"><body name="left_base_link" pos="0 0 0" quat="1 0 0 0" gravcomp="1">
+      
+      <geom name="left_base_link" mass="1" type="box" size="0.07 0.1 0.0375" pos="0 0 0.0375"/>
+      <body name="left_link1" pos="-0.00034283 -0.00098683 0.075" quat="1 0 0 0" gravcomp="1">
+      <joint name="left_joint1" type="hinge" axis="0 0 1" range="-2.8 2.8" limited="true" armature="0.04"/>
+      <geom name="left_link1" mass="1.2" type="capsule" size="0.042" fromto="0 0 0 0.02 0.027 0.07"/>
+      <body name="left_link2" pos="0.020343 0.027236999999999997 0.07" quat="0.7071 -0.7071 0 0" gravcomp="1">
+      <joint name="left_joint2" type="hinge" axis="0 0 -1" range="-3.14 0" limited="true" armature="0.04"/>
+      <geom name="left_link2" mass="1.25" type="capsule" size="0.038" fromto="0 0 -0.026 -0.236 0 -0.026"/>
+      <body name="left_link3" pos="-0.236 0 0" quat="1 0 0 0" gravcomp="1">
+      <joint name="left_joint3" type="hinge" axis="0 0 1" range="-3.14 0" limited="true" armature="0.04"/>
+      <geom name="left_link3" mass="1.1" type="capsule" size="0.034" fromto="0 0 -0.026 0.228 -0.072746 -0.026"/>
+      <body name="left_link4" pos="0.228 -0.07274599999999999 0.0045" quat="1 0 0 0" gravcomp="1">
+      <joint name="left_joint4" type="hinge" axis="0 0 1" range="-1.79 1.69" limited="true" armature="0.04"/>
+      <geom name="left_link4" mass="0.65" type="capsule" size="0.03" fromto="0 0 -0.031 0.087 -0.048 -0.031"/>
+      <body name="left_link5" pos="0.087 -0.048 -0.03075" quat="0.7071 -0.7071 0 0" gravcomp="1">
+      <joint name="left_joint5" type="hinge" axis="0 0 1" range="-1.57 1.57" limited="true" armature="0.04"/>
+      <geom name="left_link5" mass="0.48" type="capsule" size="0.032" fromto="0 0 0 0.0365 0 0.048"/>
+      <body name="left_link6" pos="0.0365 0 0.048" quat="0.7071 0 0.7071 0" gravcomp="1">
+      <joint name="left_joint6" type="hinge" axis="0 0 1" range="-3.14 3.14" limited="true" armature="0.04"/>
+      <geom name="left_link6" mass="0.32" type="cylinder" size="0.034 0.026" pos="0 0 0.026"/>
+      <body name="left_gripper_end" pos="0 0 0.16621" quat="0 0.7071 0 0.7071" gravcomp="1">
+      
+      <geom name="left_gripper_end" mass="0.5" type="box" size="0.021 0.076 0.016" pos="-0.09 0 0"/><site name="left_tip" size=".007"/><camera name="left_wrist" pos="-0.066 0 0.048" xyaxes="0 -1 0 .59 0 1" fovy="78"/>
+      <body name="left_gripper_left" pos="-0.041939 -0.000073385 0" quat="0.5 0.5 -0.5 0.5" gravcomp="1">
+      <joint name="left_joint_left" type="slide" axis="0 0 1" range="0 0.05" limited="true" armature="0.01"/>
+      <geom name="left_gripper_left" mass="0.1" type="box" size="0.01 0.021 0.006" pos="0 -0.018 0.006" friction="1.6 .006 .0003" condim="4" priority="2"/>
+      
+    </body>
+<body name="left_gripper_right" pos="-0.041939 0.000073385 0" quat="0.5 -0.5 -0.5 -0.5" gravcomp="1">
+      <joint name="left_joint_right" type="slide" axis="0 0 1" range="0 0.05" limited="true" armature="0.01"/>
+      <geom name="left_gripper_right" mass="0.1" type="box" size="0.01 0.021 0.006" pos="0 0.018 0.006" friction="1.6 .006 .0003" condim="4" priority="2"/>
+      
+    </body>
+    </body>
+    </body>
+    </body>
+    </body>
+    </body>
+    </body>
+    </body>
+    </body></body>
+    </body>
+    <body name="right_carriage" pos="-0.042 -0.2 0.887" gravcomp="1">
+      <joint name="z_right" type="slide" axis="0 0 1" range="0 0.6" limited="true" armature="0"/>
+      <geom name="right_slide" type="box" size="0.097 0.013 0.12" pos="0 0.013 0" mass="9" rgba=".1 .28 .98 1"/>
+      <body name="right_side_mount" quat="0.5 0.5 0.5 -0.5"><body name="right_base_link" pos="0 0 0" quat="1 0 0 0" gravcomp="1">
+      
+      <geom name="right_base_link" mass="1" type="box" size="0.07 0.1 0.0375" pos="0 0 0.0375"/>
+      <body name="right_link1" pos="-0.00034283 -0.00098683 0.075" quat="1 0 0 0" gravcomp="1">
+      <joint name="right_joint1" type="hinge" axis="0 0 1" range="-2.8 2.8" limited="true" armature="0.04"/>
+      <geom name="right_link1" mass="1.2" type="capsule" size="0.042" fromto="0 0 0 0.02 0.027 0.07"/>
+      <body name="right_link2" pos="0.020343 0.027236999999999997 0.07" quat="0.7071 -0.7071 0 0" gravcomp="1">
+      <joint name="right_joint2" type="hinge" axis="0 0 -1" range="-3.14 0" limited="true" armature="0.04"/>
+      <geom name="right_link2" mass="1.25" type="capsule" size="0.038" fromto="0 0 -0.026 -0.236 0 -0.026"/>
+      <body name="right_link3" pos="-0.236 0 0" quat="1 0 0 0" gravcomp="1">
+      <joint name="right_joint3" type="hinge" axis="0 0 1" range="-3.14 0" limited="true" armature="0.04"/>
+      <geom name="right_link3" mass="1.1" type="capsule" size="0.034" fromto="0 0 -0.026 0.228 -0.072746 -0.026"/>
+      <body name="right_link4" pos="0.228 -0.07274599999999999 0.0045" quat="1 0 0 0" gravcomp="1">
+      <joint name="right_joint4" type="hinge" axis="0 0 1" range="-1.79 1.69" limited="true" armature="0.04"/>
+      <geom name="right_link4" mass="0.65" type="capsule" size="0.03" fromto="0 0 -0.031 0.087 -0.048 -0.031"/>
+      <body name="right_link5" pos="0.087 -0.048 -0.03075" quat="0.7071 -0.7071 0 0" gravcomp="1">
+      <joint name="right_joint5" type="hinge" axis="0 0 1" range="-1.57 1.57" limited="true" armature="0.04"/>
+      <geom name="right_link5" mass="0.48" type="capsule" size="0.032" fromto="0 0 0 0.0365 0 0.048"/>
+      <body name="right_link6" pos="0.0365 0 0.048" quat="0.7071 0 0.7071 0" gravcomp="1">
+      <joint name="right_joint6" type="hinge" axis="0 0 1" range="-3.14 3.14" limited="true" armature="0.04"/>
+      <geom name="right_link6" mass="0.32" type="cylinder" size="0.034 0.026" pos="0 0 0.026"/>
+      <body name="right_gripper_end" pos="0 0 0.16621" quat="0 0.7071 0 0.7071" gravcomp="1">
+      
+      <geom name="right_gripper_end" mass="0.5" type="box" size="0.021 0.076 0.016" pos="-0.09 0 0"/><site name="right_tip" size=".007"/><camera name="right_wrist" pos="-0.066 0 0.048" xyaxes="0 -1 0 .59 0 1" fovy="78"/>
+      <body name="right_gripper_left" pos="-0.041939 -0.000073385 0" quat="0.5 0.5 -0.5 0.5" gravcomp="1">
+      <joint name="right_joint_left" type="slide" axis="0 0 1" range="0 0.05" limited="true" armature="0.01"/>
+      <geom name="right_gripper_left" mass="0.1" type="box" size="0.01 0.021 0.006" pos="0 -0.018 0.006" friction="1.6 .006 .0003" condim="4" priority="2"/>
+      
+    </body>
+<body name="right_gripper_right" pos="-0.041939 0.000073385 0" quat="0.5 -0.5 -0.5 -0.5" gravcomp="1">
+      <joint name="right_joint_right" type="slide" axis="0 0 1" range="0 0.05" limited="true" armature="0.01"/>
+      <geom name="right_gripper_right" mass="0.1" type="box" size="0.01 0.021 0.006" pos="0 0.018 0.006" friction="1.6 .006 .0003" condim="4" priority="2"/>
+      
+    </body>
+    </body>
+    </body>
+    </body>
+    </body>
+    </body>
+    </body>
+    </body>
+    </body></body>
+    </body>
+    <body name="workpiece0" pos="0.625 0.423 0.94" quat="1 0 0 0"><freejoint name="free0"/><geom name="plate0" type="box" pos="0 0 0" size="0.093 0.093 0.002" mass="0.124" friction="1.2 .003 .0001" condim="4" /><geom name="edge0" type="box" pos="-0.108 0 0" size="0.015 0.0375 0.003" mass="0.009" friction="1.2 .003 .0001" condim="4" /><geom name="printed_part" type="cylinder" pos="0 0 0.03" size="0.031 0.031 0.028" mass="0.036" friction="1.2 .003 .0001" condim="4" /></body>
+<body name="workpiece1" pos="0.416 -0.504 0.787" quat="1 0 0 0"><freejoint name="free1"/><geom name="rim1_0" type="cylinder" pos="0 -0.025 0" size="0.065 0.0035" mass="0.055" friction="1.2 .003 .0001" condim="4" quat="1 1 0 0"/><geom name="rim1_1" type="cylinder" pos="0 0.025 0" size="0.065 0.0035" mass="0.055" friction="1.2 .003 .0001" condim="4" quat="1 1 0 0"/><geom name="core1" type="cylinder" pos="0 0 0" size="0.0285 0.021500000000000002" mass="0.028" friction="1.2 .003 .0001" condim="4" quat="1 1 0 0"/></body>
+<body name="workpiece2" pos="0.5418746403486785 0.16681232559599726 0.902" quat="0.6842412782867151 0.684241278286715 -0.1783644389685404 -0.17836443896854043"><freejoint name="free2"/><geom name="plate2" type="box" pos="0 0 0" size="0.093 0.093 0.002" mass="0.124" friction="1.2 .003 .0001" condim="4" /><geom name="edge2" type="box" pos="-0.108 0 0" size="0.015 0.0375 0.003" mass="0.009" friction="1.2 .003 .0001" condim="4" /></body>
+<body name="workpiece3" pos="0.39 -0.314 0.787" quat="1 0 0 0"><freejoint name="free3"/><geom name="rim3_0" type="cylinder" pos="0 -0.025 0" size="0.065 0.0035" mass="0.055" friction="1.2 .003 .0001" condim="4" quat="1 1 0 0"/><geom name="rim3_1" type="cylinder" pos="0 0.025 0" size="0.065 0.0035" mass="0.055" friction="1.2 .003 .0001" condim="4" quat="1 1 0 0"/><geom name="core3" type="cylinder" pos="0 0 0" size="0.059500000000000004 0.021500000000000002" mass="0.27" friction="1.2 .003 .0001" condim="4" quat="1 1 0 0"/></body><body name="front_door" pos="0.49 0.555 0.764"><joint name="front_door_joint" type="hinge" axis="0 0 -1" limited="true" range="0 1.78" frictionloss="0.032" damping="0.043" solreffriction=".004 1" solimpfriction=".997 .999 .001"/><geom name="door_glass" type="box" pos="0 -0.132 0.187" size="0.003 0.132 0.187" mass="0.43" friction="1.2 .003 .0001" condim="4" /><geom name="door_handle" type="cylinder" pos="-0.042 -0.23 0.22" size="0.011 0.037" mass="0.056" friction="1.2 .003 .0001" condim="4" /><geom name="door_post" type="box" pos="-0.021 -0.23 0.188" size="0.021 0.0075 0.005" mass="0.01" friction="1.2 .003 .0001" condim="4" /></body><body name="ams_lid" pos="0.54 -0.558 0.891"><joint name="ams_lid_joint" type="hinge" axis="0 1 0" limited="true" range="0 1.51" frictionloss="0.155" damping="0.021" solreffriction=".004 1" solimpfriction=".997 .999 .001"/><geom name="lid" type="box" pos="-0.099 0 0" size="0.099 0.163 0.003" mass="0.09" friction="1.2 .003 .0001" condim="4" /><geom name="lid_edge" type="box" pos="-0.217 0.065 0" size="0.018000000000000002 0.0415 0.006" mass="0.014" friction="1.2 .003 .0001" condim="4" /></body>
+  </worldbody>
+  <actuator>
+    <position name="servo_z_left" joint="z_left" kp="26000" kv="1250" ctrllimited="true" ctrlrange="0 0.6"/>
+    <position name="servo_left_joint1" joint="left_joint1" kp="1920" kv="65" ctrllimited="true" ctrlrange="-2.8 2.8"/>
+    <position name="servo_left_joint2" joint="left_joint2" kp="1920" kv="65" ctrllimited="true" ctrlrange="-3.14 0"/>
+    <position name="servo_left_joint3" joint="left_joint3" kp="1920" kv="65" ctrllimited="true" ctrlrange="-3.14 0"/>
+    <position name="servo_left_joint4" joint="left_joint4" kp="1920" kv="65" ctrllimited="true" ctrlrange="-1.79 1.69"/>
+    <position name="servo_left_joint5" joint="left_joint5" kp="1920" kv="65" ctrllimited="true" ctrlrange="-1.57 1.57"/>
+    <position name="servo_left_joint6" joint="left_joint6" kp="1920" kv="65" ctrllimited="true" ctrlrange="-3.14 3.14"/>
+    <position name="servo_left_joint_left" joint="left_joint_left" kp="3400" kv="38" ctrllimited="true" ctrlrange="0 0.05"/>
+    <position name="servo_left_joint_right" joint="left_joint_right" kp="3400" kv="38" ctrllimited="true" ctrlrange="0 0.05"/>
+    <position name="servo_z_right" joint="z_right" kp="26000" kv="1250" ctrllimited="true" ctrlrange="0 0.6"/>
+    <position name="servo_right_joint1" joint="right_joint1" kp="1920" kv="65" ctrllimited="true" ctrlrange="-2.8 2.8"/>
+    <position name="servo_right_joint2" joint="right_joint2" kp="1920" kv="65" ctrllimited="true" ctrlrange="-3.14 0"/>
+    <position name="servo_right_joint3" joint="right_joint3" kp="1920" kv="65" ctrllimited="true" ctrlrange="-3.14 0"/>
+    <position name="servo_right_joint4" joint="right_joint4" kp="1920" kv="65" ctrllimited="true" ctrlrange="-1.79 1.69"/>
+    <position name="servo_right_joint5" joint="right_joint5" kp="1920" kv="65" ctrllimited="true" ctrlrange="-1.57 1.57"/>
+    <position name="servo_right_joint6" joint="right_joint6" kp="1920" kv="65" ctrllimited="true" ctrlrange="-3.14 3.14"/>
+    <position name="servo_right_joint_left" joint="right_joint_left" kp="3400" kv="38" ctrllimited="true" ctrlrange="0 0.05"/>
+    <position name="servo_right_joint_right" joint="right_joint_right" kp="3400" kv="38" ctrllimited="true" ctrlrange="0 0.05"/>
+  </actuator>
+  <keyframe><key name="home" qpos="0.3830963437505539 -1.21 -2.355366357211264 -0.7862118951884616 -1.7440429484712607 -0.5969019513956701 -1.6765919409693504 0.029 0.029 0.05610561826812452 1.1715926535897931 -0.4896119856510274 -0.3360407916455531 -0.15357119400547428 -0.39920367320510336 0 0.021 0.021 0.625 0.423 0.94 1 0 0 0 0.416 -0.504 0.787 1 0 0 0 0.5418746403486785 0.16681232559599726 0.902 0.6842412782867151 0.684241278286715 -0.1783644389685404 -0.17836443896854043 0.39 -0.314 0.787 1 0 0 0 0 0" ctrl="0.3830963437505539 -1.21 -2.355366357211264 -0.7862118951884616 -1.7440429484712607 -0.5969019513956701 -1.6765919409693504 0.029 0.029 0.05610561826812452 1.1715926535897931 -0.4896119856510274 -0.3360407916455531 -0.15357119400547428 -0.39920367320510336 0 0.021 0.021"/></keyframe>
+</mujoco>

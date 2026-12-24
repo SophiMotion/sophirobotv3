@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.8)
+project(sophi_p03_education)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY launch description data config DESTINATION share/${PROJECT_NAME})
+ament_package()

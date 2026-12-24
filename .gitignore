@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.py[cod]
+*.log
+.env
+.env.*
+*.pem
+*.key
+*.local
+/prompt.md
+/promptbasic/
+/web/build/
+/web/dist/
+/web/app.js
+/web/apps/

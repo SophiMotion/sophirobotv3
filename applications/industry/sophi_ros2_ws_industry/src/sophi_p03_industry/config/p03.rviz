@@ -1,0 +1,32 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Global Options:
+    Fixed Frame: base_link
+    Background Color: 55; 64; 79
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Enabled: true
+      Name: Ground
+      Cell Size: 0.25
+    - Class: rviz_default_plugins/RobotModel
+      Enabled: true
+      Name: P03
+      Description Source: Topic
+      Description Topic:
+        Value: /sophi/industry/replay/robot_description
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Workcell
+      Topic:
+        Value: /sophi/industry/replay/objects
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 3.1
+      Focal Point: {X: 0.25, Y: 0, Z: 0.85}
+      Pitch: 0.32
+      Yaw: 0.45

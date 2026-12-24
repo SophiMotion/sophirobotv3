@@ -1,0 +1,44 @@
+{
+  "name": "sophirobot-v2-review",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "mesh": "esbuild tools/export.mjs --bundle --platform=node --outfile=build/export.cjs && node build/export.cjs build",
+    "build": "node tools/build.mjs",
+    "test:physics": "esbuild tools/dynamics.mjs --bundle --platform=node --format=esm --external:@mujoco/mujoco --outfile=build/dynamics.mjs && node build/dynamics.mjs",
+    "test:pick": "node tools/pick.mjs",
+    "test:wiring": "node tools/wiring.mjs",
+    "test:q": "python3 tools/test-q.py",
+    "test:studio": "python3 -B tools/test-studio.py",
+    "test:ros": "esbuild tools/ros.mjs --bundle --platform=node --format=esm --packages=external --outfile=build/ros.mjs --loader:.xml=text --loader:.txt=text --loader:.rviz=text --loader:.md=text --loader:.py=text && node build/ros.mjs",
+    "test:stations": "esbuild tools/stations.mjs --bundle --platform=node --format=esm --packages=external --outfile=build/stations.mjs --loader:.xml=text --loader:.txt=text --loader:.rviz=text --loader:.md=text --loader:.py=text && node build/stations.mjs",
+    "test:playground": "node tools/playground.mjs",
+    "test:tasks": "node tools/tasks.mjs",
+    "test:cloning": "node tools/cloning.mjs",
+    "test:hardware": "esbuild tools/hardware.mjs --bundle --platform=node --format=esm --packages=external --outfile=build/hardware.mjs --loader:.xml=text --loader:.txt=text --loader:.rviz=text --loader:.md=text --loader:.py=text && node build/hardware.mjs",
+    "test:review": "esbuild tools/review-cell.mjs --bundle --platform=node --format=esm --packages=external --outfile=build/review-cell.mjs --loader:.xml=text --loader:.txt=text --loader:.rviz=text --loader:.md=text --loader:.py=text && node build/review-cell.mjs",
+    "build:pages": "node tools/build.mjs --pages"
+  },
+  "dependencies": {
+    "@codemirror/lang-cpp": "6.0.3",
+    "@codemirror/lang-python": "6.2.1",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/theme-one-dark": "6.1.3",
+    "@codemirror/view": "6.44.3",
+    "@foxglove/rosmsg": "5.0.5",
+    "@foxglove/rosmsg2-serialization": "3.1.2",
+    "@mcap/core": "2.4.0",
+    "@mujoco/mujoco": "4.2.0",
+    "codemirror": "6.0.2",
+    "esptool-js": "0.7.1",
+    "fflate": "0.8.4",
+    "lucide-react": "0.468.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "three": "0.185.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

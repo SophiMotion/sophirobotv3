@@ -1,0 +1,41 @@
+{
+  "application": "research",
+  "board": "ventunoq",
+  "rows": [
+    {
+      "arm": "rs",
+      "bus": "can0",
+      "ids": "1,2,3,4,5,6,7",
+      "rate": 1000000,
+      "lift": "can",
+      "liftBus": "can0",
+      "node": 11,
+      "step": "D12",
+      "dir": "D13",
+      "encoder": "ab",
+      "a": "D2",
+      "b": "D3",
+      "limit": "nc",
+      "upper": "D8",
+      "lower": "D9"
+    },
+    {
+      "arm": "rs",
+      "bus": "can1",
+      "ids": "1,2,3,4,5,6,7",
+      "rate": 1000000,
+      "lift": "can",
+      "liftBus": "can1",
+      "node": 12,
+      "step": "A0",
+      "dir": "A1",
+      "encoder": "ab",
+      "a": "D6",
+      "b": "D7",
+      "limit": "nc",
+      "upper": "D10",
+      "lower": "D11"
+    }
+  ],
+  "errors": []
+}

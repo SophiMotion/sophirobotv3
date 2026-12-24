@@ -1,0 +1,27 @@
+{
+  "head": "Odin1",
+  "wrists": [
+    {
+      "side": "left",
+      "model": "RealSense D405",
+      "frame": "left_wrist_optical_frame",
+      "mount": "left_gripper_end"
+    },
+    {
+      "side": "right",
+      "model": "RealSense D405",
+      "frame": "right_wrist_optical_frame",
+      "mount": "right_gripper_end"
+    }
+  ],
+  "distance_mm": 200,
+  "nominal_width_mm": 379.6,
+  "mm_per_px": 0.297,
+  "calibrated": false,
+  "depth_mode": "1280×720 · 30 fps 参考",
+  "transforms": [
+    "base_link ← head_optical_frame",
+    "base_link ← TCP(t) ← wrist_optical_frame"
+  ],
+  "source": "候选配置。需逐台标定内参、深度尺度、手眼外参及时间偏差。无实测 TF。"
+}

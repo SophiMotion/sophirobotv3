@@ -1,0 +1,24 @@
+rosbag2_bagfile_information:
+  version: 9
+  storage_identifier: mcap
+  duration: {nanoseconds: 17900000000}
+  starting_time: {nanoseconds_since_epoch: 0}
+  message_count: 180
+  topics_with_message_count:
+    - topic_metadata:
+        name: /sophi/research/replay/joint_states
+        type: sensor_msgs/msg/JointState
+        serialization_format: cdr
+        offered_qos_profiles: []
+        type_description_hash: ""
+      message_count: 180
+  compression_format: ""
+  compression_mode: ""
+  relative_file_paths: [trial.mcap]
+  files:
+    - path: trial.mcap
+      starting_time: {nanoseconds_since_epoch: 0}
+      duration: {nanoseconds: 17900000000}
+      message_count: 180
+  custom_data: {}
+  ros_distro: jazzy

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 758" width="900" height="1895" role="img">
+  <title>P02 单侧臂座安装示意，单位毫米</title>
+  <style>
+  text{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;fill:#152236;font-size:12px}
+  .section{font-weight:700;font-size:14px}.small{font-size:11px;fill:#384962}
+  .dim{stroke:#2549d8;stroke-width:.8;fill:none}.ext{stroke-width:.6;stroke:#839ac9;stroke-dasharray:4 2}
+  .dim text{stroke:none;fill:#2549d8;text-anchor:middle;font-weight:600}
+  .metal{stroke:#4d627f;fill:#e1e7ef}.bracket{stroke:#2549d8;fill:#dce5ff}
+  </style>
+  <rect width="360" height="758" fill="#f6f8fc"/>
+  <text x="17" y="28" class="section">01　臂座俯视</text>
+  <text x="343" y="28" text-anchor="end" class="small">P02　/　mm</text>
+  <rect x="39" y="84" width="232" height="180" rx="5" class="bracket"/>
+  <rect x="55" y="104" width="200" height="140" rx="5" fill="#fff" stroke="#4d627f"/>
+  <path d="M55 124 v10 M55 214 v10 M255 124 v10 M255 214 v10" stroke="#dce5ff" stroke-width="2"/>
+  <g transform="translate(70 129) scale(1 1)">
+    <path d="M-16 -5 H0 a5 5 0 0 1 0 10 H-16" fill="#dce5ff" stroke="#4d627f"/>
+    <circle r="11" stroke="#163ffa" stroke-dasharray="2 2" fill="none"/>
+    <circle r="4" fill="#163ffa"/><path d="M-13 0H13 M0 -13V13" stroke="#163ffa" stroke-width=".6"/>
+  </g><g transform="translate(240 129) scale(-1 1)">
+    <path d="M-16 -5 H0 a5 5 0 0 1 0 10 H-16" fill="#dce5ff" stroke="#4d627f"/>
+    <circle r="11" stroke="#163ffa" stroke-dasharray="2 2" fill="none"/>
+    <circle r="4" fill="#163ffa"/><path d="M-13 0H13 M0 -13V13" stroke="#163ffa" stroke-width=".6"/>
+  </g><g transform="translate(70 219) scale(1 1)">
+    <path d="M-16 -5 H0 a5 5 0 0 1 0 10 H-16" fill="#dce5ff" stroke="#4d627f"/>
+    <circle r="11" stroke="#163ffa" stroke-dasharray="2 2" fill="none"/>
+    <circle r="4" fill="#163ffa"/><path d="M-13 0H13 M0 -13V13" stroke="#163ffa" stroke-width=".6"/>
+  </g><g transform="translate(240 219) scale(-1 1)">
+    <path d="M-16 -5 H0 a5 5 0 0 1 0 10 H-16" fill="#dce5ff" stroke="#4d627f"/>
+    <circle r="11" stroke="#163ffa" stroke-dasharray="2 2" fill="none"/>
+    <circle r="4" fill="#163ffa"/><path d="M-13 0H13 M0 -13V13" stroke="#163ffa" stroke-width=".6"/>
+  </g>
+  <g class="dim"><path d="M39 84 V64 M271 84 V64" class="ext"/>
+    <path d="M39 64 H271 M42 61 l-6 6 M274 61 l-6 6"/>
+    <text x="155" y="59">232</text></g>
+  <g class="dim"><path d="M70 219 V292 M240 219 V292" class="ext"/>
+    <path d="M70 292 H240 M73 289 l-6 6 M243 289 l-6 6"/>
+    <text x="155" y="287">≈ 170</text></g>
+  <g class="dim"><path class="ext" d="M240 129 H300 M240 219 H300"/>
+    <path d="M300 129 V219 M303 126 l-6 6 M303 216 l-6 6"/>
+    <text transform="translate(295 174) rotate(-90)">≈ 90</text></g>
+  <g class="dim"><path class="ext" d="M271 84 H337 M271 264 H337"/>
+    <path d="M337 84 V264 M340 81 l-6 6 M340 261 l-6 6"/>
+    <text transform="translate(332 174) rotate(-90)">180</text></g>
+  <text x="155" y="162" text-anchor="middle">原装底板</text>
+  <text x="155" y="180" text-anchor="middle">200 × 140</text>
+  <text x="155" y="205" text-anchor="middle" class="small">车头方向 ↓</text>
+  <text x="18" y="321" class="small">蓝点为拟定紧固中心，虚线圆为大垫圈外缘。</text>
+  <text x="18" y="340" class="small">底板居中，左右各留 16，前后各留 20。</text>
+  <path stroke="#c6d1e0" d="M17 361H343"/>
+  <text x="17" y="389" class="section">02　托座侧视</text>
+  <rect x="56" y="406" width="20" height="240" class="metal"/>
+  <rect x="76" y="476" width="14" height="274" class="bracket"/>
+  <rect x="90" y="636" width="180" height="14" class="bracket"/>
+  <path d="M90 650 h130 l-130 95Z" fill="#afc2ff" stroke="#2549d8"/>
+  <rect x="110" y="626" width="140" height="10" fill="#fff" stroke="#4d627f"/>
+  <path d="M30 526H285 M180 508V557 M180 607V632" stroke="#70819a" stroke-width=".7" stroke-dasharray="6 3"/>
+  <g class="dim"><path class="ext" d="M56 406 H30 M56 646 H30"/>
+    <path d="M30 406 V646 M33 403 l-6 6 M33 643 l-6 6"/>
+    <text transform="translate(25 526) rotate(-90)">240</text></g>
+  <g class="dim"><path class="ext" d="M270 526 H306 M270 636 H306"/>
+    <path d="M306 526 V636 M309 523 l-6 6 M309 633 l-6 6"/>
+    <text transform="translate(301 581) rotate(-90)">110</text></g>
+  <g class="dim"><path d="M90 636 V603 M270 636 V603" class="ext"/>
+    <path d="M90 603 H270 M93 600 l-6 6 M273 600 l-6 6"/>
+    <text x="180" y="598">180</text></g>
+  <text x="92" y="438">滑板</text><path d="M67 438H88" stroke="#53667c"/>
+  <text x="105" y="491">背板 14</text><path d="M84 487H101" stroke="#53667c"/>
+  <text x="269" y="519" text-anchor="end">滑板中心</text>
+  <text x="187" y="548">J1 轴线</text>
+  <text x="180" y="577" text-anchor="middle">原装底板厚 10</text>
+  <text x="275" y="671">托板 14</text><path d="M253 643l16 24" stroke="#53667c"/>
+  <text x="183" y="705">双肋 130 × 95 × 10</text><path d="M114 686l38 15h25" stroke="#53667c"/>
+  <text x="343" y="739" text-anchor="end" class="small">接口示意 · 槽位需实测 · 不作加工图</text>
+</svg>

@@ -1,0 +1,125 @@
+<?xml version="1.0"?>
+<robot name="sophi_p03_I">
+<!-- Simulation only. Fixed base, estimated inertias and placeholder effort limits. -->
+<material name="snow"><color rgba=".90 .93 .98 1"/></material>
+<material name="dark"><color rgba=".10 .15 .23 1"/></material>
+<material name="blue"><color rgba=".07 .26 .90 1"/></material>
+<material name="fixed_cabinet"><color rgba="0.09411764706 0.14509803922 0.21176470588 1"/></material>
+<material name="fixed_panel"><color rgba="0.09411764706 0.14509803922 0.21176470588 1"/></material>
+<material name="fixed_stack"><color rgba="0.96862745098 0.63529411765 0.1568627451 1"/></material>
+<material name="fixed_mast"><color rgba="0.09411764706 0.14509803922 0.21176470588 1"/></material>
+<material name="fixed_chest"><color rgba="0.95294117647 0.96470588235 0.98431372549 1"/></material>
+<material name="fixed_vision"><color rgba="0.95294117647 0.96470588235 0.98431372549 1"/></material>
+<link name="base_link"><visual><origin xyz="0.12728 0 0.0946" rpy="0 0 0"/><geometry><box size="0.8944 1.4276 0.1892"/></geometry><material name="fixed_cabinet"/></visual><collision><origin xyz="0.12728 0 0.0946" rpy="0 0 0"/><geometry><box size="0.8944 1.4276 0.1892"/></geometry></collision>
+<visual><origin xyz="0.59856 0.8686 1.3235" rpy="0 0 0"/><geometry><box size="0.0645 0.29584 0.36636"/></geometry><material name="fixed_panel"/></visual><collision><origin xyz="0.59856 0.8686 1.3235" rpy="0 0 0"/><geometry><box size="0.0645 0.29584 0.36636"/></geometry></collision>
+<visual><origin xyz="-0.20296 0.6751 2.0502" rpy="0 0 0"/><geometry><box size="0.06192 0.06192 0.1935"/></geometry><material name="fixed_stack"/></visual><collision><origin xyz="-0.20296 0.6751 2.0502" rpy="0 0 0"/><geometry><box size="0.06192 0.06192 0.1935"/></geometry></collision>
+<visual><origin xyz="-0.03612 0 0.89825" rpy="0 0 0"/><geometry><box size="0.1677 0.25284 1.4181"/></geometry><material name="fixed_mast"/></visual><collision><origin xyz="-0.03612 0 0.89825" rpy="0 0 0"/><geometry><box size="0.1677 0.25284 1.4181"/></geometry></collision>
+<visual><origin xyz="0.0258 0 1.4654" rpy="0 0 0"/><geometry><box size="0.17286 0.258 0.29928"/></geometry><material name="fixed_chest"/></visual><collision><origin xyz="0.0258 0 1.4654" rpy="0 0 0"/><geometry><box size="0.17286 0.258 0.29928"/></geometry></collision>
+<visual><origin xyz="0 0 1.72168" rpy="0 0 0"/><geometry><box size="0.13846 0.22446 0.09976"/></geometry><material name="fixed_vision"/></visual><collision><origin xyz="0 0 1.72168" rpy="0 0 0"/><geometry><box size="0.13846 0.22446 0.09976"/></geometry></collision></link>
+<link name="left_carriage"><inertial><origin xyz="0 -0.01118 0" rpy="0 0 0"/><mass value="5.724504"/><inertia ixx="0.0205609536582432" iyy="0.0336011905861152" izz="0.0135172499237184" ixy="0" ixz="0" iyz="0"/></inertial><visual><origin xyz="0 -0.01118 0" rpy="0 0 0"/><geometry><box size="0.16684 0.02236 0.2064"/></geometry><material name="blue"/></visual><collision><origin xyz="0 -0.01118 0" rpy="0 0 0"/><geometry><box size="0.16684 0.02236 0.2064"/></geometry></collision></link>
+<joint name="z_left" type="prismatic">
+  <parent link="base_link"/><child link="left_carriage"/><origin xyz="-0.03612 0.172 0.9494" rpy="0 0 0"/>
+  <axis xyz="0 0 1"/><limit lower="0" upper="0.516" velocity="0.3096" effort="100"/>
+</joint>
+<link name="left_base_link"><inertial><origin xyz="0 0 0.03225" rpy="0 0 0"/><mass value="0.636056"/><inertia ixx="0.0017886027231666668" iyy="0.0009888767932466666" izz="0.0023364541874133335" ixy="0" ixz="0" iyz="0"/></inertial><visual><origin xyz="0 0 0.03225" rpy="0 0 0"/><geometry><box size="0.1204 0.172 0.0645"/></geometry><material name="snow"/></visual><collision><origin xyz="0 0 0.03225" rpy="0 0 0"/><geometry><box size="0.1204 0.172 0.0645"/></geometry></collision></link>
+<joint name="left_base_link_fixed" type="fixed">
+  <parent link="left_carriage"/><child link="left_base_link"/><origin xyz="0 0 0" rpy="0 1.57079632679 1.57079632679"/>
+</joint>
+<link name="left_link1"><inertial><origin xyz="0.0086 0.01161 0.0301" rpy="-0.36813077133 0.26051391679 -0.04876707818"/><mass value="0.7632671999999999"/><inertia ixx="0.0005325704266249599" iyy="0.0005325704266249599" izz="0.0004978999554278399" ixy="0" ixz="0" iyz="0"/></inertial><visual><origin xyz="0.0086 0.01161 0.0301" rpy="-0.36813077133 0.26051391679 -0.04876707818"/><geometry><cylinder radius="0.03612" length="0.06677610650524632"/></geometry><material name="snow"/></visual><collision><origin xyz="0.0086 0.01161 0.0301" rpy="-0.36813077133 0.26051391679 -0.04876707818"/><geometry><cylinder radius="0.03612" length="0.06677610650524632"/></geometry></collision></link>
+<joint name="left_joint1" type="revolute">
+  <parent link="left_base_link"/><child link="left_link1"/><origin xyz="-0.0002948338 -0.0008486738 0.0645" rpy="0 0 0"/>
+  <axis xyz="0 0 1"/><limit lower="-2.8" upper="2.8" velocity="1.65" effort="100"/>
+</joint>
+<link name="left_link2"><inertial><origin xyz="-0.10148 0 -0.02236" rpy="0 -1.57079632679 0"/><mass value="0.7950699999999999"/><inertia ixx="0.0029415409388013325" iyy="0.0029415409388013325" izz="0.000424560383384" ixy="0" ixz="0" iyz="0"/></inertial><visual><origin xyz="-0.10148 0 -0.02236" rpy="0 -1.57079632679 0"/><geometry><cylinder radius="0.03268" length="0.20295999999999997"/></geometry><material name="snow"/></visual><collision><origin xyz="-0.10148 0 -0.02236" rpy="0 -1.57079632679 0"/><geometry><cylinder radius="0.03268" length="0.20295999999999997"/></geometry></collision></link>
+<joint name="left_joint2" type="revolute">
+  <parent link="left_link1"/><child link="left_link2"/><origin xyz="0.01749498 0.02342382 0.0602" rpy="-1.57079632679 0 0"/>
+  <axis xyz="0 0 -1"/><limit lower="-3.14" upper="0" velocity="1.65" effort="100"/>
+</joint>
+<link name="left_link3"><inertial><origin xyz="0.09804 -0.03128078 -0.02236" rpy="1.57079632679 1.26194502599 1.26194502599"/><mass value="0.6996616"/><inertia ixx="0.0026194308792019862" iyy="0.0026194308792019862" izz="0.00029909749779008006" ixy="0" ixz="0" iyz="0"/></inertial><visual><origin xyz="0.09804 -0.03128078 -0.02236" rpy="1.57079632679 1.26194502599 1.26194502599"/><geometry><cylinder radius="0.029240000000000002" length="0.20581864636041508"/></geometry><material name="snow"/></visual><collision><origin xyz="0.09804 -0.03128078 -0.02236" rpy="1.57079632679 1.26194502599 1.26194502599"/><geometry><cylinder radius="0.029240000000000002" length="0.20581864636041508"/></geometry></collision></link>
+<joint name="left_joint3" type="revolute">
+  <parent link="left_link2"/><child link="left_link3"/><origin xyz="-0.20296 0 0" rpy="0 0 0"/>
+  <axis xyz="0 0 1"/><limit lower="-3.14" upper="0" velocity="1.65" effort="100"/>
+</joint>
+<link name="left_link4"><inertial><origin xyz="0.03741 -0.02064 -0.02666" rpy="1.57079632679 1.06663036532 1.06663036532"/><mass value="0.4134364"/><inertia ixx="0.00032037843999876" iyy="0.00032037843999876" izz="0.00013759990264800001" ixy="0" ixz="0" iyz="0"/></inertial><visual><origin xyz="0.03741 -0.02064 -0.02666" rpy="1.57079632679 1.06663036532 1.06663036532"/><geometry><cylinder radius="0.0258" length="0.08545215503426465"/></geometry><material name="snow"/></visual><collision><origin xyz="0.03741 -0.02064 -0.02666" rpy="1.57079632679 1.06663036532 1.06663036532"/><geometry><cylinder radius="0.0258" length="0.08545215503426465"/></geometry></collision></link>
+<joint name="left_joint4" type="revolute">
+  <parent link="left_link3"/><child link="left_link4"/><origin xyz="0.19608 -0.06256156 0.00387" rpy="0 0 0"/>
+  <axis xyz="0 0 1"/><limit lower="-1.79" upper="1.69" velocity="1.65" effort="100"/>
+</joint>
+<link name="left_link5"><inertial><origin xyz="0.015695 0 0.02064" rpy="0 0.65013451067 0"/><mass value="0.30530687999999995"/><inertia ixx="0.00012622968163260797" iyy="0.00012622968163260797" izz="0.00011561214384537596" ixy="0" ixz="0" iyz="0"/></inertial><visual><origin xyz="0.015695 0 0.02064" rpy="0 0.65013451067 0"/><geometry><cylinder radius="0.02752" length="0.05185914094930613"/></geometry><material name="snow"/></visual><collision><origin xyz="0.015695 0 0.02064" rpy="0 0.65013451067 0"/><geometry><cylinder radius="0.02752" length="0.05185914094930613"/></geometry></collision></link>
+<joint name="left_joint5" type="revolute">
+  <parent link="left_link4"/><child link="left_link5"/><origin xyz="0.07482 -0.04128 -0.026445" rpy="-1.57079632679 0 0"/>
+  <axis xyz="0 0 1"/><limit lower="-1.57" upper="1.57" velocity="1.65" effort="100"/>
+</joint>
+<link name="left_link6"><inertial><origin xyz="0 0 0.02236" rpy="0 0 0"/><mass value="0.20353791999999998"/><inertia ixx="0.00007742601473672534" iyy="0.00007742601473672534" izz="0.000087010181175296" ixy="0" ixz="0" iyz="0"/></inertial><visual><origin xyz="0 0 0.02236" rpy="0 0 0"/><geometry><cylinder radius="0.029240000000000002" length="0.044719999999999996"/></geometry><material name="snow"/></visual><collision><origin xyz="0 0 0.02236" rpy="0 0 0"/><geometry><cylinder radius="0.029240000000000002" length="0.044719999999999996"/></geometry></collision></link>
+<joint name="left_joint6" type="revolute">
+  <parent link="left_link5"/><child link="left_link6"/><origin xyz="0.03139 0 0.04128" rpy="0 1.57079632679 0"/>
+  <axis xyz="0 0 1"/><limit lower="-3.14" upper="3.14" velocity="1.65" effort="100"/>
+</joint>
+<link name="left_gripper_end"><inertial><origin xyz="-0.07138 0 0" rpy="0 0 0"/><mass value="0.318028"/><inertia ixx="0.0007257120791509332" iyy="0.00016119965803093334" izz="0.0007056405264" ixy="0" ixz="0" iyz="0"/></inertial><visual><origin xyz="-0.07138 0 0" rpy="0 0 0"/><geometry><box size="0.0516 0.1548 0.05848"/></geometry><material name="dark"/></visual><collision><origin xyz="-0.07138 0 0" rpy="0 0 0"/><geometry><box size="0.0516 0.1548 0.05848"/></geometry></collision></link>
+<joint name="left_gripper_end_fixed" type="fixed">
+  <parent link="left_link6"/><child link="left_gripper_end"/><origin xyz="0 0 0.1429406" rpy="0 -1.57079632679 -3.14159265359"/>
+</joint>
+<link name="left_gripper_left"><inertial><origin xyz="0 -0.01548 0.00516" rpy="0 0 0"/><mass value="0.0636056"/><inertia ixx="0.000007479789579839999" iyy="0.0000021326024797866665" izz="0.000008483367217386665" ixy="0" ixz="0" iyz="0"/></inertial><visual><origin xyz="0 -0.01548 0.00516" rpy="0 0 0"/><geometry><box size="0.0172 0.03612 0.01032"/></geometry><material name="dark"/></visual><collision><origin xyz="0 -0.01548 0.00516" rpy="0 0 0"/><geometry><box size="0.0172 0.03612 0.01032"/></geometry></collision></link>
+<joint name="left_joint_left" type="prismatic">
+  <parent link="left_gripper_end"/><child link="left_gripper_left"/><origin xyz="-0.03606754 -0.0000631111 0" rpy="0 -1.57079632679 1.57079632679"/>
+  <axis xyz="0 0 1"/><limit lower="0" upper="0.043000000000000003" velocity="0.0688" effort="100"/>
+</joint>
+<link name="left_gripper_right"><inertial><origin xyz="0 0.01548 0.00516" rpy="0 0 0"/><mass value="0.0636056"/><inertia ixx="0.000007479789579839999" iyy="0.0000021326024797866665" izz="0.000008483367217386665" ixy="0" ixz="0" iyz="0"/></inertial><visual><origin xyz="0 0.01548 0.00516" rpy="0 0 0"/><geometry><box size="0.0172 0.03612 0.01032"/></geometry><material name="dark"/></visual><collision><origin xyz="0 0.01548 0.00516" rpy="0 0 0"/><geometry><box size="0.0172 0.03612 0.01032"/></geometry></collision></link>
+<joint name="left_joint_right" type="prismatic">
+  <parent link="left_gripper_end"/><child link="left_gripper_right"/><origin xyz="-0.03606754 0.0000631111 0" rpy="0 -1.57079632679 -1.57079632679"/>
+  <axis xyz="0 0 1"/><limit lower="0" upper="0.043000000000000003" velocity="0.0688" effort="100"/>
+</joint>
+<link name="right_carriage"><inertial><origin xyz="0 0.01118 0" rpy="0 0 0"/><mass value="5.724504"/><inertia ixx="0.0205609536582432" iyy="0.0336011905861152" izz="0.0135172499237184" ixy="0" ixz="0" iyz="0"/></inertial><visual><origin xyz="0 0.01118 0" rpy="0 0 0"/><geometry><box size="0.16684 0.02236 0.2064"/></geometry><material name="blue"/></visual><collision><origin xyz="0 0.01118 0" rpy="0 0 0"/><geometry><box size="0.16684 0.02236 0.2064"/></geometry></collision></link>
+<joint name="z_right" type="prismatic">
+  <parent link="base_link"/><child link="right_carriage"/><origin xyz="-0.03612 -0.172 0.9494" rpy="0 0 0"/>
+  <axis xyz="0 0 1"/><limit lower="0" upper="0.516" velocity="0.3096" effort="100"/>
+</joint>
+<link name="right_base_link"><inertial><origin xyz="0 0 0.03225" rpy="0 0 0"/><mass value="0.636056"/><inertia ixx="0.0017886027231666668" iyy="0.0009888767932466666" izz="0.0023364541874133335" ixy="0" ixz="0" iyz="0"/></inertial><visual><origin xyz="0 0 0.03225" rpy="0 0 0"/><geometry><box size="0.1204 0.172 0.0645"/></geometry><material name="snow"/></visual><collision><origin xyz="0 0 0.03225" rpy="0 0 0"/><geometry><box size="0.1204 0.172 0.0645"/></geometry></collision></link>
+<joint name="right_base_link_fixed" type="fixed">
+  <parent link="right_carriage"/><child link="right_base_link"/><origin xyz="0 0 0" rpy="0 1.57079632679 -1.57079632679"/>
+</joint>
+<link name="right_link1"><inertial><origin xyz="0.0086 0.01161 0.0301" rpy="-0.36813077133 0.26051391679 -0.04876707818"/><mass value="0.7632671999999999"/><inertia ixx="0.0005325704266249599" iyy="0.0005325704266249599" izz="0.0004978999554278399" ixy="0" ixz="0" iyz="0"/></inertial><visual><origin xyz="0.0086 0.01161 0.0301" rpy="-0.36813077133 0.26051391679 -0.04876707818"/><geometry><cylinder radius="0.03612" length="0.06677610650524632"/></geometry><material name="snow"/></visual><collision><origin xyz="0.0086 0.01161 0.0301" rpy="-0.36813077133 0.26051391679 -0.04876707818"/><geometry><cylinder radius="0.03612" length="0.06677610650524632"/></geometry></collision></link>
+<joint name="right_joint1" type="revolute">
+  <parent link="right_base_link"/><child link="right_link1"/><origin xyz="-0.0002948338 -0.0008486738 0.0645" rpy="0 0 0"/>
+  <axis xyz="0 0 1"/><limit lower="-2.8" upper="2.8" velocity="1.65" effort="100"/>
+</joint>
+<link name="right_link2"><inertial><origin xyz="-0.10148 0 -0.02236" rpy="0 -1.57079632679 0"/><mass value="0.7950699999999999"/><inertia ixx="0.0029415409388013325" iyy="0.0029415409388013325" izz="0.000424560383384" ixy="0" ixz="0" iyz="0"/></inertial><visual><origin xyz="-0.10148 0 -0.02236" rpy="0 -1.57079632679 0"/><geometry><cylinder radius="0.03268" length="0.20295999999999997"/></geometry><material name="snow"/></visual><collision><origin xyz="-0.10148 0 -0.02236" rpy="0 -1.57079632679 0"/><geometry><cylinder radius="0.03268" length="0.20295999999999997"/></geometry></collision></link>
+<joint name="right_joint2" type="revolute">
+  <parent link="right_link1"/><child link="right_link2"/><origin xyz="0.01749498 0.02342382 0.0602" rpy="-1.57079632679 0 0"/>
+  <axis xyz="0 0 -1"/><limit lower="-3.14" upper="0" velocity="1.65" effort="100"/>
+</joint>
+<link name="right_link3"><inertial><origin xyz="0.09804 -0.03128078 -0.02236" rpy="1.57079632679 1.26194502599 1.26194502599"/><mass value="0.6996616"/><inertia ixx="0.0026194308792019862" iyy="0.0026194308792019862" izz="0.00029909749779008006" ixy="0" ixz="0" iyz="0"/></inertial><visual><origin xyz="0.09804 -0.03128078 -0.02236" rpy="1.57079632679 1.26194502599 1.26194502599"/><geometry><cylinder radius="0.029240000000000002" length="0.20581864636041508"/></geometry><material name="snow"/></visual><collision><origin xyz="0.09804 -0.03128078 -0.02236" rpy="1.57079632679 1.26194502599 1.26194502599"/><geometry><cylinder radius="0.029240000000000002" length="0.20581864636041508"/></geometry></collision></link>
+<joint name="right_joint3" type="revolute">
+  <parent link="right_link2"/><child link="right_link3"/><origin xyz="-0.20296 0 0" rpy="0 0 0"/>
+  <axis xyz="0 0 1"/><limit lower="-3.14" upper="0" velocity="1.65" effort="100"/>
+</joint>
+<link name="right_link4"><inertial><origin xyz="0.03741 -0.02064 -0.02666" rpy="1.57079632679 1.06663036532 1.06663036532"/><mass value="0.4134364"/><inertia ixx="0.00032037843999876" iyy="0.00032037843999876" izz="0.00013759990264800001" ixy="0" ixz="0" iyz="0"/></inertial><visual><origin xyz="0.03741 -0.02064 -0.02666" rpy="1.57079632679 1.06663036532 1.06663036532"/><geometry><cylinder radius="0.0258" length="0.08545215503426465"/></geometry><material name="snow"/></visual><collision><origin xyz="0.03741 -0.02064 -0.02666" rpy="1.57079632679 1.06663036532 1.06663036532"/><geometry><cylinder radius="0.0258" length="0.08545215503426465"/></geometry></collision></link>
+<joint name="right_joint4" type="revolute">
+  <parent link="right_link3"/><child link="right_link4"/><origin xyz="0.19608 -0.06256156 0.00387" rpy="0 0 0"/>
+  <axis xyz="0 0 1"/><limit lower="-1.79" upper="1.69" velocity="1.65" effort="100"/>
+</joint>
+<link name="right_link5"><inertial><origin xyz="0.015695 0 0.02064" rpy="0 0.65013451067 0"/><mass value="0.30530687999999995"/><inertia ixx="0.00012622968163260797" iyy="0.00012622968163260797" izz="0.00011561214384537596" ixy="0" ixz="0" iyz="0"/></inertial><visual><origin xyz="0.015695 0 0.02064" rpy="0 0.65013451067 0"/><geometry><cylinder radius="0.02752" length="0.05185914094930613"/></geometry><material name="snow"/></visual><collision><origin xyz="0.015695 0 0.02064" rpy="0 0.65013451067 0"/><geometry><cylinder radius="0.02752" length="0.05185914094930613"/></geometry></collision></link>
+<joint name="right_joint5" type="revolute">
+  <parent link="right_link4"/><child link="right_link5"/><origin xyz="0.07482 -0.04128 -0.026445" rpy="-1.57079632679 0 0"/>
+  <axis xyz="0 0 1"/><limit lower="-1.57" upper="1.57" velocity="1.65" effort="100"/>
+</joint>
+<link name="right_link6"><inertial><origin xyz="0 0 0.02236" rpy="0 0 0"/><mass value="0.20353791999999998"/><inertia ixx="0.00007742601473672534" iyy="0.00007742601473672534" izz="0.000087010181175296" ixy="0" ixz="0" iyz="0"/></inertial><visual><origin xyz="0 0 0.02236" rpy="0 0 0"/><geometry><cylinder radius="0.029240000000000002" length="0.044719999999999996"/></geometry><material name="snow"/></visual><collision><origin xyz="0 0 0.02236" rpy="0 0 0"/><geometry><cylinder radius="0.029240000000000002" length="0.044719999999999996"/></geometry></collision></link>
+<joint name="right_joint6" type="revolute">
+  <parent link="right_link5"/><child link="right_link6"/><origin xyz="0.03139 0 0.04128" rpy="0 1.57079632679 0"/>
+  <axis xyz="0 0 1"/><limit lower="-3.14" upper="3.14" velocity="1.65" effort="100"/>
+</joint>
+<link name="right_gripper_end"><inertial><origin xyz="-0.07138 0 0" rpy="0 0 0"/><mass value="0.318028"/><inertia ixx="0.0007257120791509332" iyy="0.00016119965803093334" izz="0.0007056405264" ixy="0" ixz="0" iyz="0"/></inertial><visual><origin xyz="-0.07138 0 0" rpy="0 0 0"/><geometry><box size="0.0516 0.1548 0.05848"/></geometry><material name="dark"/></visual><collision><origin xyz="-0.07138 0 0" rpy="0 0 0"/><geometry><box size="0.0516 0.1548 0.05848"/></geometry></collision></link>
+<joint name="right_gripper_end_fixed" type="fixed">
+  <parent link="right_link6"/><child link="right_gripper_end"/><origin xyz="0 0 0.1429406" rpy="0 -1.57079632679 -3.14159265359"/>
+</joint>
+<link name="right_gripper_left"><inertial><origin xyz="0 -0.01548 0.00516" rpy="0 0 0"/><mass value="0.0636056"/><inertia ixx="0.000007479789579839999" iyy="0.0000021326024797866665" izz="0.000008483367217386665" ixy="0" ixz="0" iyz="0"/></inertial><visual><origin xyz="0 -0.01548 0.00516" rpy="0 0 0"/><geometry><box size="0.0172 0.03612 0.01032"/></geometry><material name="dark"/></visual><collision><origin xyz="0 -0.01548 0.00516" rpy="0 0 0"/><geometry><box size="0.0172 0.03612 0.01032"/></geometry></collision></link>
+<joint name="right_joint_left" type="prismatic">
+  <parent link="right_gripper_end"/><child link="right_gripper_left"/><origin xyz="-0.03606754 -0.0000631111 0" rpy="0 -1.57079632679 1.57079632679"/>
+  <axis xyz="0 0 1"/><limit lower="0" upper="0.043000000000000003" velocity="0.0688" effort="100"/>
+</joint>
+<link name="right_gripper_right"><inertial><origin xyz="0 0.01548 0.00516" rpy="0 0 0"/><mass value="0.0636056"/><inertia ixx="0.000007479789579839999" iyy="0.0000021326024797866665" izz="0.000008483367217386665" ixy="0" ixz="0" iyz="0"/></inertial><visual><origin xyz="0 0.01548 0.00516" rpy="0 0 0"/><geometry><box size="0.0172 0.03612 0.01032"/></geometry><material name="dark"/></visual><collision><origin xyz="0 0.01548 0.00516" rpy="0 0 0"/><geometry><box size="0.0172 0.03612 0.01032"/></geometry></collision></link>
+<joint name="right_joint_right" type="prismatic">
+  <parent link="right_gripper_end"/><child link="right_gripper_right"/><origin xyz="-0.03606754 0.0000631111 0" rpy="0 -1.57079632679 -1.57079632679"/>
+  <axis xyz="0 0 1"/><limit lower="0" upper="0.043000000000000003" velocity="0.0688" effort="100"/>
+</joint>
+</robot>
