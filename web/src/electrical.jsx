@@ -1,3 +1,4 @@
+import {HardwarePicker} from './HardwarePicker'
 import React,{useState} from 'react'
 import {ArrowUpRight,Camera,Cable,SlidersHorizontal,Download,PlugZap,Table2,Search,FileWarning} from 'lucide-react'
 import {csv,wireHeaders,powerHeaders} from './wiringSheet.js'
@@ -6,9 +7,10 @@ const views=[
  ['terminals','端子接线表',Table2],['power','型号与供电',PlugZap],['vision','相机与标定',Camera],['graph','拖拽配线',Cable],['parts','品牌选型',SlidersHorizontal]
 ]
 export const currentSheet=()=>views.find(([id])=>location.hash.endsWith('/'+id))?.[0]||'terminals'
-export function SheetBar({view,go}){
+export function SheetBar({view,go,openCode,invalid}){
  return <nav className="sheetBar" aria-label="电气工作区">{views.map(([id,title,Icon])=>
- <button key={id} aria-pressed={view===id} onClick={()=>go(id)}><Icon size={17}/>{title}</button>)}</nav>
+ <button key={id} aria-pressed={view===id} onClick={()=>go(id)}><Icon size={17}/>{title}</button>)}  {view!=='graph'&&<button className="programShortcut" onClick={openCode}><span className={invalid?'pending':''}/>{invalid?'检查接线':'查看程序'}</button>}
+ </nav>
 }
 function save(name,value){
  const link=document.createElement('a')
@@ -24,8 +26,8 @@ function Vision({h,kit,set}){
  <section className="lensHead"><div>
    <h3>头部定位，腕部对准</h3>
    <p>两处相机可以不同品牌、不同分辨率。固定工装可用已标定的单相机或示教点。相对位置变化、遮挡和精细对位决定是否增加腕部视角。</p>
-   <label>头部全局视角<select value={kit.camera} onChange={e=>set({camera:e.target.value})}><option value="Odin1">留形科技 Odin1</option><option value="off">不安装</option></select></label>
-   <label>腕部近距视角<select value={kit.wrist} onChange={e=>set({wrist:e.target.value})}>{[['pair','左右各一台'],['left','仅左腕'],['right','仅右腕'],['off','不安装']].map(([id,t])=><option key={id} value={id}>{t} {id==='off'?'':'· D405'}</option>)}</select></label>
+   <HardwarePicker kind="camera" label="头部全局视角" value={kit.camera} select={camera=>set({camera})}/>
+   <HardwarePicker kind="wrist" label="腕部近距视角 · D405" value={kit.wrist} select={wrist=>set({wrist})}/>
    <p>{c.head?'Odin1 用于找工位和障碍物。激光测距下限 0.2 m，精度 ±3 cm（1σ）。板边精定位需另行验证。':'无头部视角，需依靠固定工装或已知基准。'} <Ref href={doc.head}>头部规格</Ref></p>
    <p>{active?'D405 每台约 60 g，42 × 42 × 23 mm。计入支架与线束质量，检查夹爪张开、闭合及进柜时的遮挡和防撞。':'未配置腕部图像，右侧仅供选型估算。'} <Ref href={doc.wrist}>腕部规格</Ref></p>
  </div><div className="lensCalc">

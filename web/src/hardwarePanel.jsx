@@ -1,3 +1,4 @@
+import {AxisPart,HardwarePicker} from './HardwarePicker'
 import {nativePin} from './fieldIO.js'
 import React,{useEffect,useState} from 'react'
 import {ArrowUpRight,Cpu,Cable,Download,Activity} from 'lucide-react'
@@ -8,13 +9,9 @@ import {routeFor} from './stations.js'
 
 export function HostPicker({board,select,profile,controller}){
  return <div className="hostPicker">
-   <select aria-label="主控板" value={board} onChange={e=>select(e.target.value)}>
-   {['Arduino','树莓派','NVIDIA Jetson'].map(f=><optgroup key={f} label={f}>{Object.entries(hosts).filter(([,p])=>p.family===f).map(([id,p])=><option value={id} key={id}>{p.name}</option>)}</optgroup>)}
-   </select>
+   <HardwarePicker compact kind="host" label="主控板" value={board} select={select}/>
    {gateway(board)?<>
-     <label className="controllerSelect">下位机<select aria-label="下位机" value={profile.mcu} onChange={e=>controller(e.target.value)}>
-       <option value="esp32">SophiMotion ESP32-S3</option><option value="unoq">Arduino UNO Q</option>
-     </select></label>
+     <HardwarePicker kind="controller" label="下位机" value={profile.mcu} select={controller}/>
      <p className="fieldBoardNote">{profile.mcu==='esp32'?'自制板方案 · USB CDC 采集编码器和限位，预留 STEP / DIR。上位机通过 USB-CAN 控制双臂与总线伺服。':'UNO Q 独立采集输入。CAN 总线由上位机扩展。'}</p>
     </>:<small>{hosts[board].level} · 板载 MCU</small>}
  </div>
@@ -29,13 +26,11 @@ export function KitSettings({plan,io,change,kit,updateKit,profile:h,side,choose}
  const row=patch=>change(io.map((item,i)=>i===side?{...item,...patch}:item))
  return <div className="hwFields">
   <div className="seg axisSelect">{['左臂','右臂'].map((name,i)=><button key={i} onClick={()=>choose(i)} aria-pressed={i===side}>{name}</button>)}</div>
-  <Choice label="关节电机品牌" value={r.arm} set={arm=>row({arm})} options={[['dm','达妙 · 六轴 CAN'],['rs','reBot B601-RS'],['raw','通用 CAN'],['off','未接入']]}/>
-  <Choice label="升降伺服与驱动器" value={r.lift==='off'?'off':r.servo==='ms1'?r.lift:'generic'} set={v=>row(v==='off'?{lift:'off'}:v==='generic'?{servo:'generic',lift:'can'}:{servo:'ms1',lift:v})}
-   options={[['can','汇川 MS1 + SV660C · CANopen'],['step','汇川 MS1 + SV660P · 脉冲'],['generic','通用 CANopen'],['off','未接入']]}/>
-  <Choice label="上下限位" value={r.sensor} set={sensor=>row({sensor})} options={[['npn','欧姆龙 E2B · 24 V 三线 NPN'],['dry','欧姆龙 D2F · COM 干接点']]}/>
-  <Choice label="整机 IMU" value={kit.imu} set={imu=>set({imu})} options={[['HWT905','维特智能 HWT905 · RS485'],['off','未接入']]}/>
-  <Choice label="腕部 RealSense D405" value={kit.wrist} set={wrist=>set({wrist})} options={[['pair','左右各一台'],['left','仅左腕'],['right','仅右腕'],['off','不安装']]}/>
-  <Choice label="头部相机" value={kit.camera} set={camera=>set({camera})} options={[['Odin1','留形科技 Odin1 · USB 3.0'],['off','未接入']]}/>
+  {['arm','lift','encoder','limit'].map(kind=><AxisPart key={kind} kind={kind} row={r} patch={row} side={side}/>)}
+  <HardwarePicker kind="imu" label="整机 IMU" value={kit.imu} select={imu=>set({imu})}/>
+  <HardwarePicker kind="camera" label="头部相机" value={kit.camera} select={camera=>set({camera})}/>
+  <HardwarePicker kind="wrist" label="腕部 RealSense D405" value={kit.wrist} select={wrist=>set({wrist})}/>
+  {h.canChannels.length>0&&<HardwarePicker kind="can" label="CAN 转接器 · 自动匹配" value="pcan" text={'PCAN-USB FD × '+h.canChannels.length} select={()=>{}}/>}
   <h3>选型工况</h3>
   <div className="compactInputs">
     <Choice label="额外负载 / 臂" value={kit.extraKg.toString()} set={v=>set({extraKg:+v})} options={[0,.1,.25,.5,1,1.5,2,2.5].map(v=>[v,v+' kg'])}/>
@@ -79,14 +74,19 @@ export function Sizing({plan,io,kit,updateKit,profile:h,side,errors}){
  }))
  return <section className="hwStudy">
    <h2><Activity/> {side?'右':'左'}臂 · {armName(io[side])} <small>{plan.title} · {study?.steps||'—'} 步</small></h2>
-   {io[side].arm!=='dm'?<p>选择达妙电机以查看逐轴校核。</p>:!rows?<p>{errors[0]||study?.error||'正在独立运行 MuJoCo 抓放工况…'}</p>:<>
+   {io[side].arm!=='dm'?<p>在右侧选择「达妙 · 六轴 CAN」可逐轴选型和校核。</p>:<>
+    {!rows&&<p>{errors[0]||study?.error||'正在独立运行 MuJoCo 抓放工况…'}</p>}
     <div className="hwCaption"><span>各轴需求已计入 × {kit.margin} 校核系数。括号内为电机规格。</span>
-    <button onClick={suggest}>按需求建议双臂型号</button></div>
+    <button disabled={!rows} onClick={suggest}>按需求建议双臂型号</button></div>
     <table><thead><tr><th>轴</th><th>达妙 · 24 V</th><th>连续 / Nm</th><th>峰值 / Nm</th><th>转速 / rpm</th><th>初筛</th></tr></thead>
-      <tbody>{analysis[side].map(({motor:m,required:v,reasons},j)=><tr key={j}><th>J{j+1}</th><td>
-       <select aria-label={'J'+(j+1)+' 电机型号'} value={m.id} onChange={e=>pick(j,e.target.value)}>{motors.map(a=><option key={a.id} value={a.id}>{a.model}</option>)}</select>
-       </td>{[[v.rms,m.rated],[v.peak,m.peak],[v.rpm,m.rpm]].map(([a,b],i)=><td key={i} className={a>b?'over':''}>{digits(a)} <small>({b})</small></td>)}
-       <td className={reasons.length?'over':'within'}>{reasons.length?reasons.join('、')+'不足':'范围内'}</td></tr>)}</tbody>
+      <tbody>{kit.models[side].map((id,j)=>{
+        const a=rows&&analysis[side][j],m=motors.find(m=>m.id===id)
+        return <tr key={j}><th>J{j+1}</th><td>
+          <HardwarePicker compact kind="axis" scope={side?'右臂 · ':'左臂 · '} label={'J'+(j+1)+' 电机型号'} value={id} select={value=>pick(j,value)}/>
+         </td>{[['rms',m.rated],['peak',m.peak],['rpm',m.rpm]].map(([key,rating])=>
+           <td key={key} className={a&&a.required[key]>rating?'over':''}>{a?digits(a.required[key]):'—'} <small>({rating})</small></td>)}
+         <td className={!a?'':a.reasons.length?'over':'within'}>{!a?'待校核':a.reasons.length?a.reasons.join('、')+'不足':'范围内'}</td></tr>
+      })}</tbody>
     </table>
     <p>按 500 Hz 读取抓放示例的驱动力矩与重力补偿之和。连续列用周期 RMS 估算，额外载荷与已选腕相机（每台 60 g）按最大重力力臂叠加，支架和线束另计。未计新增惯性、减速器损耗或热降额。换型不改变仿真惯量，须复核安装、扭矩转速曲线与温升。</p>
     <p>采用 <Ref id="sheet">达妙 2025 手册</Ref>，不混用不同版本的规格。<Ref id="damiao">厂商型号</Ref> · 夹爪使用第 7 个逻辑节点，协议单独核对。</p>

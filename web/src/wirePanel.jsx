@@ -5,7 +5,8 @@ import {HarnessCanvas} from './harnessCanvas'
 import {routeFor} from './stations.js'
 import React,{useRef,useState,useMemo,useEffect,useLayoutEffect} from 'react'
 import {CircuitBoard,Play,Pause,RotateCcw,Undo2,Trash2,CodeXml,ArrowRight,Box,ChevronRight,AlertTriangle} from 'lucide-react'
-import {BoardSelect} from './arduino'
+import {embedded} from './arduino'
+import {HardwarePicker,PauseForSelection} from './HardwarePicker'
 import {WireCanvas} from './wireCanvas'
 import {defaults,sides} from './qIO'
 import {roles,endpoints,wireController,missingLinks,limitLevel} from './terminals'
@@ -80,13 +81,16 @@ export function WirePanel({plan=plans[1],shared,obstacle,io,board,select,device,
     if(sample.done){seek(0);pause(false)}else pause(!paused)
   }
   function reset(){pause(true);seek(0);trigger('');drop('')}
+  function selectController(controller){
+    reset();stack([]);updateKit({...kit,controller})
+  }
   function undoWire(){
     if(!undo.length||busy)return
     reset();update(undo.at(-1));stack(undo.slice(0,-1))
   }
   useEffect(()=>{
     const key=e=>{
-      if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&e.target.tagName!=='INPUT'){
+      if(!e.target.closest('dialog')&&(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&e.target.tagName!=='INPUT'){
         e.preventDefault();undoWire()
       }
     }
@@ -105,9 +109,9 @@ export function WirePanel({plan=plans[1],shared,obstacle,io,board,select,device,
       return row
     }))
   }
-  return <main className="wireBench">
+  return <PauseForSelection.Provider value={()=>pause(true)}><main className="wireBench">
     <section className={'wireMain'+(profile?' profiled':'')+(view!=='graph'?' sizing':'')}>
-      {profile&&<SheetBar view={view} go={go}/>}
+      {profile&&<SheetBar view={view} go={go} openCode={openCode} invalid={incomplete}/>}
       {parts?<Sizing {...{profile,plan,io,kit,side,errors,updateKit}}/>:view!=='graph'?<Electrical key={view} {...{view,profile,kit,updateKit,errors}}/>:<>
       <div className="wireTitle">
         <h1><CircuitBoard size={23}/>{profile?'双臂接线图':'信号配线'}</h1>
@@ -119,12 +123,12 @@ export function WirePanel({plan=plans[1],shared,obstacle,io,board,select,device,
           <button className="button" disabled={busy} onClick={openCode}><CodeXml/>查看程序</button>
         </div>
       </div>
-      {profile?<FieldCircuit key={bridge} {...{profile,plan,io,change,settings,limit}} running={!!run} locked={busy}/>:<Circuit board={bridge} {...{profile,io,change,settings,limit}} running={!!run} locked={busy} buses={device?.buses}/>}
+      {profile?<FieldCircuit key={bridge} {...{profile,plan,io,change,settings,limit,updateKit,selectController}} selectBoard={select} running={!!run} locked={busy}/>:<Circuit board={bridge} {...{profile,io,change,settings,limit}} running={!!run} locked={busy} buses={device?.buses}/>}
       <div className="wireLegend"><span>CAN H/L</span><span>编码器 A/B</span><span>限位</span><span>STEP / DIR</span> {profile&&<><span className="vcc">电源</span><span className="gnd">回流</span></>}<small>{profile?'信号与直流支路 · 动力、制动及屏蔽见端子表':'自动生成 io_config.h'}</small></div></>}
     </section>
     <aside className="studioSide wireSide">
       <div className="qLine"><h2>{profile?'主控平台':'Arduino 主板'}</h2><span className="qBadge">{plan.key?plan.name:'方案 B'}</span></div>
-      {profile?<HostPicker {...{board,select,profile}} controller={controller=>{reset();stack([]);updateKit({...kit,controller})}}/>:<BoardSelect {...{board,select}} disabled={!!device||busy}/>}
+      {profile?<HostPicker {...{board,select,profile}} controller={selectController}/>:<HardwarePicker compact label="主控板" kind="arduino" value={board} select={select} disabled={!!device||busy||!!embedded}/>}
       {!profile&&<a className="qLink" href="#wiring/research">多主控与品牌选型 ↗</a>}
       <div className="seg axisSelect"><button aria-pressed={!parts&&!edit} onClick={()=>{if(parts)go("graph");show(false)}}>MuJoCo 联动</button>
         <button aria-pressed={edit} onClick={()=>settings(side)}>元件设置</button>{profile&&<button aria-pressed={parts} onClick={examine}>品牌选型</button>}</div>
@@ -160,5 +164,5 @@ export function WirePanel({plan=plans[1],shared,obstacle,io,board,select,device,
           {profile&&<p>{profile.host.strategy} {profile.canChannels.length} 路 CAN，按需配置扩展接口。</p>}<p>虚拟编码器按 10 计数/mm 换算。联动仅在浏览器运行，不向主板发指令。</p>
         </div>}
     </aside>
-  </main>
+  </main></PauseForSelection.Provider>
 }

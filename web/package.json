@@ -10,6 +10,7 @@
     "build": "node tools/build.mjs",
     "test:physics": "esbuild tools/dynamics.mjs --bundle --platform=node --format=esm --external:@mujoco/mujoco --outfile=build/dynamics.mjs && node build/dynamics.mjs",
     "test:pick": "node tools/pick.mjs",
+    "test:products": "node tools/products.mjs",
     "test:wiring": "node tools/wiring.mjs",
     "test:q": "python3 tools/test-q.py",
     "test:studio": "python3 -B tools/test-studio.py",

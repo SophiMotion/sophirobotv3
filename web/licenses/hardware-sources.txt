@@ -1,0 +1,71 @@
+SophiMotion 硬件选型图源
+产品图、系列图和商标归各自权利人所有。展示供选型辨识，请以准确型号的铭牌和技术文件为准。
+
+unoq.jpg  Arduino
+https://store.arduino.cc/cdn/shop/files/ABX00162_01.iso_934x700.jpg?v=1796297678
+
+ventunoq.jpg  Circuit Digest
+https://circuitdigest.com/sites/default/files/inlineimages/u5/Arduino_VENTUNO_Q_Product.jpg
+
+pi5.jpg  Adafruit
+https://www.adafruit.com/images/480x360/5813-01.jpg
+
+nano.jpg  NVIDIA
+https://d29g4g2dyqv443.cloudfront.net/sites/default/files/akamai/embedded/images/jetsonNano/gettingStarted/jetson-nano-dev-kit-top-r6-HR-B01.png
+
+xavier.jpg  NVIDIA
+https://d29g4g2dyqv443.cloudfront.net/sites/default/files/akamai/embedded/images/jetsonNX/embedded-jetson-xavier-nx-devKit-diagrammed-image-v2.jpg
+
+orinNano.jpg  NVIDIA
+https://www.nvidia.com/content/nvidiaGDC/us/en_US/autonomous-machines/embedded-systems/jetson-orin/_jcr_content/root/responsivegrid/nv_container_1336425203/nv_image.coreimg.jpeg/1787666715871/jetson-orin-nano-super-dev-kit-ari.jpeg
+
+orinNX.jpg  NVIDIA
+https://www.nvidia.com/content/nvidiaGDC/us/en_US/autonomous-machines/embedded-systems/jetson-orin/_jcr_content/root/responsivegrid/nv_container_copy_1594721673/nv_container/nv_teaser_copy.coreimg.jpeg/1787666716561/nvidia-jetson-orin-nx-3c33-d-2x.jpeg
+
+agx.jpg  NVIDIA
+https://www.nvidia.com/content/nvidiaGDC/us/en_US/autonomous-machines/embedded-systems/jetson-orin/_jcr_content/root/responsivegrid/nv_container_1736846491/nv_image.coreimg.jpeg/1787666716022/jetson-agx-orin-developer-kit-assets-2c50-d-2x.jpeg
+
+esp32.png  Espressif
+https://www.espressif.com/sites/default/files/modules/ESP32-S3-WROOM-1%20S_0.png
+
+rs.webp  Seeed Studio
+https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp
+
+pcan.jpg  PEAK-System
+https://www.peak-system.com/fileadmin/images/products/hardware/PCAN-USB-FD/PEAK-System_PCAN-USB-FD_IPEH-004022.jpg
+
+wrist.png  RealSense
+https://www.realsenseai.com/wp-content/uploads/2025/07/D-405.png
+
+Odin1.webp  Manifold
+https://www.manifoldtech.cn/_assets/images/product/odin1/cta-product.1308.cbf8bdda60.webp
+
+HWT905.jpg  WitMotion
+https://m.media-amazon.com/images/I/81K9tZvs1hL.pdf#page=12
+
+4310.jpg  DAMIAO
+https://www.worldrobotconference.com/profile/robot/download/2025/06/30/达妙科技DAMIAO%20-%202025年产品选型手册_20250630192546A441.pdf#page=8
+
+4340.jpg  DAMIAO
+https://www.worldrobotconference.com/profile/robot/download/2025/06/30/达妙科技DAMIAO%20-%202025年产品选型手册_20250630192546A441.pdf#page=10
+
+8009P.jpg  DAMIAO
+https://www.worldrobotconference.com/profile/robot/download/2025/06/30/达妙科技DAMIAO%20-%202025年产品选型手册_20250630192546A441.pdf#page=18
+
+10010.jpg  DAMIAO
+https://www.worldrobotconference.com/profile/robot/download/2025/06/30/达妙科技DAMIAO%20-%202025年产品选型手册_20250630192546A441.pdf#page=19
+
+sv660.jpg  Inovance
+https://portal-file.inovance.com/owfile/ProdDoc/CY/19120119-CY/A01/19120119-CY_A01%E3%80%8ASV660%20Series%20Servo%20Drives_EN%E3%80%8B20220602_Web.pdf#page=14
+
+ms1.jpg  Inovance
+https://portal-file.inovance.com/owfile/ProdDoc/CY/19120119-CY/A01/19120119-CY_A01%E3%80%8ASV660%20Series%20Servo%20Drives_EN%E3%80%8B20220602_Web.pdf#page=8
+
+npn.jpg  OMRON
+https://8z1xg04k.tinifycdn.com/images/E2B-M12KSx-WP-x.jpg?resize.method=fit&resize.width=400&resize.height=400
+
+dry.jpg  OMRON
+https://omronfs.omron.com/en_US/ecb/products/pdf/en-d2f-aq.pdf#page=1
+
+encoder.jpg  OMRON
+https://8z1xg04k.tinifycdn.com/images/E6B2-CWZ6C-500PR-x.jpg?resize.method=fit&resize.width=400&resize.height=400

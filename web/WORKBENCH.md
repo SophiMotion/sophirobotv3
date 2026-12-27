@@ -35,6 +35,12 @@
 
 ### 主控与品牌选型
 
+在[品牌选型](./index.html#wiring/research/A13_printing/parts)点击右侧主控、下位机或设备图片查看型号、供电、电流口径、通信接口和规格资料。主控支持按品牌筛选或输入型号和接口搜索。切换主控时读取当前机型在该主控下保存的配置。达妙关节在左臂或右臂表格中逐轴选择。
+
+在[拖拽配线](./index.html#wiring/research/A13_printing/graph)也可以点击主控、下位机和各设备换型。选择后自动更新线芯、端子表和供电表。切换三线 NPN 和干接点时会改变线数，切换汇川 CANopen 与 STEP / DIR 时会改变端口。B601-RS 使用独立的 [48 V 配套电源](https://files.seeedstudio.com/Bazaar/product_pdf/100054289.pdf#page=3)，电源容量与手臂负载电流要分开核算。
+
+「查看程序」显示当前配置生成的 `io_config.h`，ESP32-S3 还可下载 `sophi_motion.ino`。双臂必需的设备或接线缺失、引脚冲突时会提示位置并暂停生成。程序包含选型参数、输入读取与控制目标映射。相机和 IMU 由主机处理，改选设备不会烧录主板或使能电机。详见[选型图源](./licenses/hardware-sources.txt)，系列图和模组图已单独标注。
+
 在 [I/O 接线](./index.html#wiring/research/A12_coffee) 切换主控。Arduino UNO Q、VENTUNO Q 使用板载 MCU。[树莓派 5](https://www.raspberrypi.com/products/raspberry-pi-5/) 和 [Jetson](https://developer.nvidia.com/embedded/jetpack-archive) 方案默认采用 SophiMotion ESP32-S3 原型下位机，保留独立 UNO Q 可选。双臂和 CANopen 升降走上位机 USB-CAN。Nano 和 Xavier NX 规划外部 ROS 主机，Orin Nano、Orin NX、AGX Orin 规划 JetPack 6 与 Humble。Jetson 载板型号、USB 扩展和平台驱动须独立核对。板型切换不会安装系统或驱动。
 
 - 双臂默认使用达妙 CAN，六个旋转轴逐轴选择，第七节点预留夹爪。按[达妙 2025 选型手册](https://www.worldrobotconference.com/profile/robot/download/2025/06/30/达妙科技DAMIAO%20-%202025年产品选型手册_20250630192546A441.pdf)的 24 V 规格估算。与[现售版本](https://www.mdmbot.com/index.php?c=category&id=2)可能不同，需核对后缀、电压、固件、主站反馈 ID 和通信模式。建议型号只比较表列范围，未计换型对机械结构和质量分布的影响。

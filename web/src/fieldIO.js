@@ -31,8 +31,8 @@ export function harness(row,i){
    add(group,key+'Ref','CAN GND',name+' · 3 GND','ground',base+3)
  }
  can('bus','bus',10)
- if(row.arm==='dm'||row.arm==='off'){
-   add('bus','armV','DC +','臂电源 +24 V','power','P+')
+ if(row.arm==='dm'||row.arm==='rs'||row.arm==='off'){
+   add('bus','armV','DC +',row.arm==='rs'?'臂电源 +48 V':'臂电源 +24 V','power','P+')
    add('bus','armG','DC −','臂电源 0 V','ground','P-')
  }
  if(row.lift==='step'){

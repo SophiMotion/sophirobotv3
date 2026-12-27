@@ -1,3 +1,4 @@
+import {hostModels} from './partSpecs.js'
 import {controllers,espPads} from './fieldIO.js'
 import {sheetFor} from './wiringSheet.js'
 // Hardware profiles are proposals. No board provisioning, bus transmission or enabling drives.
@@ -66,7 +67,7 @@ export function hardwareProfile(plan,board,rows,kit){
  const odin=kit.camera==='Odin1',imu=kit.imu==='HWT905'
  if(odin)warnings.push('核对 Odin1 的 USB 3.0 带宽、供电和目标系统 SDK。未验证时使用兼容的外部主机。')
  const gripper='第 7 节点为夹爪逻辑地址，实物协议另核'
- const profile={host:{id:board,...host},mcu,ioBoard:controllers[mcu],bridge:gateway(board)?(mcu==='esp32'?'USB CDC · SophiMotion ESP32-S3':'USB · Arduino UNO Q'):'板内 MCU',
+ const profile={host:{id:board,...host,model:hostModels[board]},mcu,ioBoard:controllers[mcu],bridge:gateway(board)?(mcu==='esp32'?'USB CDC · SophiMotion ESP32-S3':'USB · Arduino UNO Q'):'板内 MCU',
   ...(mcu==='esp32'?{controller:{name:controllers[mcu],module:'ESP32-S3-WROOM-1-N8',status:'原型设计 · 未制板验证',usb:{dm:19,dp:20},logicV:3.3,availableGPIO:Object.values(espPads),role:'双路 A/B、四路隔离限位、预留脉冲输出。CAN 由上位机处理。'}}:{}),
   rosTarget:remote?'外部 ROS 2 主机':host.name,rosDistro:board==='pi5'?'jazzy':'humble',canChannels,
   imu:imu?{brand:'维特智能',model:'HWT905 · RS485 版',link:'隔离 USB-RS485 · Modbus',topic:'/imu/data'}:null,

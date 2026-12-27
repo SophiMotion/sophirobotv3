@@ -1,4 +1,5 @@
-import {espPads,missingConductors,nativeRows,slotFor,routes as gpioKeys} from './fieldIO.js'
+import {devices} from './partSpecs.js'
+import {limitModel,espPads,missingConductors,nativeRows,slotFor,routes as gpioKeys} from './fieldIO.js'
 import {hardwareProfile,mcuFor,initialKit} from './hardware.js'
 // I/O routing is shared by the editor, generated code and integration tests.
 import {missingLinks,pins,padMap,endpoints,isLink,roles,isBus,limitLevel} from './terminals.js'
@@ -56,7 +57,35 @@ export function checkIO(rows,board='unoq'){
   return errors
 }
 
-export function generateIO(rows,board='unoq',plan){
+// Compile the selection into the same header as the pin map. Host-only devices
+// describe configuration for the bridge and never cause actuator output.
+function hardwareDefinitions(h,rows){
+  if(!h)return []
+  const out=['// Selected hardware profile. No CAN transmission or motor enable.']
+  const text=(key,value)=>out.push('constexpr char P03_'+key+'[] = '+JSON.stringify(value)+';')
+  text('HOST',h.host.name+' / '+h.host.model)
+  text('MCU',h.controller?.module||h.ioBoard)
+  text('IMU',h.imu?'HWT905-RS485':'off')
+  text('HEAD',h.camera?'Odin1':'off')
+  text('WRIST_LEFT',h.sheet.cameras.wrists.some(c=>c.side==='left')?'D405':'off')
+  text('WRIST_RIGHT',h.sheet.cameras.wrists.some(c=>c.side==='right')?'D405':'off')
+  if(h.canChannels.length)text('CAN_ADAPTER',devices.pcan[0])
+  out.push('constexpr unsigned P03_CAN_BUDGET_HZ = '+Number(h.parameters.hz)+';')
+  rows.forEach((r,i)=>{
+    const key=i?'R_':'L_'
+    const joints=h.actuators[i].joints
+    text(key+'ARM',r.arm==='rs'?'B601-RS':r.arm==='dm'?'DAMIAO':r.arm==='raw'?'CAN':'off')
+    if(r.arm!=='off')out.push('constexpr unsigned long P03_'+key+'CAN_BPS = '+Number(r.rate)+'UL;')
+    for(const [j,m] of joints.entries())text(key+'J'+(j+1),m.model)
+    text(key+'DRIVE',r.lift==='off'?'off':r.servo==='ms1'?devices[r.lift][0]:r.lift==='can'?'CANopen':'STEP/DIR')
+    if(r.lift!=='off'&&r.servo==='ms1')text(key+'LIFT_MOTOR',devices.ms1[0])
+    text(key+'ENCODER',r.encoder==='ab'?devices.ab[0]:'off')
+    text(key+'LIMIT',r.limit==='off'?'off':limitModel(r))
+  })
+  return out
+}
+
+export function generateIO(rows,board='unoq',plan,hardware){
   board=mcuFor(board)
   const errors=checkIO(rows,board)
   if(errors.length)return '#error "Incomplete or conflicting wiring"\n// '+errors.join('\n// ')
@@ -91,7 +120,7 @@ export function generateIO(rows,board='unoq',plan){
       data.push(r.limit==='off'?'-1L':'(long)(digitalRead('+pin+') == '+limitLevel(r,true)+')')
     }
   })
-  return ['#pragma once',...(esp?['#include <Arduino.h>','// SophiMotion ESP32-S3-WROOM-1-N8 | USB CDC GPIO19/20 reserved']:[]),'// '+board+' / P03-'+(plan?.id||'B')+' : simulated outputs, physical inputs only.',...defs,
+  return ['#pragma once',...(esp?['#include <Arduino.h>','// SophiMotion ESP32-S3-WROOM-1-N8 | USB CDC GPIO19/20 reserved']:[]),'// '+board+' / P03-'+(plan?.id||'B')+' : simulated outputs, physical inputs only.',...hardwareDefinitions(hardware,rows),...defs,
     '// Node + target (urad for joints, um for grip/CAN lift, 200 steps/mm for STEP).',
     'struct P03Target { const char *port; int node; int32_t value; };',
     'P03Target jointTargets[2][7], liftTargets[2];',
@@ -121,9 +150,9 @@ export function savedIO(plan,board){
 export function wiringConfig(plan,board,rows,kit=initialKit(plan,board)){
   const mcu=mcuFor(board,kit)
   const errors=checkIO(rows,mcu)
-  if(missingLinks(rows).length)errors.push('接线未完成')
+  for(const [i,k] of missingLinks(rows))errors.push('接线未完成 · 请连接'+sides[i]+'侧'+roles[k][0])
   const hardware=hardwareProfile(plan,board,mcu==='esp32'?slots(rows):rows,kit)
   const io={application:plan.key,...(plan.scene?{scene:plan.scene.id}:{}),board,rows:nativeRows(rows,mcu),hardware,errors}
-  const header=errors.length?null:generateIO(rows,mcu,plan)
+  const header=errors.length?null:generateIO(rows,mcu,plan,hardware)
   return {io,header,sketch:header&&mcu==='esp32'?espSketch(header):null}
 }

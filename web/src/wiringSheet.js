@@ -1,21 +1,22 @@
+import {devices,phase,hostModels} from './partSpecs.js'
 import {harness,limitJack,limitModel,sensorDoc,espDoc} from './fieldIO.js'
 import {padMap,limitLevel,diagramLink} from './terminals.js'
 
 // Reference BOM. Keep supply capacity, measured input, phase current and contact
 // ratings separate. A signal assignment never certifies a harness.
-const boardPower={
+export const boardPower={
  unoq:['USB-C','5 V DC','≥ 3 A 电源','USB 主机模式需带供电的转接器，避免反灌。'],
  ventunoq:['DC 圆孔','12 V DC','5 A 电源','按 7–24 V 圆孔方案，最大 5 A。VIN、端子排额定值不同。'],
  pi5:['USB-C PD','5.1 V DC','5 A 电源','树莓派官方 27 W 电源。'],
  nano:['B01 · J25','5 V DC','4 A 电源','仅原版 4 GB 开发套件圆孔方案，核对 J48。'],
  xavier:['开发套件 DC','19 V DC','2.37 A 电源','核对 P3509 载板和适配器铭牌。'],
  orinNano:['开发套件 DC','19 V DC','2.37 A 参考','按 P3768 载板核对总功耗、风扇和 USB 负载。'],
- orinNX:['P3768 参考载板','19 V DC','按载板复核','模组不能直接接 19 V。需按功耗模式和外设另配电源。'],
+ orinNX:['P3768 参考载板','19 V DC','2.37 A 套件电源参考','仅为载板适配器参考，模组不能直接接 19 V。高功耗模式与外设需另核。'],
  agx:['开发套件 USB-C PD','20 V DC','4.5 A 档','仅 AGX Orin 开发套件 90 W PD 适配器。']
 }
-const phase={4310:[3.7,7.2],4340:[3,8],'8009P':[18.6,40],10010:[18.4,80.2]}
 export const refs={
  esp32:espDoc,npn:sensorDoc,
+ rs:'https://files.seeedstudio.com/Bazaar/product_pdf/100054289.pdf#page=3',
  unoq:'https://docs.arduino.cc/tutorials/uno-q/power-specification',
  ventunoq:'https://docs.arduino.cc/tutorials/ventuno-q/user-manual',
  pi5:'https://www.raspberrypi.com/products/27w-power-supply/',
@@ -61,14 +62,15 @@ export function sheetFor(plan,rows,h,mcu){
    lines.push({key,values:[id,group,from,signal,to,note,kit.records?.[key]||'']})
  }
  const load=(label,model,voltage,current,note,source)=>power.push([label,model,voltage,current,note,doc[source]||''])
+ const part=(label,id,model=devices[id][0])=>load(label,model,...devices[id].slice(1))
  const [socket,v,a,detail]=boardPower[host.id]
- load('主控',host.name+' · '+socket,v,a,detail,host.id)
+ load('主控',host.name+' · '+hostModels[host.id]+' · '+socket,v,a,detail,host.id)
  if(esp){
-   load('下位机','SophiMotion · ESP32-S3-WROOM-1-N8','5 V DC 输入','1 A 预留','原型预算，非实测。独立稳压至 3.3 V，ESP32-S3 供电能力至少 500 mA。另核整板峰值。','esp32')
+   part('下位机','esp32','SophiMotion · '+devices.esp32[0])
    cable('P-03','主控','独立 5 V 逻辑电源','+5 V','J7.1 · 下位机 VIN','原型设计，核对极性及防反灌')
    cable('P-04','主控','逻辑 0 V','GND','J7.2 · 下位机 GND','与 USB 逻辑侧同参考，禁止跨接限位现场地')
  }else if(host.id!==mcu)load('采集板',h.ioBoard+' · USB-C',...boardPower[mcu].slice(1,3),'独立供电的 USB 数据链路，核对电源协商。',mcu)
- if(canChannels.length)load('CAN 转接',canChannels.length+' × PCAN-USB FD · IPEH-004022','USB 5 V','≤ 170 mA / 只','每个逻辑通道独占一只。按序列号绑定接口，启用经典 CAN。','pcan')
+ if(canChannels.length)part('CAN 转接','pcan',canChannels.length+' × '+devices.pcan[0])
  rows.forEach((r,i)=>{
    const prefix=i?'R':'L',side=i?'右':'左'
    const conductors=harness(r,i)
@@ -99,12 +101,15 @@ export function sheetFor(plan,rows,h,mcu){
        for(const label of ['H','L'])for(const [j,m] of arm.joints.entries()){
          wire('J'+(j+1)+label,'臂总线',(r.bus||'未分配')+' 总线分接 '+(j+1),'CAN_'+label,side+' J'+(j+1)+' · ID '+(ids[j]||'?'),m.model+(m.id==='4310'?' · XT30(2+2)-F':' · 按版本核对线序'))
        }
+     }else if(r.arm==='rs'){
+       part(side+'臂','rs')
+       for(const [n,sign] of ['+','−'].entries())wire('P'+(n?'-':'+'),'臂动力','配套电源 '+(n?'0 V':'+48 V'),'DC'+sign,side+'臂 B601-RS 分线板 '+(n?'0 V':'48 V'),'按配套线束核对方向，严禁与 24 V 臂电源混接')
      }else load(side+'臂',arm.arm,'待核','待核','取得线束规格后核对供电与针序。')
      load(side+'夹爪','ID '+(ids[6]||'?')+' · 待定','待核','待核','需确认夹爪型号、总线协议、峰值和回流。')
    }
    if(r.lift!=='off'){
-     const isCAN=r.lift==='can',series=isCAN?'SV660C':'SV660P'
-     const ms=r.servo==='ms1',drive=ms?series+'S2R8I':'通用驱动器'
+     const isCAN=r.lift==='can'
+     const ms=r.servo==='ms1',drive=ms?devices[r.lift][0]:'通用驱动器'
      if(isCAN)bus(r.liftBus,drive+' #'+r.node,20,true)
      else for(const [j,key] of ['step','dir'].entries()){
        const signal=j?'SIGN':'PULS'
@@ -112,8 +117,8 @@ export function sheetFor(plan,rows,h,mcu){
        for(const n of [0,1])wire(21+j*3+n,'升降','差分驱动器 OUT'+(i*2+j+1)+(n?'−':'+'),signal+(n?'−':'+'),drive+(ms?' CN1.'+[41,43,37,39][2*j+n]:' 待核'),'低速差分脉冲，不能直连 GPIO')
      }
      if(ms){
-       load(side+'升降驱动',drive,'单相 AC 200–240 V','4.6 A 输入','50/60 Hz · 400 W 示例，输出三相 2.8 A。须复核铭牌和控制电源。',series)
-       load(side+'升降电机','MS1H1-40B30CB-A331Z','驱动器三相输出','2.8 A 额定','400 W · 1.27 N·m · 3000 rpm。升降需另核抱闸、防坠及后缀。','servo')
+       part(side+'升降驱动',r.lift)
+       part(side+'升降电机','ms1')
        wire(26,'升降','独立交流支路','主电源',drive+' 电源端','市电仅列回路，主回路及控制电源由电气人员核对')
        for(const [n,s] of ['U','V','W','PE'].entries())wire('M'+n,'升降',drive+' '+s,s,'MS1 '+s,'原厂动力线 · PE 接保护地排')
        wire(27,'升降','MS1 编码器','原厂反馈线',drive+' CN2','整线直连，不能分接 A/B')
@@ -124,7 +129,7 @@ export function sheetFor(plan,rows,h,mcu){
    }
    if(r.encoder==='ab'){
      const enc=side+'外置编码器',jack='J'+(i+5)+'.'
-     load(enc,'欧姆龙 E6B2-CWZ1X · 1000 P/R','5 V ±5%','≤ 160 mA','线驱动输出。按丝杠导程和计数边沿换算，不复用伺服反馈。','encoder')
+     part(enc,'ab','欧姆龙 '+devices.ab[0])
      wire(30,'编码器',jack+'1 · 5 V 传感器电源','+5 V',enc+' 棕 VCC','独立稳压，核对纹波')
      wire(31,'编码器',jack+'2 · 传感器 0 V','0 V',enc+' 蓝 GND','检查接收器共模范围')
      for(const [j,key] of ['a','b'].entries()){
@@ -141,11 +146,11 @@ export function sheetFor(plan,rows,h,mcu){
        wire(n+'V','限位',jack+'.1 · 现场 +24 V','VCC · 棕',title+' 棕 BN','现场电源经支路保护分配，禁止接 MCU 3.3 V')
        wire(n+1,'限位',jack+'.2 · 现场 0 V','GND · 蓝',title+' 蓝 BU','传感器电源回流，不跨接隔离后的逻辑地')
        wire(n,'限位',title+' 黑 BK','SIGNAL · NPN '+name,jack+'.3 → 隔离 DI'+channel,'NPN 下拉。输入负载在现场 +24 V 与 OUT 之间，核对导通阈值与残压')
-       load(title,'欧姆龙 '+limitModel(r)+' · NPN '+name,'10–30 V DC · 选 24 V','≤ 10 mA / 只','传感器自耗，不含输出负载。4 mm 电感式，需金属靶。','npn')
+       part(title,'npn','欧姆龙 '+limitModel(r)+' · NPN '+name)
      }else{
        wire(n,'限位',jack+'.3 · 隔离 DI'+channel,name,title+' '+name,'5 V 触点回路，按输入模块核对电流。J 端子 1 留空')
        wire(n+1,'限位',title+' COM','回流',jack+'.2 · 现场 0 V','与板侧隔离，勿跨接两侧地')
-       load(title,'欧姆龙 D2F-01L-AQ · '+name,'干接点','5 V / 1 mA 最小适用负载','现场侧示例 5 V / 5 mA，闭合时输出拉低。无安全等级。','limit')
+       part(title,'dry','欧姆龙 '+devices.dry[0]+' · '+name)
      }
      wire(n+2,'限位',title+' · 隔离板侧 OC'+channel,'3.3 V 上拉',pin(r[key]),'低有效隔离输入，正常 '+limitLevel(r,false)+' / 触发 '+limitLevel(r,true))
    }
@@ -179,19 +184,19 @@ export function sheetFor(plan,rows,h,mcu){
  if(canChannels.length||cameras.wrists.length||h.imu)load('USB 扩展','独立供电 Hub · 待定','按设备复核','待核','仅转接器最大电流合计 '+170*canChannels.length+' mA。另核腕相机和隔离转换器的启动峰值。')
  if(h.imu){
    load('IMU 转换','隔离 USB-RS485 · 待定','USB 5 V','待核','按转换器资料确认共模、端接和供电。')
-   load('IMU','维特 HWT905-RS485','5–36 V DC','9 mA 表列','选 12 V · 仅对应 v23-0616 的 485 版。','imu')
+   part('IMU','HWT905','维特 '+devices.HWT905[0])
    for(const [i,[color,s,to]] of [['红','VCC','12 V DC'],['黑','GND','12 V 回路 0 V'],['黄','A','隔离 USB-RS485 A'],['绿','B','隔离 USB-RS485 B']].entries())
      cable('I-0'+(i+1),'感知','HWT905-RS485 · '+color,s,to,i<2?'核对该版线色与极性':'核对收发器 A/B 定义和终端匹配')
    cable('I-05','感知','隔离 USB-RS485','USB',h.rosTarget,'核对隔离侧参考端与波特率')
  }
  if(h.camera){
-   load('头部相机','留形科技 Odin1 · O1','12 V DC','0.92 A / 2 A','按额定 11 W、峰值 24 W 折算。独立 12 V / 2 A 输入。','head')
+   part('头部相机','Odin1','留形科技 '+devices.Odin1[0])
    for(const [i,v] of ['+12 V','0 V'].entries())cable('H-0'+(i+1),'感知','头部独立电源',v,'Odin1 DC '+(i?'回路':'输入'),'核对 DC 插头规格与极性')
    cable('H-03','感知','Odin1 数据口','USB 3.0',h.rosTarget+' · 根端口 A','先确认 SDK 和实际 USB 速率')
  }
  for(const {side} of cameras.wrists){
    const name=side==='left'?'左腕':'右腕'
-   load(name+'相机','RealSense D405','USB 5 V','约 310 mA','深度 + IR 推流 1.55 W 折算，不能用作端口峰值。','wrist')
+   part(name+'相机','wrist','RealSense '+devices.wrist[0])
    cable(side==='left'?'W-01':'W-02','感知',name+' D405 USB-C','USB 3.x',h.rosTarget+' · 根端口 '+(side==='left'?'B':'C'),'数据与供电同线，端口为规划编号，核查拖链应力')
  }
  return {revision:'候选线表 v3 · 未经实物核对',lines,power,cameras,doc}

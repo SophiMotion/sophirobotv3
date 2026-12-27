@@ -20,6 +20,8 @@ MIME = {"index.html": "text/html; charset=utf-8", "app.js": "text/javascript; ch
         "style.css": "text/css; charset=utf-8", "assets/brand.svg": "image/svg+xml",
         "assets/geist.woff2": "font/woff2"}
 MIME.update({f.relative_to(WWW).as_posix(): 'image/webp' for f in (WWW/'assets/scenes').glob('*.webp') if f.is_file() and not f.is_symlink()})
+for ext, mime in [('jpg','image/jpeg'),('webp','image/webp'),('png','image/png')]:
+    MIME.update({f.relative_to(WWW).as_posix(): mime for f in (WWW/'assets/hardware').glob('*.'+ext) if f.is_file() and not f.is_symlink()})
 CODE = token_hex(6)
 LOCK = Lock()
 OPS = {"status": 0, "run": 1, "pause": 2, "reset": 3}

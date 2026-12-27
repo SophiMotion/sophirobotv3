@@ -2,8 +2,10 @@ import React,{useEffect,useRef,useState} from 'react'
 import {ArrowDown,ArrowUpRight,X} from 'lucide-react'
 import {HostDrawing} from './hostDrawing'
 import {BoardFace,HardwareArt} from './boardArt'
+import {HardwarePicker,AxisPart} from './HardwarePicker'
+import {catalogs} from './productCatalog.js'
 import {gateway,armName} from './hardware.js'
-import {deviceNames,harness,limitModel,nativePin,wireColors,setWire} from './fieldIO.js'
+import {deviceNames,harness,nativePin,wireColors,setWire} from './fieldIO.js'
 import {sides,defaults,checkIO} from './qIO.js'
 import {diagramLink,padMap,pins,rewire,limitLevel} from './terminals.js'
 
@@ -39,33 +41,31 @@ function Prototype(){
    {[56,149].map((x,i)=><g key={x}><rect x={x} y="194" width="18" height="14" fill="#a2b1b6"/><circle cx={x+9} cy="201" r="5" fill={i?'#32cfa3':'#18212c'}/></g>)}
  </svg>
 }
-function Centre({profile:h}){
+function BoardTarget({kind,value,select,children}){
+ const label=kind==='host'?'主控板':'下位机'
+ return <HardwarePicker {...{kind,value,select,label}} trigger={(open,product)=>
+   <button type="button" onClick={open} aria-label={'更换'+label+'，'+product.title} aria-haspopup="dialog"
+     title={product.model+' · '+product.voltage+' · '+product.current}>{children}</button>
+ }/>
+}
+function Centre({profile:h,selectBoard,selectController}){
+ const host={kind:'host',value:h.host.id,select:selectBoard}
+ const lower=gateway(h.host.id)?{kind:'controller',value:h.mcu,select:selectController}:host
  const esp=h.mcu==='esp32'
  return <div className="fieldCentre">
-   <div className="fieldHost">
+   <div className="fieldHost"><BoardTarget {...host}>
     {gateway(h.host.id)?<svg viewBox="372 32 268 86"><HostDrawing profile={h}/></svg>:<><strong>{h.host.name}</strong><small>USB-CAN × {h.canChannels.length} · DB9</small></>}
-   </div>
+   </BoardTarget></div>
    <div className="fieldLink"><ArrowDown size={15}/>{esp?'USB CDC · 115200':gateway(h.host.id)?'USB 数据':'板内 MCU'}</div>
-   <div className="fieldLower">
+   <div className="fieldLower"><BoardTarget {...lower}>
      <strong>{h.ioBoard}</strong>
      <small>{esp?'WROOM-1-N8 · 原型方案':h.mcu==='unoq'?'STM32U585':'STM32H5F5'}</small>
      {esp?<Prototype/>:<svg viewBox="345 174 310 326"><BoardFace board={h.mcu}/></svg>}
      <small>{esp?'J7 · 独立 5 V 输入':'配套外置接口板'} · 3.3 V I/O</small>
-   </div>
+   </BoardTarget></div>
    <div className="fieldCondition"><b>J5 / J6　差分接收</b><small>A± / B± → AM26LV32E</small>
    <b>J1 – J4　隔离输入</b><small>DI → 光耦 → 3.3 V GPIO</small></div>
  </div>
-}
-function Sensor(){
- return <svg viewBox="0 0 66 66"><g transform="rotate(-36,33,33)">
-  <path d="M0 33H23" stroke="#1c2837" strokeWidth="6"/>
-  <rect x="11" y="21" width="49" height="24" rx="4" fill="#8395a6"/>
-  {Array.from({length:11},(_,j)=><path key={j} stroke="#dce6ef" strokeWidth="1.8" d={'M'+(15+3.6*j)+' 21l3 24'}/>)}
-  <rect x="18" y="16" width="10" height="34" rx="3" fill="#44566c"/>
-  <rect x="31" y="16" width="9" height="34" rx="3" fill="#718399"/>
-  <rect x="54" y="21" width="8" height="24" rx="2" fill="#198ac3"/>
-  <circle cx="13" cy="31" r="2.5" fill="#efaa28"/>
- </g></svg>
 }
 function PortTable({profile:h,rows,close,settings}){
  const ref=useRef()
@@ -85,19 +85,44 @@ function PortTable({profile:h,rows,close,settings}){
   <a target="_blank" rel="noreferrer" href={diagramLink(h.mcu)}>{h.mcu==='esp32'?'乐鑫硬件设计指南':'Arduino 官方引脚图'} <ArrowUpRight size={15}/></a>
  </dialog>
 }
-function Device({group,r,i,settings,active}){
- const isLimit=['upper','lower'].includes(group),npn=r.sensor==='npn'
+function Device({group,r,i,active,profile,patch,locked}){
+ const kind={bus:'arm',lift:'lift',ab:'encoder',upper:'limit',lower:'limit'}[group]
+ const joints=group==='bus'?profile.actuators[i].joints:[]
  const caption={bus:armName(r),lift:r.servo==='ms1'?(r.lift==='step'?'SV660P':'SV660C'):'通用驱动',ab:'E6B2-CWZ1X'}
- const desc={bus:'J1–J6 · 夹爪',lift:r.lift==='step'?'隔离差分':'CANopen',ab:'差分 · 5 V'}
- return <button type="button" className="fieldDevice" onClick={()=>settings(i)} aria-label={'设置'+sides[i]+deviceNames[group]}>
-   {isLimit&&npn?<Sensor/>:<svg viewBox="0 0 66 66"><HardwareArt type={group} active={active}/></svg>}
-   <div><strong>{deviceNames[group]}</strong>
-   <small>{isLimit?(npn?'NPN':'干接点')+' · '+r.limit.toUpperCase():caption[group]}</small>
-   <small title={isLimit?limitModel(r):undefined}>{isLimit?(npn?'24 V':'D2F')+' · '+limitLevel(r,active):desc[group]}</small></div>
- </button>
+ const npn=r.sensor==='npn'
+ const desc={bus:r.arm==='rs'?'48 V · CAN':'CAN',lift:r.lift==='step'?'STEP / DIR':'CANopen',ab:'差分 · 5 V'}
+ return <AxisPart kind={kind} row={r} patch={patch} side={i} trigger={(open,product)=>{
+   const off=product?.id==='off'
+   const image=joints.length?catalogs.axis.find(m=>m.id===joints[0].id)?.image:product?.image
+   const models=joints.map(m=>m.id)
+   return <button type="button" className="fieldDevice" onClick={open} disabled={locked} aria-haspopup="dialog"
+     title={joints.length?joints.map(m=>m.model).join(' / '):product?.model} aria-label={'设置'+sides[i]+deviceNames[group]}>
+     {image?<img src={image} alt=""/>:<svg viewBox="0 0 66 66"><HardwareArt type={group} active={active}/></svg>}
+     <div><strong>{deviceNames[group]}</strong>
+     {off?<small>未接入</small>:joints.length?<><small>达妙 · 24 V</small><small>{[...new Set(models)].join(' / ')}</small></>:<>
+       <small>{kind==='limit'?(npn?'E2B':'D2F')+' · '+r.limit.toUpperCase():caption[group]}</small>
+       <small>{kind==='limit'?(npn?'24 V':'COM')+' · '+limitLevel(r,active):desc[group]}</small>
+     </>}</div>
+   </button>
+ }}/>
+}
+function HostLinks({profile,updateKit}){
+ const kit=profile.parameters
+ return <div className="hardwareLinks">
+   {profile.canChannels.length>0&&<b>控制主机</b>}
+   {profile.canChannels.length>0&&<HardwarePicker compact kind="can" value="pcan" label="CAN 转接器" text={'PCAN × '+profile.canChannels.length} select={()=>{}}/>}
+   <b>{profile.rosTarget===profile.host.name?'感知设备':profile.rosTarget}</b>
+   {['imu','camera','wrist'].map((kind,i)=>{
+     const label=['IMU','头部','腕部'][i]
+     const text=kit[kind]==='off'?label+'未接入':[
+      'HWT905 · RS485','Odin1 · USB 3.0','D405 · '+({left:'左腕',right:'右腕',pair:'双腕'})[kit.wrist]
+     ][i]
+     return <HardwarePicker compact key={kind} {...{kind,label,text}} value={kit[kind]} select={value=>updateKit({...kit,[kind]:value})}/>
+   })}
+ </div>
 }
 
-export function HarnessCanvas({profile,plan,io,change,settings,limit,running,locked}){
+export function HarnessCanvas({profile,plan,io,change,settings,limit,running,locked,updateKit,selectBoard,selectController}){
  const board=profile.mcu
  const [selected,select]=useState(''),[note,tell]=useState(''),[zoom,scale]=useState(1),[table,show]=useState(false)
  const ref=useRef(),drag=useRef()
@@ -185,18 +210,19 @@ export function HarnessCanvas({profile,plan,io,change,settings,limit,running,loc
      {current&&<button onClick={()=>select('')}>取消</button>}
      <button onClick={()=>show(true)}>引脚表 <ArrowUpRight size={14}/></button>
    </div>
+   <HostLinks {...{profile,updateKit}}/>
    <div className="fieldScroll">
     <div className="fieldFit" style={{width:(100*zoom)+'%','--zoom':zoom}}>
     <div className={'fieldGrid'+(running?' running':'')} ref={ref} onPointerDown={down} onPointerMove={move} onPointerUp={end}
       onPointerCancel={()=>{drag.current=null;ref.current.querySelector('line').style.visibility='hidden'}}>
      <svg className="fieldDrag"><line visibility="hidden" stroke="#1767ef" strokeWidth="3" strokeDasharray="6 4"/></svg>
-     <Centre profile={profile}/>
+     <Centre {...{profile,selectBoard,selectController}}/>
      {io.map((r,i)=><div key={i} className={'fieldSide '+(i?'right':'left')}>
        <div className="fieldHeads"><strong>{sides[i]}侧设备</strong><span>线芯</span><span>接口与去向</span></div>
        {Object.keys(deviceNames).map(group=>{
          const list=points.filter(l=>l.i===i&&l.group===group),active=limit===i+'-'+group
          return <section key={group} className={active?'tripped':list.some(l=>!l.connected)?'incomplete':''}>
-           <Device {...{r,i,group,active,settings}}/>
+           <Device {...{r,i,group,active,profile,locked}} patch={values=>change(io.map((v,j)=>j===i?{...v,...values}:v))}/>
            <div>{list.map(conductor)}</div>
          </section>
        })}

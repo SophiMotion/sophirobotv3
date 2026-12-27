@@ -1,6 +1,6 @@
 # SophiRobot V3
 
-[在线工作台](https://sophimotion.github.io/sophirobotv3/) · [工作流编排](https://sophimotion.github.io/sophirobotv3/#workflow) · [仿真库](https://sophimotion.github.io/sophirobotv3/#playground) · [SophiStudio](https://sophimotion.github.io/sophirobotv3/#studio) · [3D 打印上下料](https://sophimotion.github.io/sophirobotv3/#sim/research/A13_printing) · [可视化接线](https://sophimotion.github.io/sophirobotv3/#wiring/research/A13_printing/graph)
+[在线工作台](https://sophimotion.github.io/sophirobotv3/) · [工作流编排](https://sophimotion.github.io/sophirobotv3/#workflow) · [仿真库](https://sophimotion.github.io/sophirobotv3/#playground) · [SophiStudio](https://sophimotion.github.io/sophirobotv3/#studio) · [3D 打印上下料](https://sophimotion.github.io/sophirobotv3/#sim/research/A13_printing) · [硬件选型](https://sophimotion.github.io/sophirobotv3/#wiring/research/A13_printing/parts) · [可视化接线](https://sophimotion.github.io/sophirobotv3/#wiring/research/A13_printing/graph)
 
 SophiMotion 双臂机器人设计、MuJoCo 仿真及 ROS 2 部署工作台。仓库名为 sophirobotv3，当前设备模型沿用 SophiRobot V2 的机械参数及命名。浏览器中可选科研、教学、行业、康养四种形态，支持键鼠遥操、示教采集、策略复测和数据导出。
 
@@ -51,7 +51,7 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
 
 [Pages 工作流](.github/workflows/pages.yml)在 main 分支更新时安装锁定版本的依赖、生成网页、检查接线逻辑并发布 `web/dist/`。该目录也可单独拷贝到其他静态服务器。静态版按需读取同源的 PNG 和 MuJoCo WASM，离线版将它们嵌入 JS。
 
-在 web 目录执行 `npm run test:wiring`、`npm run test:hardware`、`npm run test:stations`、`npm run test:review` 和 `npm run test:ros` 可分别检查接线、主控选型、四款机器人、打印场景和 ROS 2 数据。
+在 web 目录执行 `npm run test:products` 可检查产品图、规格、接线与程序是否一致。执行 `npm run test:wiring`、`npm run test:hardware`、`npm run test:stations`、`npm run test:review` 和 `npm run test:ros` 可分别检查接线、主控选型、四款机器人、打印场景和 ROS 2 数据。
 
 - [项目结构和构建](web/README.md) · [设计说明](web/SophiRobot-V2.md) · [第三方许可](web/licenses/)
 - [ESP32-S3 接口、固件和供电表](hardware/esp32-s3/) · [Arduino Q 模板](web/arduino/)

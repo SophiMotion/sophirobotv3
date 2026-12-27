@@ -1,3 +1,4 @@
+import {AxisPart} from './HardwarePicker'
 import {controllers,nativePin,limitModel} from './fieldIO.js'
 import {hosts,gateway} from './hardware.js'
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react'
@@ -62,19 +63,17 @@ function Wiring({plan,mcu,io,update,buses,errors,board,connected,preview,selecte
     </div>
     <div className="seg axisSelect">{sides.map((s,i)=><button key={s} aria-pressed={side===i} onClick={()=>choose(i)}>{s}侧 <small>{io[i].arm==='off'?'':io[i].bus}</small></button>)}</div>
     <div className="ioFields">
-      {field('机械臂','arm',[['off','未接入'],...(plan?.key?[["dm","达妙 · 6 关节 + 夹爪"]]:[]),['rs','reBot B601-RS'],['raw','通用 CAN · 7 轴']])}
+      {plan?.key?<AxisPart kind="arm" row={r} patch={patch} side={side}/>:field('机械臂','arm',[['off','未接入'],['rs','reBot B601-RS'],['raw','通用 CAN · 7 轴']])}
       {r.arm!=='off'&&<>
         <div>{field('CAN 通道','bus',channels)}{field('目标速率','rate',[[1000000,'1 Mbps'],[500000,'500 kbps'],[250000,'250 kbps']],true)}</div>
         {field('J1–J6 与夹爪节点 ID','ids')}
       </>}
-      {plan?.key&&field('升降伺服品牌','servo',[['generic','通用驱动器'],['ms1','汇川 · MS1 系列']])}
-      {field('升降驱动器','lift',[['off','未接入'],['can',r.servo==='ms1'?'SV660C · CANopen':'CANopen · 心跳监测'],['step',r.servo==='ms1'?'SV660P · 脉冲 / 方向':'STEP / DIR · 预留']])}
+      {plan?.key?<AxisPart kind="lift" row={r} patch={patch} side={side}/>:field('升降驱动器','lift',[['off','未接入'],['can',r.servo==='ms1'?'SV660C · CANopen':'CANopen · 心跳监测'],['step',r.servo==='ms1'?'SV660P · 脉冲 / 方向':'STEP / DIR · 预留']])}
       {r.lift==='can'&&<div>{field('驱动总线','liftBus',channels)}{field('节点 ID','node',null,true)}</div>}
       {r.lift==='step'&&<div>{field('STEP','step',portOptions)}{field('DIR','dir',portOptions)}</div>}
-      {field('编码器','encoder',[['off','未接入'],['ab','增量式 A/B · 1× 计数']])}
+      {plan?.key?<AxisPart kind="encoder" row={r} patch={patch} side={side}/>:field('编码器','encoder',[['off','未接入'],['ab','增量式 A/B · 1× 计数']])}
       {r.encoder==='ab'&&<div>{field('A 相','a',portOptions)}{field('B 相','b',portOptions)}</div>}
-      {plan?.key&&field('限位传感器','sensor',[['npn','欧姆龙 E2B · NPN 三线'],['dry','欧姆龙 D2F · 机械干接点']])}
-      {field('上下限位','limit',[['off','未接入'],['nc','常闭 NC · 高有效'],['no','常开 NO · 低有效']])}
+      {plan?.key?<AxisPart kind="limit" row={r} patch={patch} side={side}/>:field('上下限位','limit',[['off','未接入'],['nc','常闭 NC · 高有效'],['no','常开 NO · 低有效']])}
       {r.limit!=='off'&&<div>{field('上限位','upper',portOptions)}{field('下限位','lower',portOptions)}</div>}
     </div>
     {plan?.key&&r.limit!=='off'&&<p>{limitModel(r)} · {r.sensor==='npn'?'棕 VCC 接 24 V，蓝 GND 接现场 0 V，黑 SIGNAL 接隔离 DI。每只自耗 ≤ 10 mA。':'仅 COM 与 NC / NO 两根线。限位接口 1 号脚留空。'}</p>}
@@ -196,13 +195,15 @@ export function StationIO({board,select,plan,io,update,blocked,shared,obstacle,k
     <WirePanel {...{plan,board,select,io,errors,openCode,update,shared,obstacle,kit,updateKit,config}} blocked={blocked||visible}
       renderFields={(change,selected,setSelected)=><Wiring {...{plan,io,board,selected,setSelected,errors}} mcu={hardware.mcu} buses={[]} update={change} preview={openCode}/>}/>
     <dialog ref={dialog} onClose={()=>setVisible(false)} className="ioPreview">
-      <div className="content"><div className="dialogTop"><h2>{plan.name} · {hosts[board].name}{gateway(board)?' · '+hardware.ioBoard:''} 引脚</h2>
+      <div className="content"><div className="dialogTop"><h2>{plan.name} · {hosts[board].name}{gateway(board)?' · '+hardware.ioBoard:''} 控制程序</h2>
         <button onClick={()=>dialog.current.close()}>关闭</button></div>
         <p>{errors[0]||'由当前接线生成，仅映射输入和控制目标，不向执行器发指令。'}</p>
         {sketch&&<p>ESP32-S3 · Arduino-ESP32，启用 USB CDC On Boot。串口每 20 ms 输出左右各三列，依次为计数、上限、下限。仅供输入联调。</p>}
-        <pre>{sketch||header}</pre>
+        {errors.length?<p role="alert">请完成接线并排除冲突，程序会自动更新。</p>:<pre>{sketch||header}</pre>}
+        <div className="ioDownloads">
         {sketch&&<a className="button" download="sophi_motion.ino" href={'data:text/plain;charset=utf-8,'+encodeURIComponent(sketch)}><Download/>下载 ESP32 程序</a>}
         {!errors.length&&<a className="button" download="io_config.h" href={'data:text/plain;charset=utf-8,'+encodeURIComponent(header)}><Download/>下载 io_config.h</a>}
+        </div>
       </div>
     </dialog>
   </>

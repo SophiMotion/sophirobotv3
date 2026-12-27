@@ -26,7 +26,7 @@ if(process.argv.includes('--pages')){
   })
   const script = Object.keys(metafile.outputs).find(p=>p.endsWith('.js') && metafile.outputs[p].entryPoint)
   if (!script || !Object.keys(metafile.outputs).some(p=>p.endsWith('.wasm'))) throw Error('Missing JS or MuJoCo WASM')
-  for(const f of ['assets/brand.svg','assets/geist.woff2','assets/scenes','assets/studio','licenses',
+  for(const f of ['assets/brand.svg','assets/geist.woff2','assets/scenes','assets/studio','assets/hardware','licenses',
       'apps/sophi-uno-q.zip','apps/sophi-ventuno-q.zip','style.css','pick.html','arduino.html','wiring.html']){
     cpSync(f,'dist/'+f,{recursive:true,filter:path=>!path.endsWith('.DS_Store')})
   }

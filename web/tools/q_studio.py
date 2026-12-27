@@ -30,6 +30,8 @@ STATIC = {'index.html':'text/html; charset=utf-8', 'style.css':'text/css', 'app.
           'pick.html':'text/html', 'arduino.html':'text/html', 'assets/brand.svg':'image/svg+xml',
           'assets/geist.woff2':'font/woff2', **{'apps/sophi-'+k+'.zip':'application/zip' for k,_ in BOARDS.values()}}
 STATIC.update({f.relative_to(ROOT).as_posix(): 'image/webp' for f in (ROOT/'assets/scenes').glob('*.webp') if f.is_file() and not f.is_symlink()})
+for ext, mime in [('jpg','image/jpeg'),('webp','image/webp'),('png','image/png')]:
+    STATIC.update({f.relative_to(ROOT).as_posix(): mime for f in (ROOT/'assets/hardware').glob('*.'+ext) if f.is_file() and not f.is_symlink()})
 STATIC.update({f.relative_to(ROOT).as_posix(): 'image/jpeg' for f in (ROOT/'assets/studio').glob('*.jpg') if f.is_file() and not f.is_symlink()})
 
 
