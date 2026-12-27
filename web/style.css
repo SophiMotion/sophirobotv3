@@ -1075,7 +1075,6 @@ body:has(.bench){--bar:clamp(49px,3.85vw,64px);--pane:calc(100svh - var(--hh) - 
 .appLinks .button svg{width:1.16em}
 .stationSwitch{position:relative;gap:.6em;background:#eef2ff;color:var(--blue);height:2.5em;padding:0 .86em;border-radius:6px;flex-shrink:0}
 .stationSwitch svg{width:1.12em}
-.stationSwitch select{color:inherit;cursor:pointer;appearance:none;background:none;font:inherit;font-weight:650;border:0;padding:0 1.6em 0 2.25em;margin:0 -1.6em 0 -2.25em;z-index:1;height:100%;width:10.2em}
 .stationSwitch svg:last-of-type{width:.96em;pointer-events:none}
 .trialPanel .stationNote{font-size:.91em;line-height:1.58;margin:.62em 0 .75em;color:var(--muted)}
 .trialPanel:has(.stationNote) .engine{gap:.5em;flex-wrap:wrap}
@@ -1101,7 +1100,7 @@ body:has(.bench){--bar:clamp(49px,3.85vw,64px);--pane:calc(100svh - var(--hh) - 
 
 /* Native scene library */
 .pgLibrary{padding-bottom:2em}
-.pgTitle,.pgSearch,.pgNav,.pgNav a,.pgNav button,.pgBottom,.pgBottom a,.pgName,.pgBookNumber,.pgInfo,
+.pgTitle,.pgSearch,.pgNav,.pgNav a,.pgNav button,.pgBottom,.pgBottom a,.pgName,.pgInfo,
 .pgControls,.pgControls a,.pgControls button,.pgChoose,.pgMode,.pgLoading{display:flex;align-items:center}
 .pgTitle{justify-content:space-between;gap:2em}
 .pgTitle .lead{font-size:.98em;color:var(--muted)}
@@ -1131,8 +1130,6 @@ body:has(.bench){--bar:clamp(49px,3.85vw,64px);--pane:calc(100svh - var(--hh) - 
 .pgBottom a{gap:.46em;padding:.28em 0}
 .pgBottom a+a{color:var(--blue)}
 .pgBottom a+a svg{width:.89em}
-.pgBook{background:#f4f6fb;padding:1.2em 1.35em .25em}
-.pgBookNumber{color:var(--blue);gap:.66em;font-weight:620;font-size:.93em}
 .pgInfo{gap:.35em;margin-top:2em;font-size:.86em;color:var(--muted)}
 .pgInfo a:last-child{margin-left:auto}
 .pgEmpty{padding:4em 0;text-align:center;color:var(--muted)}
@@ -1198,18 +1195,11 @@ body:has(.bench){--bar:clamp(49px,3.85vw,64px);--pane:calc(100svh - var(--hh) - 
 .pgRobots a[aria-current],.pgRobots a:hover{box-shadow:0 0 0 1px var(--blue);border-color:var(--blue);background:#f5f8ff;color:var(--blue)}
 .pgRobots a[aria-current] i{border:.27em solid var(--blue)}
 .pgNav .pgDefault{margin-left:auto;color:var(--blue);font-size:.92em}
-.pgLibrary .pgBook{background:#f5f7fc}
-.pgLibrary .pgBookNumber svg{width:1.68em;height:1.68em}
 .pgLibrary .pgTitle .lead{margin-bottom:0}
 .pgLibrary .pgBottom a{font-size:1.04em}
 .pgLibrary .pgBottom a:first-child,.pgLibrary .pgBottom a:last-child{color:var(--blue)}
 .pgLibrary .pgBottom a:nth-child(2){color:var(--muted)}
 .pgLibrary .pgBottom a:hover{text-decoration:underline}
-.bench .toolBar:has(.taskSwitch){gap:.65vw;font-size:1em}
-.toolBar:has(.taskSwitch) a{padding:0 .72em}
-.toolBar .taskSwitch{border:1px solid #cdd7e6;border-radius:6px;padding:0;background:white;color:var(--ink)}
-.toolBar .taskSwitch select{padding:0 1.3em 0 .8em;width:13.1em;margin:0;appearance:auto;white-space:nowrap;text-overflow:ellipsis}
-.toolBar:has(.taskSwitch) .stationSwitch:not(.taskSwitch) select{width:9em}
 @media(max-width:1400px){.toolBar:has(.taskSwitch) .status{display:none}.bench .toolBar:has(.taskSwitch){gap:.45em}}
 @media(max-width:1140px){.bench .toolBar:has(.taskSwitch){justify-content:space-between}.toolBar:has(.taskSwitch) a{padding:0 .36em}.toolBar:has(.taskSwitch) a svg{display:none}.pgGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .taskPanel{background:#f3f6fc;padding:.92em 1em;border-radius:8px;margin-bottom:1em;font-size:.95em}
@@ -1248,9 +1238,6 @@ body:has(.bench){--bar:clamp(49px,3.85vw,64px);--pane:calc(100svh - var(--hh) - 
 
 /* Shared workbench controls */
 .bench .toolBar:has(.taskSwitch){font-size:.97em;gap:.38em}
-.toolBar .taskSwitch{display:flex;align-items:center;background:#f5f7fb}
-.toolBar .taskSwitch span{white-space:nowrap;font-size:.9em;font-weight:600;margin-left:.86em;color:#445679}
-.toolBar .taskSwitch select{width:10.5em;padding:0 .42em;margin-right:.42em;cursor:pointer;background:none}
 .toolBar:has(.taskSwitch) a{padding:0 .61em}
 .toolBar:has(.taskSwitch) .status{display:none}
 @media(min-width:1640px){.toolBar:has(.taskSwitch) .status{display:flex}}
@@ -1535,3 +1522,63 @@ dialog.workbenchGuide{width:min(91vw,1220px);font-size:clamp(14px,1vw,16px);over
 .guideBody .extended details{font-size:1em}
 .guideBody .extended summary{padding:1.05em 0;font-size:1.02em}
 .guideBody .extended details div{font-size:1em}
+
+/* Visual workbench selectors */
+.toolBar .stationSwitch{padding:0 .78em 0 .32em;gap:.65em;height:2.65em;white-space:nowrap;border:1px solid #cfdbfa;transition:border-color .15s,background .15s}
+.toolBar .stationSwitch img{height:2.03em;width:3.05em;object-fit:cover;border-radius:4px;background:#e5ebf3}
+.toolBar .stationSwitch b{font-weight:640}
+.toolBar .stationSwitch:hover{border-color:#628bff;background:#edf3ff}
+.toolBar .stationSwitch.taskSwitch{background:#f7f9fd;border-color:#cbd5e6;color:var(--ink)}
+.toolBar .stationSwitch.taskSwitch:hover{border-color:#628bff;color:var(--blue)}
+.toolBar .stationSwitch.taskSwitch span{font-size:.9em;color:#59677f;font-weight:550}
+.toolBar .taskSwitch b{min-width:7em;text-align:left}
+.toolBar .stationSwitch svg:last-child{margin-left:.4em}
+.toolBar .modelSwitch>svg:first-child,.toolBar .taskSwitch>span:first-child{margin-left:.5em}
+dialog.pickerDialog{--space:clamp(20px,1.9vw,34px);--gutter:clamp(14px,1.15vw,22px);width:min(91vw,1480px);max-height:91svh;overflow:hidden;font-size:clamp(14px,1vw,17px);border-radius:14px}
+.pickerDialog .content{display:flex;flex-direction:column;max-height:91svh;padding:0}
+.pickerDialog .dialogTop{margin:0;padding:1.15em var(--space);flex:none}
+.pickerDialog .dialogTop h2{font-size:1.5em;letter-spacing:0}
+.pickerDialog .dialogTop button{background:#f3f6fa}
+.pickerDialog .dialogTop button:hover{background:#e8eeff}
+.modelChoices,.sceneChoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gutter)}
+.modelChoices{padding:.3em var(--space) var(--space);overflow-y:auto}
+.pickCard{border-radius:10px;border:1px solid var(--hair);overflow:hidden;min-width:0;background:white;transition:border-color .16s,box-shadow .16s}
+.pickCard:hover,.pickCard:focus-visible{border-color:#6891ff;box-shadow:0 4px 16px #08287314}
+.pickCard[aria-current]{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue);background:#f7faff}
+.pickCard img{width:100%;object-fit:cover;aspect-ratio:612/336;background:#e5ebf3;border-bottom:1px solid #e3e8f0}
+.modelChoices img{aspect-ratio:3/2}
+.pickCopy{padding:.94em 1.05em 1em}
+.pickCopy h3,.pickCurrent,.pickTravel,.modelFoot,.modelFoot a,.pickFilters,.pickFilters>div,.pickFilters label,.pickFilters button{display:flex;align-items:center}
+.pickCopy h3{justify-content:space-between;margin:0;gap:.3em;font-size:1.09em;line-height:1.4;font-weight:650}
+.modelChoices .pickCopy h3{font-size:1.23em}
+.pickCard:hover h3,.pickCard[aria-current] h3,.pickCard:focus-visible h3{color:var(--blue)}
+.pickArrow{width:1.1em;height:1.1em;color:#64748d}
+.pickCard:hover .pickArrow{color:var(--blue);transform:translateX(2px)}
+.pickCurrent{flex:none;font-size:12px;line-height:1.6;color:white;background:var(--blue);padding:.13em .58em;gap:.22em;border-radius:5px}
+.pickCurrent svg{width:1.12em;height:1.12em;stroke-width:2.6}
+.pickCopy p{margin:.46em 0 0;line-height:1.55;font-size:.94em;color:#526079;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.pickTravel{border-top:1px solid var(--hair);padding-top:.84em;margin-top:1em;gap:.42em;color:#394762;font-size:.91em}
+.modelFoot{padding:1.1em var(--space);justify-content:space-between;gap:1em;border-top:1px solid var(--hair);color:#5a6780;font-size:.95em}
+.modelFoot a,.pickEmpty button{color:var(--blue);font-weight:600;gap:.45em}
+.modelFoot a:hover,.pickEmpty button:hover{text-decoration:underline}
+.scenePicker .content{height:min(91svh,1040px)}
+.pickFilters{justify-content:space-between;padding:0 var(--space);gap:1em;border-bottom:1px solid var(--hair)}
+.pickFilters>div{gap:clamp(16px,1.8vw,34px)}
+.pickFilters button{position:relative;gap:.42em;padding:1em 0 1.15em;white-space:nowrap;font-weight:600;color:#37465f}
+.pickFilters button small{color:#64748d;line-height:1.55;min-width:1.55em;border-radius:4px;background:#f1f4f8;font-size:.84em;text-align:center;font-weight:550;padding:0 .3em}
+.pickFilters button:hover,.pickFilters button[aria-pressed=true]{color:var(--blue)}
+.pickFilters button[aria-pressed=true]:after{position:absolute;content:'';left:0;bottom:-1px;right:0;height:3px;background:currentColor}
+.pickFilters button[aria-pressed=true] small{background:#eaf0ff;color:inherit}
+.pickFilters label{gap:.5em;border:1px solid #ccd6e7;background:#f8faff;border-radius:7px;padding:.58em .82em;font-size:.94em;color:#68778e;width:min(22vw,320px);margin-bottom:.45em}
+.pickFilters input{min-width:0;flex:1;outline:none;padding:0;background:none;border:none;color:var(--ink)}
+.pickFilters label:focus-within{border-color:var(--blue);background:white}
+.sceneList{flex:1;overflow:auto;overscroll-behavior:contain;padding:1.34em var(--space);scroll-padding:1.34em}
+.pickImage{position:relative}
+.pickImage .pgCode{font-size:.82em;top:.75em;left:.8em;line-height:1.4}
+.pickEmpty{margin:10vh auto;display:grid;justify-items:center;gap:1em;color:var(--muted)}
+@media (max-width:1190px){
+ .sceneChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .pickFilters>div{gap:1.1em}
+ .toolBar .taskSwitch b{min-width:0}
+ .toolBar .stationSwitch{gap:.42em;padding-right:.6em}
+}

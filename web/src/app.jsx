@@ -8,7 +8,8 @@ import {Workflow} from './workflow/Workflow'
 import {Training,useTraining} from './training'
 import {TaskPanel} from './taskPanel'
 import {getScene} from './playground.js'
-import {Playground,SceneSwitch} from './playground.jsx'
+import {Playground} from './playground.jsx'
+import {WorkbenchSwitches,ModelPicker,ScenePicker} from './WorkbenchPickers'
 import {Deployment} from './deployment'
 import {CodeXml,Network,Cable,HardDriveDownload} from 'lucide-react'
 import {parts,bin,blockSize} from './cell'
@@ -257,10 +258,7 @@ function Sim({tool,autoStart,writing,state,setState,show,blocked,startExploded,s
   const labels=['左高右低','同高协作','右高左低']
   return <div className={cell?"bench cell":"bench"}>
     <div className="toolBar">
-      {plan.key&&<label className="stationSwitch"><Box/><select aria-label="应用工作台" value={plan.key} onChange={e=>location.hash=!e.target.value&&tool==='wiring'?'#wiring/arduino':routeFor(stationFor(e.target.value,plan.scene),(teleop||train)&&!e.target.value?'sim':tool)}>
-        {stations.map(p=><option key={p.key} value={p.key}>{p.name}</option>)}
-        <option value="">通用工作台</option></select><ChevronDown/></label>}
-      {(plan.key||tool==='sim')&&<SceneSwitch {...{plan,tool}}/>}
+      {(!embedded||plan.key||tool==='sim')&&<WorkbenchSwitches plan={plan} show={show} photos={concepts}/>}
       {tools.filter(([key])=>plan.key?!['flash','device'].includes(key):!['teleop','train'].includes(key)).map(([key,label,Icon])=><a key={key} aria-current={tool===key?'page':undefined} href={routeFor(!plan.key&&key==='wiring'?stations[0]:plan,key)+(key==='wiring'?'/graph':'')}><Icon/>{label}</a>)}
       <span className="status"><i className={(studio?usb?.board===board:connected)?'live':''}/>{studio&&plan.key?hosts[board].name+' · 虚拟接线':studio?boards[board].name+(usb?.board===board?' · USB 已连接':' · 未连接'):q?boards[board].name+(connected?' · Bridge 已连接':' · 未连接'):connected?(tool==='ros'?'ROS 2 已连接':'串口已打开'):deploy?'离线回放':sim?'本地仿真':'硬件未连接'}</span>
     </div>
@@ -496,6 +494,12 @@ function App(){
   return <>
     <Header station={station} page={page} show={show} editor={editor}/>
     {page==='studio'?<Studio hash={hashValue}/>:page==='workflow'?<Workflow editor={editor}/>:page==='playground'?<Playground hash={hashValue} photos={concepts}/>:page==='design'?<Home {...{show,setSection,shot,setShot,zoom,plan,choose,imgs}}/>:page==='sim'?<Sim key={station?station.key+(station.scene?.id||''):(route===4?'assembly':runId)} writing={writing} autoStart={route===8} tool={route===4||route===8?'sim':routes[route]} startExploded={route===4} {...{state,setState,show,setSection,plan:station||plan,choose}} blocked={Boolean(modal)}/>:<Article station={station} key={station?.key||page} market={page==='markets'} imgs={gallery} {...{zoom,plan}}/>}
+    {modal==='models'&&<Modal title="选择机型" cls="pickerDialog modelPicker" close={close}>
+      <ModelPicker station={station} photos={concepts} names={conceptNames} close={close}/>
+    </Modal>}
+    {modal==='scenes'&&<Modal title="选择仿真场景" cls="pickerDialog scenePicker" close={close}>
+      <ScenePicker station={station} close={close}/>
+    </Modal>}
     {guide&&<Modal cls="workbenchGuide" title="工作台介绍" close={close}>
       <Article plan={reviewPlan} imgs={gallery} zoom={zoom} onDone={close}/>
     </Modal>}

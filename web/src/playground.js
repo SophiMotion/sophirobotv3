@@ -31,6 +31,7 @@ const rows=[
 export const scenes=rows.map(([id,name,description,goal,items,levels])=>({
  id,name,description,goal,items:items?.split(' '),levels,group:id[0],code:id.split('_')[0]
 }))
+export const scenePreview=(key,scene)=>'./assets/scenes/'+key+'-'+(scene?.code||'default')+'.webp'
 export const getScene=id=>scenes.find(s=>s.id===id)
 export const scope=p=>p.key+(p.scene?'/'+p.scene.id.toLowerCase():'')
 export function readLibrary(hash){

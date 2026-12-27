@@ -4,7 +4,7 @@
 
 ## 仿真库与交互
 
-- [本地仿真库](./index.html#playground) 支持 4 款 SophiRobot V2。工作台「仿真场景」可直接选择 11 项应用任务，仿真库另有 15 项控制、感知与动作实验。物理、图形、示教和训练都在浏览器内运行。
+- [本地仿真库](./index.html#playground) 支持 4 款 SophiRobot V2。工作台的机型与场景选择器使用机型效果图和 3D 场景缩略图，包含 11 项应用任务和 15 项控制、感知与动作实验。选择后直接进入 MuJoCo 仿真。物理、图形、示教和训练都在浏览器内运行。
 - [科研款咖啡示教](./index.html#teleop/research/A12_coffee) 可选择配方、抓放和保存记录。在[采集训练](./index.html#train/research/A12_coffee)勾选示教、拟合 18 轴目标并独立复测。参考[操作和模型边界](./WORKBENCH.md)。
 - 场景目录在 `src/playground.js`。几何、控制、学习分别见 `taskModels.js`、`taskPanel.jsx` 和 `learning.js`。预览使用项目本地模型，由 `tools/previews.js` 离屏渲染。
 - 在 web 下运行 `npm run test:playground`、`npm run test:tasks`、`npm run test:cloning` 和 `npm run test:hardware`，分别检查遥操、104 个场景组合、模仿学习、主控与部署。完整遍历需要一定时间。

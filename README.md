@@ -14,7 +14,9 @@ SophiMotion 双臂机器人设计、MuJoCo 仿真及 ROS 2 部署工作台。仓
 
 ## 工作台介绍
 
-从「工作台」右上角打开[工作台介绍](https://sophimotion.github.io/sophirobotv3/#roadmap)，可查看结构验证、样机联调、在线仿真和端侧部署四个研发阶段。关闭介绍后回到当前场景。介绍中的「机型总览」列出四种应用机型，工作台的「仿真场景」下拉菜单保留完整仿真库入口。
+从「工作台」右上角打开[工作台介绍](https://sophimotion.github.io/sophirobotv3/#roadmap)，可查看结构验证、样机联调、在线仿真和端侧部署四个研发阶段。关闭介绍后回到当前场景。
+
+点击[工作台](https://sophimotion.github.io/sophirobotv3/#sim/research)左上角的机型图片，从科研平台、教学实验、行业工位和医疗康养中选择机型。点击「仿真场景」可按分类、名称或编号浏览 26 个场景的缩略图。切换机型会保留当前场景，切换场景会保留机型。选中图片后直接进入 MuJoCo，点击「开始演示」播放。
 
 ## SophiStudio 项目目录
 

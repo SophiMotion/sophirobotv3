@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import load from '@mujoco/mujoco'
 import {mjcf,makeTrial,dt} from '../src/model.js'
 import {makeTeleop,steps} from '../src/teleop.js'
 import {fromTrace} from '../src/dataset.js'
-import {stations} from '../src/stations.js'
+import {stations,routeFor} from '../src/stations.js'
 import {wireController} from '../src/terminals.js'
 import {defaults} from '../src/qIO.js'
-import {scenes,readLibrary,getScene} from '../src/playground.js'
+import {scenes,readLibrary,getScene,scenePreview} from '../src/playground.js'
 
 assert.equal(scenes.length,26)
 assert.equal(new Set(scenes.map(s=>s.id)).size,26)
@@ -15,6 +16,16 @@ for(const s of scenes){
   assert.equal(getScene(s.id),s)
 }
 assert.equal(getScene('not-an-id'),undefined)
+for(const model of stations){
+  for(const scene of [undefined,...scenes]){
+    const preview=scenePreview(model.key,scene)
+    const file=readFileSync(new URL('../'+preview,import.meta.url))
+    assert.equal(file.toString('ascii',8,12),'WEBP',preview)
+    assert.equal(file.readUInt32LE(4)+8,file.length,preview)
+    assert.equal(routeFor({...model,scene}),'#sim/'+model.key+(scene?'/'+scene.id:''))
+  }
+}
+console.log('Workbench previews and simulation links:',stations.length*(1+scenes.length))
 const mj=await load()
 for(const p of stations){
   const m=mj.MjModel.from_xml_string(mjcf(p,true)),d=new mj.MjData(m)
