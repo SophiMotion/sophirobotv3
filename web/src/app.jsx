@@ -28,7 +28,8 @@ import {pages,sections} from './reviews'
 import {drawing} from './interface'
 const diagrams=plans.map(plan=>URL.createObjectURL(new Blob([drawing(plan)],{type:'image/svg+xml;charset=utf-8'})))
 const routes=['design','sim','roadmap','markets','assembly','device','flash','ros','pick','wiring','deploy','playground','teleop','train','workflow','studio']
-const navigation={design:'整机设计',workflow:'工作流编排',sim:'工作台',roadmap:'研发流程',markets:'应用',playground:'仿真库',studio:'SophiStudio'}
+const navigation={design:'整机设计',workflow:'工作流编排',sim:'工作台',studio:'SophiStudio'}
+const pageTitles={...navigation,markets:'应用',playground:'仿真库'}
 // file:// treats sibling paths as opaque origins. Local Blob URLs preserve downloads.
 import mainRender from '../assets/SophiRobot-V2.png'
 import carriage from '../assets/lift.png'
@@ -80,11 +81,17 @@ function PlanSwitch({plan,choose}){
     </button>)}
   </div>
 }
-function go(i){location.hash=routes[i]}
+// Bookmarks to the old standalone roadmap now open the guide over the workbench.
+function redirectRoadmap(){
+  if(location.hash!=='#roadmap')return ''
+  history.replaceState(history.state,'','#sim')
+  return 'guide'
+}
+const initialModal=redirectRoadmap()
 function Header({page,show,station,editor}){
+  const active=page==='markets'||page==='playground'?'sim':page
   function destination(key){
     if(key==='sim')return routeFor(station||stations[0])
-    if(key==='playground'&&station)return '#playground/'+(station.scene?.group||'A')+'/'+station.key
     return '#'+key
   }
   const [full,setFull]=useState(false)
@@ -93,12 +100,14 @@ function Header({page,show,station,editor}){
   return <header>
     <a className="logo" href="#design"><img src="assets/brand.svg" alt=""/>SophiMotion</a>
     <nav>{Object.entries(navigation).map(([key,label])=>
-      <a key={key} aria-current={page===key?'page':undefined} href={destination(key)}>{label}</a>)}
+      <a key={key} aria-current={active===key?'page':undefined} href={destination(key)}>{label}</a>)}
     </nav>
-    <div className="tools">{page==='studio'?<a className="textbtn" href={studioHome} target="_blank" rel="noopener noreferrer">访问官网<ArrowUpRight/></a>
+    <div className="tools">
+      {page==='sim'&&<button className="guideTrigger" aria-haspopup="dialog" onClick={()=>show('guide')}><BookOpen/>工作台介绍</button>}
+      {page==='studio'?<a className="textbtn" href={studioHome} target="_blank" rel="noopener noreferrer">访问官网<ArrowUpRight/></a>
       :page==='playground'?<a className="textbtn" href="#markets"><Box/>四款机型</a>
       :page==='workflow'?<button onClick={()=>editor.current?.showExport()}><Download/>导出工作流</button>
-      :<button onClick={()=>show('export')}><Download/>导出方案</button>}
+      :<button className="exportAction" onClick={()=>show('export')}><Download/>导出方案</button>}
     {document.fullscreenEnabled&&<><i/><button aria-label={full?'退出全屏':'全屏'} onClick={()=>full?document.exitFullscreen():document.documentElement.requestFullscreen()}>{full?<Minimize2/>:<Maximize2/>}</button></>}</div>
   </header>
 }
@@ -394,14 +403,21 @@ function AppGallery({doc,zoom}){
     <div className="pgInfo"><a href="#teleop/research">键鼠控制本地双臂 <ArrowUpRight/></a><a href="#playground">浏览本地仿真库 <ArrowRight/></a></div>
   </main>
 }
-function Article({market,zoom,imgs,plan,station}){
+function Article({market,zoom,imgs,plan,station,onDone}){
+  const area=useRef(null)
+  const Container=market?'main':'section'
   const doc=pages(plan)[market?1:0], [idx,setIdx]=useState(market&&station?stations.indexOf(station):0),part=doc.tabs[idx]
   if(market&&!station)return <AppGallery {...{doc,zoom}}/>
-  function tab(i){if(market){location.hash=routeFor(stations[i],'markets');return}setIdx(i);window.scrollTo(0,0)}
+  function tab(i){if(market){location.hash=routeFor(stations[i],'markets');return}setIdx(i);area.current.scrollTop=0}
   const next=doc.tabs[idx+1]
-  return <main className={market?"article applications":"article"}>
-    <h1 className="endmark">{doc.title}</h1><p className="lead">{doc.lead}</p>
-    <div className="rail">{doc.tabs.map(({label},i)=><button key={i} aria-pressed={i===idx} onClick={()=>tab(i)}>0{i+1} {label}</button>)}</div>
+  return <Container ref={area} className={market?"article applications":"guideBody"}>
+    {market?<><h1 className="endmark">{doc.title}</h1><p className="lead">{doc.lead}</p></>:
+      <div className="guideSummary">
+        <p>选择仿真场景，运行双臂演示或使用键鼠遥操。采集示教数据后，可在 ROS 2 中回放，并导出本地部署工程。</p>
+        <a className="textbtn" href="#markets">机型总览 <ArrowRight/></a>
+      </div>}
+    <div className="rail">{!market&&<h3>{doc.title}</h3>}{doc.tabs.map(({label},i)=><button key={i} aria-pressed={i===idx} onClick={()=>tab(i)}>0{i+1} {label}</button>)}</div>
+    {!market&&<p className="guideGoal">{doc.lead}</p>}
     <div className="spread">
       <button className={market?'plate concept':'plate pic'+part.img} onClick={()=>zoom(part.img)} aria-label="放大效果图">
         <img key={idx} src={imgs[part.img]} alt={market?part.title:captions[part.img]}/>{market&&<small>产品概念图</small>}<span><ZoomIn/></span>
@@ -413,14 +429,14 @@ function Article({market,zoom,imgs,plan,station}){
       </div>
     </div>
     <div className="gate"><h3 className="endmark">{part.gate[0]}</h3><p>{part.gate[1]}</p>
-      {market?<a href={routeFor(station,part.action[1].slice(1))} className="button">{part.action[0]}<ArrowRight/></a>:<button className="textbtn" onClick={()=>next?tab(idx+1):go(3)}>{next?'进入'+next.label:'查看应用'}<ArrowRight/></button>}</div>
-    <div className="extended">{part.notes.map(([title,desc],i)=><details key={title}><summary>{title}<ChevronDown/></summary><div>{desc}</div></details>)}</div>
-  </main>
+      {market?<a href={routeFor(station,part.action[1].slice(1))} className="button">{part.action[0]}<ArrowRight/></a>:<button className="textbtn" onClick={next?()=>tab(idx+1):onDone}>{next?'进入'+next.label:'返回工作台'}<ArrowRight/></button>}</div>
+    <div className="extended" key={idx}>{part.notes.map(([title,desc],i)=><details key={title}><summary>{title}<ChevronDown/></summary><div>{desc}</div></details>)}</div>
+  </Container>
 }
 function Modal({title,close,children,cls=''}){
   const dialog=useRef()
-  useLayoutEffect(()=>{const d=dialog.current;d.showModal();document.body.style.overflow='hidden'
-    return()=>{d.close();document.body.style.overflow=''}},[])
+  useLayoutEffect(()=>{const d=dialog.current;d.showModal()
+    return()=>d.close()},[])
   return <dialog ref={dialog} className={cls} aria-label={title} onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===e.currentTarget)close()}}>
     <div className="content"><div className="dialogTop"><h2>{title}</h2><button aria-label="关闭" onClick={close}><X/></button></div>{children}</div>
   </dialog>
@@ -435,48 +451,55 @@ function App(){
     return base?stationFor(base.key,getScene(location.hash.split('/')[2])):undefined
   }
   const [station,setStation]=useState(readStation)
-  const [route,setPage]=useState(current),[modal,show]=useState(''),[shot,setShot]=useState(0),[large,setLarge]=useState(0),[sect,setSection]=useState(0)
+  const [route,setPage]=useState(current),[modal,show]=useState(initialModal),[shot,setShot]=useState(0),[large,setLarge]=useState(0),[sect,setSection]=useState(0)
   const [hashValue,setHashValue]=useState(location.hash)
-  const page=Object.hasOwn(navigation,routes[route])?routes[route]:'sim'
+  const page=Object.hasOwn(pageTitles,routes[route])?routes[route]:'sim'
   const [state,setState]=useState(init),[runId,restart]=useState(0)
   const [plan,choose]=useState(()=>{
     if(route===8)return plans[1]
     try{return plans.find(p=>p.id===localStorage.getItem('sophi-v2-p03-cell'))||plans[1]}catch{return plans[1]}
   })
   useEffect(()=>{try{localStorage.setItem('sophi-v2-p03-cell',plan.id)}catch{}},[plan])
-  const index=plans.indexOf(plan),imgs=shots[index],interfaceFile=diagrams[index]
+  const guide=modal==='guide'||modal==='guideZoom'
+  // All four application workbenches use the B assembly.
+  const reviewPlan=guide&&station?plans[1]:plan
+  const index=plans.indexOf(reviewPlan),imgs=shots[index],interfaceFile=diagrams[index]
   const specs=specSets[index],version='P03-'+plan.id,filenames=fileSets[index]
-  const zoom=i=>{setLarge(i);show('zoom')}
+  const zoom=i=>{setLarge(i);show(guide?'guideZoom':'zoom')}
   const gallery=page==='markets'?concepts:imgs,titles=page==='markets'?conceptNames:captions,files=page==='markets'?conceptFiles:filenames
   const cycle=dir=>setLarge(i=>(i+dir+gallery.length)%gallery.length)
   useEffect(()=>{
     function hash(){
       if(writing.current){history.replaceState(null,'','#flash');return}
+      const nextModal=redirectRoadmap()
       if(current()===8){choose(plans[1]);restart(i=>i+1)}
       setHashValue(location.hash);const next=readStation()
       if(!['workflow','studio'].includes(routes[current()]))setStation(old=>next?.key===old?.key&&next?.scene===old?.scene?old:next)
-      setPage(current());show('');window.scrollTo(0,0)
+      setPage(current());show(nextModal);window.scrollTo(0,0)
     }
     function warn(e){if(writing.current){e.preventDefault();e.returnValue=''}}
     window.addEventListener('hashchange',hash);window.addEventListener('beforeunload',warn)
     return()=>{window.removeEventListener('hashchange',hash);window.removeEventListener('beforeunload',warn)}
   },[])
-  useEffect(()=>{if(page!=='playground')document.title='SophiRobot V2 · '+(['workflow','studio'].includes(page)?navigation[page]:station?.name||navigation[page])+' | SophiMotion'},[page,station])
+  useEffect(()=>{if(page!=='playground')document.title='SophiRobot V2 · '+(['workflow','studio'].includes(page)?navigation[page]:station?.name||pageTitles[page])+' | SophiMotion'},[page,station])
   useEffect(()=>{
     function key(e){
       const d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0
       if(!d)return
-      if(modal==='zoom')cycle(d)
+      if(modal==='zoom'||modal==='guideZoom')cycle(d)
       if(!modal&&page==='design')setShot(s=>(s+d+imgs.length)%imgs.length)
     }
     document.addEventListener('keydown',key);return()=>document.removeEventListener('keydown',key)
   },[modal,page])
-  const close=()=>show('')
+  const close=()=>show(modal==='guideZoom'?'guide':'')
   const tab=specs[sect]
   return <>
     <Header station={station} page={page} show={show} editor={editor}/>
     {page==='studio'?<Studio hash={hashValue}/>:page==='workflow'?<Workflow editor={editor}/>:page==='playground'?<Playground hash={hashValue} photos={concepts}/>:page==='design'?<Home {...{show,setSection,shot,setShot,zoom,plan,choose,imgs}}/>:page==='sim'?<Sim key={station?station.key+(station.scene?.id||''):(route===4?'assembly':runId)} writing={writing} autoStart={route===8} tool={route===4||route===8?'sim':routes[route]} startExploded={route===4} {...{state,setState,show,setSection,plan:station||plan,choose}} blocked={Boolean(modal)}/>:<Article station={station} key={station?.key||page} market={page==='markets'} imgs={gallery} {...{zoom,plan}}/>}
-    {modal==='zoom'&&<Modal cls="lightbox" title={titles[large]+(page==='markets'?' · 产品概念图':' · 方案 '+plan.id+' '+plan.name)} close={close}>
+    {guide&&<Modal cls="workbenchGuide" title="工作台介绍" close={close}>
+      <Article plan={reviewPlan} imgs={gallery} zoom={zoom} onDone={close}/>
+    </Modal>}
+    {(modal==='zoom'||modal==='guideZoom')&&<Modal cls="lightbox" title={titles[large]+(page==='markets'?' · 产品概念图':' · 方案 '+reviewPlan.id+' '+reviewPlan.name)} close={close}>
       <div className="bigImage"><button aria-label="上一张" onClick={()=>cycle(-1)}><ChevronLeft/></button><img src={gallery[large]} alt={titles[large]}/>
         <button aria-label="下一张" onClick={()=>cycle(1)}><ChevronRight/></button></div>
       <a className="save" href={gallery[large]} download={files[large]}><Download/>下载原图</a></Modal>}
@@ -498,16 +521,18 @@ function App(){
         ...titles.map((name,i)=>[name,page==='markets'?'PNG · 应用概念图':'PNG · '+version+' 装配渲染',gallery[i],files[i]]),
         ['臂座安装尺寸','SVG · 侧视与俯视剖面',interfaceFile,'SophiRobot-'+version+'-mount.svg']
       ].map(([name,desc,url,save])=><a key={name} href={url} download={save}><div>{name}<small>{desc}</small></div><FileDown/></a>)}</Modal>}
-    {modal==='help'&&station&&<Modal title={station.title} close={close} cls="helpPanel">
+    {modal==='help'&&<Modal title={station?station.title:'如何查看双肩运动'} close={close} cls="helpPanel">
+    {station?<>
       <p>{station.note}</p><p>肩高 {+station.low.toFixed(1)}–{+station.high.toFixed(1)} mm。{station.items.join('、')}分别由左右臂夹持，提离后在指定位置稳定 0.24 秒才计为完成。</p>
       <p>外壳切换只改变显示。碰撞使用简化几何，插入障碍柱可测试暂停。GLB 保存当前可见场景，MJCF 包含初始物体和关节，完整轨迹随 ROS 2 工程导出。</p>
       <p>{station.ioNote} 仿真尺寸、惯量与动作仅用于设计验证，不用于实机控制。</p>
-    </Modal>}
-    {modal==='help'&&!station&&<Modal title="如何查看双肩运动" close={close} cls="helpPanel">
+    </>:<>
       <p>左右以机器人自身为准。正面观察时，机器人左臂位于画面右侧。肩高指滑台中心距地高度，范围为 {P.low}–{P.high} mm。两臂竖贴左右侧面，安装中心与滑板等高。</p>
       <p>B 方案的错层取放使用自由物块、指垫摩擦与简化碰撞体。拖动进度条可定位步骤。加入障碍柱后再次开始，碰撞会自动暂停。外壳切换只改变显示。两指夹持并提离原位后，松开夹爪，物块在目标箱底稳定 0.24 秒才记为入箱。</p>
       <p>手动调节时关闭同步可单独调一侧。开启同步后保留当前高差，一侧达到端点时两轴同时停止。选择预设姿态或播放演示会退出同步。</p>
-      <p>滑条为目标值，读数为 MuJoCo 仿真值。模型使用估算惯量与重力补偿，每侧空载移动质量约 15.7 kg。手动调节场景未启用接触。暂停时可先调目标，再继续仿真。</p><p>拖动模型旋转，滚轮或双指缩放。升降细节保留首关节，显示驱动、导轨和侧装臂座。安装分解可单独查看左右臂的固定方式。演示时间经过压缩，不用于评估实际速度、碰撞、负载或制动距离。</p></Modal>}
+      <p>滑条为目标值，读数为 MuJoCo 仿真值。模型使用估算惯量与重力补偿，每侧空载移动质量约 15.7 kg。手动调节场景未启用接触。暂停时可先调目标，再继续仿真。</p><p>拖动模型旋转，滚轮或双指缩放。升降细节保留首关节，显示驱动、导轨和侧装臂座。安装分解可单独查看左右臂的固定方式。演示时间经过压缩，不用于评估实际速度、碰撞、负载或制动距离。</p></>}
+      <button className="textbtn" onClick={()=>show('guide')}><BookOpen/>工作台介绍与研发流程 <ArrowRight/></button>
+    </Modal>}
   </>
 }
 createRoot(document.getElementById('root')).render(<App/>)

@@ -12,9 +12,13 @@ SophiMotion 双臂机器人设计、MuJoCo 仿真及 ROS 2 部署工作台。仓
 
 改动保存在当前浏览器。使用「导出工作流」生成 JSON、Markdown 执行单或独立 HTML。旧版工作流的草稿可通过「更多操作」导入 JSON。AI 编排支持离线预排，仅在用户配置服务并点击生成后才向该服务发送编排请求。请勿把密钥填入任务正文。
 
+## 工作台介绍
+
+从「工作台」右上角打开[工作台介绍](https://sophimotion.github.io/sophirobotv3/#roadmap)，可查看结构验证、样机联调、在线仿真和端侧部署四个研发阶段。关闭介绍后回到当前场景。介绍中的「机型总览」列出四种应用机型，工作台的「仿真场景」下拉菜单保留完整仿真库入口。
+
 ## SophiStudio 项目目录
 
-在「仿真库」右侧打开 [SophiStudio](https://sophimotion.github.io/sophirobotv3/#studio)，按分类浏览，或用 Ctrl / ⌘ + K 搜索项目名称和用途。分类可直接分享，例如[机器人设计](https://sophimotion.github.io/sophirobotv3/#studio/robotics)。项目在新标签页打开，保留当前检索条件。原应用继续由各自站点维护，运行时需要联网，部分硬件工具还需要本地服务。
+在「工作台」右侧打开 [SophiStudio](https://sophimotion.github.io/sophirobotv3/#studio)，按分类浏览，或用 Ctrl / ⌘ + K 搜索项目名称和用途。分类可直接分享，例如[机器人设计](https://sophimotion.github.io/sophirobotv3/#studio/robotics)。项目在新标签页打开，保留当前检索条件。原应用继续由各自站点维护，运行时需要联网，部分硬件工具还需要本地服务。
 
 目录随站点打包，预览图按需加载。网页版首次打开目录时读取 [SophiStudio 官网](https://sophistudio.com/) 的版本标记。新版发布时只解析公开分类、项目文字和网址，不执行远程脚本。网络异常、格式变化或链接校验失败时保留内置目录。直接打开本地 HTML 和板端应用时使用内置版本。
 
