@@ -1,0 +1,596 @@
+{
+  "version": 1,
+  "lanes": {
+    "M": [
+      {
+        "id": "M01",
+        "icon": "flag",
+        "name": "场景与需求",
+        "agent": "sophimotion",
+        "skills": [
+          "create-prd",
+          "pre-mortem"
+        ],
+        "task": "先选一项能在现场复现的任务。记录操作者、环境、失败条件、现有证据和验收人，区分标准平台、任务适配与新增研发。",
+        "inputs": [
+          "访谈与现场记录.md",
+          "既有案例与约束.md"
+        ],
+        "outputs": [
+          "场景需求文档（PRD）.md",
+          "系统边界与约束.yaml"
+        ],
+        "check": "每项需求都给出测试条件、衡量单位和待确认的达标线。范围、负责人、截止日与客户验收方式齐备后冻结版本。",
+        "ref": "MFSZ 8–10、18–19 页 · sophi2026《PRD模板》《三星堆会议纪要》 · Codex 团队与工程生态讨论",
+        "steps": [
+          {
+            "title": "明确谁在操作",
+            "text": "高校实验员、教师、展馆运营方与巡检人员分别有什么任务？记录原流程、主要困难与购买决策人。",
+            "agent": "product",
+            "skill": "user-personas"
+          },
+          {
+            "title": "把讨论转成决策",
+            "text": "从飞书纪要提取已定、候选、未决及证据链接。把展示必选项、可降级项和延期项分开。",
+            "agent": "teammanage",
+            "skill": "summarize-meeting"
+          },
+          {
+            "title": "选择平台与任务",
+            "text": "教学验证看 Atom 或 Core，移动底盘看 Fold 或 Car，机器人上装看 Robot，交通研究单列模拟器与数据采集。",
+            "agent": "sophimotion",
+            "skill": "create-prd"
+          },
+          {
+            "title": "界定首单范围",
+            "text": "写清标准配置、一次性任务适配、需外协的工作与排除项。核对现场使用、维护、复购和预算边界。",
+            "agent": "product",
+            "skill": "prioritize-features"
+          },
+          {
+            "title": "确定失败条件",
+            "text": "预先约定设备失联、场地不符、关键件延期或演示失败时的处置。证据不足的性能指标标为待测。",
+            "agent": "sophimotion",
+            "skill": "pre-mortem"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      },
+      {
+        "id": "M02",
+        "icon": "box",
+        "name": "参数化设计",
+        "agent": "sophimotion",
+        "skills": [
+          "create-prd",
+          "test-scenarios"
+        ],
+        "task": "从场景需求提取轴距、轮距、载荷与安装接口。在 Web 工作台修改参数，回到 CAD 复核装配和干涉。把同一版参数表交给控制、教学与制造团队。",
+        "inputs": [
+          "场景需求文档（PRD）.md",
+          "系统边界与约束.yaml"
+        ],
+        "outputs": [
+          "参数化设计方案.md",
+          "配置参数表.csv",
+          "接口与坐标约定.json"
+        ],
+        "check": "改变一组关键尺寸后能重建装配，标出联动件、固定件、单位、坐标和版本。预览网格与可制造源模型分别留档。",
+        "ref": "MFSZ 9、11、14–16 页 · sophi2026《参数化设计》《参数化设计的规则文档》《ADN沟通》 · maker小车群 12/03–04",
+        "steps": [
+          {
+            "title": "建立共用参数表",
+            "text": "记录变量名、单位、范围、依赖、默认值与来源。区分客户可调、工程派生和禁止调整的尺寸。",
+            "agent": "sophimotion",
+            "skill": "create-prd"
+          },
+          {
+            "title": "验证底盘与上装",
+            "text": "在 SkateChassis 检查轴距、轮距、驱动与转向包络。在 SophiRobot 复核上装安装面、线束、视场与维护空间。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          },
+          {
+            "title": "按需生成精确实体",
+            "text": "需要 USD BRep 时定义坐标系、尺寸公差和重建顺序。其他项目可用 Fusion 或 SolidWorks 复制源装配后改参。",
+            "agent": "nvidiausd",
+            "skill": "usd-brep-development"
+          },
+          {
+            "title": "对照 Web 与 Fusion",
+            "text": "针对小车群反馈的参数不一致，选最小、标称、最大三组值。逐项比对网页、Fusion 重建、STEP 与实物的轴距、孔位、轮轴中心，偏差入表。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          },
+          {
+            "title": "冻结分支输入",
+            "text": "标注版本号、适用硬件和接口。给课程团队可调变量与教学边界，给制造团队尺寸基准与精度要求。",
+            "agent": "sophimotion",
+            "skill": "create-prd"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      },
+      {
+        "id": "M03",
+        "icon": "code-xml",
+        "name": "软硬件开发",
+        "agent": "sophimotion",
+        "skills": [
+          "sprint-plan",
+          "test-scenarios"
+        ],
+        "task": "按接口版本拆开电控、感知、运动与人机交互。选择适用的仿真与硬件台架，先用可回放的输入验证软件。",
+        "inputs": [
+          "接口与坐标约定.json",
+          "配置参数表.csv"
+        ],
+        "outputs": [
+          "软硬件版本清单.md",
+          "通信与信号表.csv",
+          "仿真回放记录.json"
+        ],
+        "check": "可从版本清单复现同一任务，记录各信号单位、频率、异常处理和日志。固件与实物板卡逐项对应。",
+        "ref": "MFSZ 10–15 页 · sophi2026《控制工作流》《Fusion to URDF》《Electrical & debug》 · SophiRobot 电机选型",
+        "steps": [
+          {
+            "title": "电控与板卡",
+            "text": "按项目选 ESP32、STM32 或上位机。核对供电、引脚、驱动器、传感器和接插件，建立板卡版本与固件映射。",
+            "agent": "sophimotion",
+            "skill": "sprint-plan"
+          },
+          {
+            "title": "通信与动作",
+            "text": "定义指令、反馈、时间戳、心跳和失联状态。用模拟输入检查 CAN 或串口收发、异常包和指令限幅。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          },
+          {
+            "title": "感知与机器人控制",
+            "text": "Fold 核对关节、零位与折叠包络，Robot 分开验证底盘、头颈、双臂与末端。按需将 Fusion 装配转 URDF，校验 ROS 2、语音与视觉动作。",
+            "agent": "sophimotion",
+            "skill": "sprint-plan"
+          },
+          {
+            "title": "交通模拟与数据",
+            "text": "模拟器项目映射方向盘、踏板和场景事件。核对驾驶输入、时间同步、遥测导出与回放，保留实验配置。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          },
+          {
+            "title": "复现一条任务",
+            "text": "记录初始姿态、输入序列、期望响应与异常路径。保留可重复执行的测试脚本和版本标签。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      },
+      {
+        "id": "M04",
+        "icon": "sliders-horizontal",
+        "name": "联调与验证",
+        "agent": "sophimotion",
+        "skills": [
+          "test-scenarios",
+          "pre-mortem"
+        ],
+        "task": "对照需求逐条验证。将仿真、台架、实机和客户现场分栏记录，配套同版本样件、测试数据和失效复测记录。",
+        "inputs": [
+          "软硬件版本清单.md",
+          "通信与信号表.csv",
+          "仿真回放记录.json",
+          "样件检验报告或自备平台记录.csv"
+        ],
+        "outputs": [
+          "需求验收矩阵.csv",
+          "试验记录与问题单.md"
+        ],
+        "check": "每条需求能追到工况、样机版本、结果与证据。没有实物记录时只能标记待实测。未通过项指回结构、控制或制造负责人。",
+        "ref": "MFSZ 10、14–16 页 · sophi2026《飞行模拟器项目总结》《爬索机器人_测试报告模板包》 · Sophirobot - UNNC 群 11/10",
+        "steps": [
+          {
+            "title": "核对制造交接",
+            "text": "启用 ProFabX 时先核样件编号、孔位和检验报告。客户自备平台则记录其版本、来源和适配范围。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          },
+          {
+            "title": "仿真与台架",
+            "text": "复现正常任务、通信中断和传感器异常。记录仿真模型与实物差异，按需执行硬件在环测试。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          },
+          {
+            "title": "实机前检查",
+            "text": "由现场工程负责人确认工作区域、保护措施、停机条件和恢复步骤。缺少条件时保留待测状态。",
+            "agent": "sophimotion",
+            "skill": "pre-mortem"
+          },
+          {
+            "title": "实机任务复测",
+            "text": "依任务保存负载、距离、响应时间、视频同步和异常日志。结果注明重复次数及未覆盖的工况。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          },
+          {
+            "title": "关闭缺陷",
+            "text": "几何问题回参数设计，通信问题回开发，工艺偏差回打样。版本变更后重跑受影响用例，再交现场确认。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      },
+      {
+        "id": "M05",
+        "icon": "rocket",
+        "name": "发布与复盘",
+        "agent": "sophimotion",
+        "skills": [
+          "release-notes",
+          "sprint-plan"
+        ],
+        "task": "汇总工程验证、已启用的课程和模型交付，形成验收包。筛选可公开案例，记录客户反馈与下一版参数变更。",
+        "inputs": [
+          "需求验收矩阵.csv",
+          "试验记录与问题单.md"
+        ],
+        "outputs": [
+          "交付与版本说明.md",
+          "公开案例草案.md",
+          "下一版需求清单.csv"
+        ],
+        "check": "交付包可复现并列明未完成项。客户验收、公开授权、付款与复购分别留证。未确认的材料只进入内部草案。",
+        "ref": "MFSZ 18–20 页 · sophi2026《sophimotion网页会议纪要》 · SophiRobot - Company 群 11/18、SophiFold 群 12/24",
+        "steps": [
+          {
+            "title": "封存版本",
+            "text": "汇总源文件、BOM、软件、说明书和验收矩阵。按分支附上课程包或检验单，注明变更与维护边界。",
+            "agent": "sophimotion",
+            "skill": "release-notes"
+          },
+          {
+            "title": "整理案例证据",
+            "text": "按同一任务录制控制页面、实机响应与结果。分开标识概念、仿真与实拍。为 Fold 和 Robot 分别核对素材版次、授权、加载速度和移动端播放。",
+            "agent": "sophimedia",
+            "skill": "sophimedia-jianying"
+          },
+          {
+            "title": "按站点回收线索",
+            "text": "主站从应用场景进入平台配置、验证案例、试点申请。课程合作带项目号转 SophiGo，图纸与工艺询价转 ProFabX。记录试点、复购与反馈。",
+            "agent": "product",
+            "skill": "metrics-dashboard"
+          },
+          {
+            "title": "复盘交付偏差",
+            "text": "对照工时、返工、成本、验收、回款和二次需求，记录可复用模块、负责人及改进日期。",
+            "agent": "teammanage",
+            "skill": "retro"
+          },
+          {
+            "title": "进入下一轮",
+            "text": "把已验证参数、工艺和教学误区整理为知识条目。新增需求另起版本，记录来源和待验证假设。",
+            "agent": "product",
+            "skill": "outcome-roadmap"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      }
+    ],
+    "E": [
+      {
+        "id": "E01",
+        "icon": "graduation-cap",
+        "name": "课程设计",
+        "agent": "sophigo",
+        "skills": [
+          "sophigo-pipeline-guard",
+          "edu-content-generator"
+        ],
+        "task": "将同一工程任务改写成学生能观察和测量的问题。按学段、课时、设备和师资缩放范围，先明确评价证据。",
+        "inputs": [
+          "参数化设计方案.md",
+          "配置参数表.csv"
+        ],
+        "outputs": [
+          "学习目标与课程地图.md",
+          "活动评价量规.csv"
+        ],
+        "check": "每个目标对应一个学生动作、一个可观察结果及评分标准。学段、课时与设备由本项目决定。",
+        "ref": "FAB《AI移动机器人v7》《Fab移动机器人v6》《协和学校》 · Fab科技学习 V2.5",
+        "steps": [
+          {
+            "title": "确认课程层次",
+            "text": "从通识体验、工程实操、进阶研究中选一层。核实学段、教师经验、可用设备和工位容量。学校试点、大学实验和工作坊分别定课时。",
+            "agent": "sophigo",
+            "skill": "sophigo-pipeline-guard"
+          },
+          {
+            "title": "设计探究问题",
+            "text": "从校园导览、路径偏差或底盘几何选择可测变量，写出学生先验知识、假设、对照和数据记录方式。",
+            "agent": "sophigo",
+            "skill": "edu-content-generator"
+          },
+          {
+            "title": "设计课程序列",
+            "text": "依次安排问题发现、场景测量、建模、制造与控制、实测、路演。按教学时长选择必要阶段。",
+            "agent": "sophigo",
+            "skill": "edu-content-generator"
+          },
+          {
+            "title": "预设评价证据",
+            "text": "为个体解释、小组原型、实验记录、误差解释与迁移任务设置可观察的评分描述。",
+            "agent": "sophigo",
+            "skill": "test-scenarios"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      },
+      {
+        "id": "E02",
+        "icon": "book-open",
+        "name": "教具与教案",
+        "agent": "sophigo",
+        "skills": [
+          "edu-content-generator",
+          "edu-visualizer"
+        ],
+        "task": "围绕同一参数和实测任务制作教具、教师手册与学生任务单。设备不足时给出模拟或轮换方案。",
+        "inputs": [
+          "学习目标与课程地图.md",
+          "活动评价量规.csv"
+        ],
+        "outputs": [
+          "教师手册.md",
+          "学生任务单.md",
+          "教具与耗材.csv",
+          "学生决策与实测记录.csv"
+        ],
+        "check": "教师能按手册准备、演示、排障和收尾。学生能独立记录变量、数据和结论。实机任务须由负责人确认条件。",
+        "ref": "MFSZ 11、16 页 · FAB《SophiAtom 操作手册》《AI协作闭环标准模板》《UNNC-sophirobot具生应用课程》",
+        "steps": [
+          {
+            "title": "拆分教具",
+            "text": "按组列出可复用底盘、传感器、固定件与耗材。列清预装步骤和学生可操作部分，标记需教师代做的工序。",
+            "agent": "sophigo",
+            "skill": "edu-content-generator"
+          },
+          {
+            "title": "建立参数实验",
+            "text": "Atom 先改一个结构参数，再写直行动作、在网页预览并做实车对照。UNNC 场景可把实验室讲解与空瓶抓放拆成独立任务。",
+            "agent": "sophigo",
+            "skill": "edu-visualizer"
+          },
+          {
+            "title": "保留学生判断",
+            "text": "教师版给出问题、时间、排障与替代活动。学生版逐步记录问题、AI 建议、个人取舍、实测数据与下一次修改，保留失败样例。",
+            "agent": "sophigo",
+            "skill": "edu-content-generator"
+          },
+          {
+            "title": "核对交接",
+            "text": "对齐教具版本和教案步骤，核查耗材、复位和现场限制，缺少设备时标出模拟环节。",
+            "agent": "sophigo",
+            "skill": "sophigo-pipeline-guard"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      },
+      {
+        "id": "E03",
+        "icon": "clipboard-check",
+        "name": "试教与评价",
+        "agent": "sophigo",
+        "skills": [
+          "test-scenarios",
+          "sophigo-pipeline-guard"
+        ],
+        "task": "先安排小范围试教，再由另一位教师复教。将学习障碍与硬件缺陷分别反馈，并保留可迁移的课程版本。",
+        "inputs": [
+          "教师手册.md",
+          "学生任务单.md",
+          "教具与耗材.csv",
+          "学生决策与实测记录.csv"
+        ],
+        "outputs": [
+          "试教反馈与修订.md",
+          "课程交付清单.csv"
+        ],
+        "check": "有时间记录、学生作品样本、量规结果和教师修改建议。未试教或只做桌面推演的环节明确标注。",
+        "ref": "FAB《AI协作闭环标准模板》《SophiGo PPT整改》 · fab科教群 11/12、11/26 · Fab科技学习 V2.5",
+        "steps": [
+          {
+            "title": "试教记录",
+            "text": "记录准备时间、工位等待、操作失败、学生解释和常见误区。实机未确认时只做桌面推演并注明。",
+            "agent": "sophigo",
+            "skill": "test-scenarios"
+          },
+          {
+            "title": "评价与复教",
+            "text": "用预测、实测、误差解释和迁移任务评价个人贡献。请第二位教师按手册复教，记录耗时、工程师介入点、耗材与下一次课的调整。",
+            "agent": "sophigo",
+            "skill": "test-scenarios"
+          },
+          {
+            "title": "回传修订",
+            "text": "教学表达回到教案，装配和耐用性问题交主线。交付脱敏样例、教师培训记录和版次说明。",
+            "agent": "sophigo",
+            "skill": "sophigo-pipeline-guard"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      }
+    ],
+    "P": [
+      {
+        "id": "P01",
+        "icon": "layers",
+        "name": "工程建模",
+        "agent": "profabx",
+        "skills": [
+          "create-prd",
+          "pre-mortem"
+        ],
+        "task": "区分功能样件、缩比工程模型与互动沙盘。将共用参数转成可生产文件，确认比例、材料、接口、公差和展示要求。",
+        "inputs": [
+          "参数化设计方案.md",
+          "配置参数表.csv",
+          "接口与坐标约定.json"
+        ],
+        "outputs": [
+          "工程装配.step",
+          "物料与版本清单.csv",
+          "关键尺寸图.pdf"
+        ],
+        "check": "比例、单位、表面、基准和配合明确。源实体与展示网格分开保存，模型、BOM 和图纸版次一致。",
+        "ref": "ProFabX-工艺《风险评估》《沙盘》《CMF》《检验方式》 · ProFabX网页群 11/09",
+        "steps": [
+          {
+            "title": "确定模型类型和签样边界",
+            "text": "功能件优先载荷与配合，外观件按颜色、材料、表面处理签样。沙盘确认地形、比例、分区、走线与检修口。签样后删减细节须重新确认。",
+            "agent": "profabx",
+            "skill": "create-prd"
+          },
+          {
+            "title": "准备工程几何",
+            "text": "按需用 USD BRep 或原 CAD 重建，确认单位、壁厚、封闭性、方向与输出格式。网格近似误差单列。",
+            "agent": "nvidiausd",
+            "skill": "usd-brep-development"
+          },
+          {
+            "title": "划分零件风险",
+            "text": "先查网格、切片、薄壁与干涉，再由工程师核公差、工况和材料，最后专业复核。缺证据标待验证，已知超限标高风险。两类均暂停量产放行。",
+            "agent": "profabx",
+            "skill": "pre-mortem"
+          },
+          {
+            "title": "交接文件",
+            "text": "源档、STEP、必要的 STL、尺寸图和标准件清单共用一个版号，保留数量、材料及表面样板。",
+            "agent": "profabx",
+            "skill": "create-prd"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      },
+      {
+        "id": "P02",
+        "icon": "settings",
+        "name": "工艺与打样",
+        "agent": "profabx",
+        "skills": [
+          "pre-mortem",
+          "sprint-plan"
+        ],
+        "task": "比较 3D 打印、CNC、钣金、型材与手工装配。先打关键配合样件，核对加工工时、外协和损耗后形成报价依据。",
+        "inputs": [
+          "工程装配.step",
+          "物料与版本清单.csv",
+          "关键尺寸图.pdf"
+        ],
+        "outputs": [
+          "工艺与报价依据.csv",
+          "首件与返工记录.md"
+        ],
+        "check": "可先给出附条件估算。资料缺失标待验证，已超限标高风险。两者均须补证或整改复核后再决定是否放行。记录首件签样、数量、交期、报价口径和排除项。",
+        "ref": "MFSZ 8、13 页 · ProFabX-工艺《报价prd》《硅胶复模》《CNC》《沟通》 · 打样讨论 12/10",
+        "steps": [
+          {
+            "title": "比较工艺路线",
+            "text": "增材比较 FDM、SLA 与 SLS，复制件评估硅胶复模，精密或结构件评估 CNC 与钣金，分别核对后处理、材料证据和检验方法。",
+            "agent": "profabx",
+            "skill": "pre-mortem"
+          },
+          {
+            "title": "询价与阶梯核算",
+            "text": "向外协确认不同数量的单价、交期和起订量，拆分材料、机时、人工、后处理、报废和运输。先给工程内部成本，再由销售明确利润与交付费用。",
+            "agent": "profabx",
+            "skill": "sprint-plan"
+          },
+          {
+            "title": "先做关键样件",
+            "text": "先验证孔位、插接、卡扣或表面色板。记录参数版本、设备、加工批次、偏差和返工时间。",
+            "agent": "profabx",
+            "skill": "sprint-plan"
+          },
+          {
+            "title": "评审再扩批",
+            "text": "确认夹具、工艺单及放行条件。首件未达标时退回建模或工艺；未确认报价时保留估算提示。",
+            "agent": "profabx",
+            "skill": "pre-mortem"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      },
+      {
+        "id": "P03",
+        "icon": "shield-check",
+        "name": "质检与交付",
+        "agent": "profabx",
+        "skills": [
+          "test-scenarios",
+          "sprint-plan"
+        ],
+        "task": "按图纸和签样标准检验，建立部件编号与测量记录。把合格样件和偏差清单交给主线做系统级联调。",
+        "inputs": [
+          "工艺与报价依据.csv",
+          "首件与返工记录.md"
+        ],
+        "outputs": [
+          "样件检验报告.csv",
+          "装配与交接单.md"
+        ],
+        "check": "每个关键尺寸都有目标、偏差、判定与证据。异常件单独处置，记录装配、包装及接收人。部件合格不代表整机通过。",
+        "ref": "ProFabX-工艺《QC标准》《风险评估》《沙盘》 · ProFabX 群 12/26 · sophi2026《飞行模拟器项目总结》",
+        "steps": [
+          {
+            "title": "检验首件",
+            "text": "按图纸版本核尺寸、数量、表面、配合与外观，记录测量工具、实测值和不合格处理。",
+            "agent": "profabx",
+            "skill": "test-scenarios"
+          },
+          {
+            "title": "按用途试装",
+            "text": "功能件实装核定位孔和接插件。沙盘分区验证灯光、控制、拆装和检修。外观件按确认光照对照实物色样，留照片与检验记录。",
+            "agent": "profabx",
+            "skill": "test-scenarios"
+          },
+          {
+            "title": "跟踪缺件和签收",
+            "text": "包装前按 BOM 复点，缺件记录补购或自制、责任人、预计到件日与复测结果。按主机、屏幕、易损件区分包装，回传签收凭据。",
+            "agent": "profabx",
+            "skill": "sprint-plan"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      }
+    ]
+  },
+  "branches": {
+    "E": {
+      "enabled": true,
+      "source": "M02",
+      "target": "M05"
+    },
+    "P": {
+      "enabled": true,
+      "source": "M02",
+      "target": "M04"
+    }
+  },
+  "customAgents": [],
+  "customSkills": [],
+  "project": "SophiMotion 工程项目",
+  "brief": ""
+}

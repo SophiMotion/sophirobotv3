@@ -441,11 +441,11 @@ dd{text-align:right;font-weight:550}
 :root{--blue:#1051f9}
 body:has(.bench){--bar:clamp(49px,3.85vw,64px);--pane:calc(100svh - var(--hh) - var(--bar))}
 @media (min-width:801px) and (min-aspect-ratio:4/5){
- body:has(.bench){--hh:clamp(56px,4.05vw,74px);--pad:1.75vw}
- body:has(.bench) nav{margin-left:4.9vw;gap:3.6vw;font-size:clamp(15px,1.2vw,20px)}
- body:has(.bench) .logo{font-size:clamp(21px,1.75vw,29px)}
- body:has(.bench) .tools{font-size:clamp(14px,1.08vw,19px);gap:1.6em}
- body:has(.bench) .tools button:first-child{border:1px solid var(--hair);border-radius:7px;padding:.45em .88em}
+ body:has(.bench,.workflowHost){--hh:clamp(56px,4.05vw,74px);--pad:1.75vw}
+ body:has(.bench,.workflowHost) nav{margin-left:4.9vw;gap:3.6vw;font-size:clamp(15px,1.2vw,20px)}
+ body:has(.bench,.workflowHost) .logo{font-size:clamp(21px,1.75vw,29px)}
+ body:has(.bench,.workflowHost) .tools{font-size:clamp(14px,1.08vw,19px);gap:1.6em}
+ body:has(.bench,.workflowHost) .tools button:first-child{border:1px solid var(--hair);border-radius:7px;padding:.45em .88em}
  body:has(.bench) .tools i{display:none}
 }
 .bench{font-size:clamp(14px,1.07vw,18px);--hair:#dfe4ee}
@@ -1450,3 +1450,12 @@ body:has(.bench){--bar:clamp(49px,3.85vw,64px);--pane:calc(100svh - var(--hh) - 
 @media(max-height:840px){.wireMain.profiled .sheetBar button{padding-block:.66em}.wireMain.profiled .wireLegend{padding-block:.55em}.fieldBar{padding-block:.45em}.fieldLine{height:1.69em}}
 
 
+
+/* Workflow keeps the global header and owns the remaining viewport. */
+.workflowHost{display:block;height:calc(100svh - var(--hh));overflow:hidden}
+nav a{white-space:nowrap}
+@media (min-width:801px) and (max-width:1100px) and (min-aspect-ratio:4/5){
+  header nav,body:has(.workflowHost,.bench) nav{gap:2vw;margin-left:3vw}
+  header .tools{gap:8px}
+}
+@media (max-width:480px){header nav{overflow-x:auto;gap:15px}}

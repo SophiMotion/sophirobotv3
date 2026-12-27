@@ -1,10 +1,16 @@
 # SophiRobot V3
 
-[在线工作台](https://sophimotion.github.io/sophirobotv3/) · [仿真库](https://sophimotion.github.io/sophirobotv3/#playground) · [3D 打印上下料](https://sophimotion.github.io/sophirobotv3/#sim/research/A13_printing) · [可视化接线](https://sophimotion.github.io/sophirobotv3/#wiring/research/A13_printing/graph)
+[在线工作台](https://sophimotion.github.io/sophirobotv3/) · [工作流编排](https://sophimotion.github.io/sophirobotv3/#workflow) · [仿真库](https://sophimotion.github.io/sophirobotv3/#playground) · [3D 打印上下料](https://sophimotion.github.io/sophirobotv3/#sim/research/A13_printing) · [可视化接线](https://sophimotion.github.io/sophirobotv3/#wiring/research/A13_printing/graph)
 
 SophiMotion 双臂机器人设计、MuJoCo 仿真及 ROS 2 部署工作台。仓库名为 sophirobotv3，当前设备模型沿用 SophiRobot V2 的机械参数及命名。浏览器中可选科研、教学、行业、康养四种形态，支持键鼠遥操、示教采集、策略复测和数据导出。
 
 ![A13 打印工位](A13-review/print-final.png)
+
+## 工作流编排
+
+从「整机设计」右侧进入「工作流编排」，可编辑 SophiMotion 主线、SophiGo 教育和 ProFabX 工程模型分支。拖动节点调整顺序，在右侧配置执行角色、技能、输入输出和细分步骤。「试运行」检查依赖并生成执行批次，不会向设备发送命令。
+
+改动保存在当前浏览器。使用「导出工作流」生成 JSON、Markdown 执行单或独立 HTML。旧版工作流的草稿可通过「更多操作」导入 JSON。AI 编排支持离线预排，仅在用户配置服务并点击生成后才向该服务发送编排请求。请勿把密钥填入任务正文。
 
 ## 在线与本机运行
 

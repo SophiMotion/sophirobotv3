@@ -2,6 +2,7 @@ import {hosts,kitKey,storedKit} from './hardware.js'
 import React,{useState,useEffect,useRef,useLayoutEffect} from 'react'
 import {Gamepad2,Camera} from 'lucide-react'
 import {TeleopHandles,TeleopPanel} from './teleopPanel'
+import {Workflow} from './workflow/Workflow'
 import {Training,useTraining} from './training'
 import {TaskPanel} from './taskPanel'
 import {getScene} from './playground.js'
@@ -24,7 +25,8 @@ import {createViewer} from './machine'
 import {pages,sections} from './reviews'
 import {drawing} from './interface'
 const diagrams=plans.map(plan=>URL.createObjectURL(new Blob([drawing(plan)],{type:'image/svg+xml;charset=utf-8'})))
-const routes=['design','sim','roadmap','markets','assembly','device','flash','ros','pick','wiring','deploy','playground','teleop','train'],labels=['整机设计','工作台','研发流程','应用','仿真库']
+const routes=['design','sim','roadmap','markets','assembly','device','flash','ros','pick','wiring','deploy','playground','teleop','train','workflow']
+const navigation={design:'整机设计',workflow:'工作流编排',sim:'工作台',roadmap:'研发流程',markets:'应用',playground:'仿真库'}
 // file:// treats sibling paths as opaque origins. Local Blob URLs preserve downloads.
 import mainRender from '../assets/SophiRobot-V2.png'
 import carriage from '../assets/lift.png'
@@ -77,14 +79,23 @@ function PlanSwitch({plan,choose}){
   </div>
 }
 function go(i){location.hash=routes[i]}
-function Header({page,show,station}){
+function Header({page,show,station,editor}){
+  function destination(key){
+    if(key==='sim')return routeFor(station||stations[0])
+    if(key==='playground'&&station)return '#playground/'+(station.scene?.group||'A')+'/'+station.key
+    return '#'+key
+  }
   const [full,setFull]=useState(false)
   useEffect(()=>{const f=()=>setFull(!!document.fullscreenElement)
     document.addEventListener('fullscreenchange',f);return()=>document.removeEventListener('fullscreenchange',f)},[])
   return <header>
     <a className="logo" href="#design"><img src="assets/brand.svg" alt=""/>SophiMotion</a>
-    <nav>{labels.map((s,i)=><a key={s} aria-current={page===i?'page':undefined} href={i===1?routeFor(station||stations[0]):i===4?(station?'#playground/'+(station.scene?.group||'A')+'/'+station.key:'#playground'):'#'+routes[i]}>{s}</a>)}</nav>
-    <div className="tools">{page===4?<a className="textbtn" href="#markets"><Box/>四款机型</a>:<button onClick={()=>show('export')}><Download/>{'导出方案'}</button>}
+    <nav>{Object.entries(navigation).map(([key,label])=>
+      <a key={key} aria-current={page===key?'page':undefined} href={destination(key)}>{label}</a>)}
+    </nav>
+    <div className="tools">{page==='playground'?<a className="textbtn" href="#markets"><Box/>四款机型</a>
+      :page==='workflow'?<button onClick={()=>editor.current?.showExport()}><Download/>导出工作流</button>
+      :<button onClick={()=>show('export')}><Download/>导出方案</button>}
     {document.fullscreenEnabled&&<><i/><button aria-label={full?'退出全屏':'全屏'} onClick={()=>full?document.exitFullscreen():document.documentElement.requestFullscreen()}>{full?<Minimize2/>:<Maximize2/>}</button></>}</div>
   </header>
 }
@@ -412,7 +423,7 @@ function Modal({title,close,children,cls=''}){
   </dialog>
 }
 function App(){
-  const writing=useRef(false)
+  const writing=useRef(false),editor=useRef(null)
   const current=()=>!location.hash&&embedded?routes.indexOf('device'):Math.max(0,routes.indexOf(location.hash.slice(1).split('/')[0]))
   const readStation=()=>{
     const tool=routes[current()],plan=stationByKey(location.hash.split('/')[1])
@@ -423,7 +434,7 @@ function App(){
   const [station,setStation]=useState(readStation)
   const [route,setPage]=useState(current),[modal,show]=useState(''),[shot,setShot]=useState(0),[large,setLarge]=useState(0),[sect,setSection]=useState(0)
   const [hashValue,setHashValue]=useState(location.hash)
-  const page=routes[route]==='playground'?4:route>=4?1:route
+  const page=Object.hasOwn(navigation,routes[route])?routes[route]:'sim'
   const [state,setState]=useState(init),[runId,restart]=useState(0)
   const [plan,choose]=useState(()=>{
     if(route===8)return plans[1]
@@ -433,35 +444,36 @@ function App(){
   const index=plans.indexOf(plan),imgs=shots[index],interfaceFile=diagrams[index]
   const specs=specSets[index],version='P03-'+plan.id,filenames=fileSets[index]
   const zoom=i=>{setLarge(i);show('zoom')}
-  const gallery=page===3?concepts:imgs,titles=page===3?conceptNames:captions,files=page===3?conceptFiles:filenames
+  const gallery=page==='markets'?concepts:imgs,titles=page==='markets'?conceptNames:captions,files=page==='markets'?conceptFiles:filenames
   const cycle=dir=>setLarge(i=>(i+dir+gallery.length)%gallery.length)
   useEffect(()=>{
     function hash(){
       if(writing.current){history.replaceState(null,'','#flash');return}
       if(current()===8){choose(plans[1]);restart(i=>i+1)}
       setHashValue(location.hash);const next=readStation()
-      setStation(old=>next?.key===old?.key&&next?.scene===old?.scene?old:next);setPage(current());show('');window.scrollTo(0,0)
+      if(routes[current()]!=='workflow')setStation(old=>next?.key===old?.key&&next?.scene===old?.scene?old:next)
+      setPage(current());show('');window.scrollTo(0,0)
     }
     function warn(e){if(writing.current){e.preventDefault();e.returnValue=''}}
     window.addEventListener('hashchange',hash);window.addEventListener('beforeunload',warn)
     return()=>{window.removeEventListener('hashchange',hash);window.removeEventListener('beforeunload',warn)}
   },[])
-  useEffect(()=>{if(page!==4)document.title='SophiRobot V2 · '+(station?.name||labels[page])+' | SophiMotion'},[page,station])
+  useEffect(()=>{if(page!=='playground')document.title='SophiRobot V2 · '+(page==='workflow'?navigation.workflow:station?.name||navigation[page])+' | SophiMotion'},[page,station])
   useEffect(()=>{
     function key(e){
       const d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0
       if(!d)return
       if(modal==='zoom')cycle(d)
-      if(!modal&&page===0)setShot(s=>(s+d+imgs.length)%imgs.length)
+      if(!modal&&page==='design')setShot(s=>(s+d+imgs.length)%imgs.length)
     }
     document.addEventListener('keydown',key);return()=>document.removeEventListener('keydown',key)
   },[modal,page])
   const close=()=>show('')
   const tab=specs[sect]
   return <>
-    <Header station={station} page={page} show={show}/>
-    {page===4?<Playground hash={hashValue} photos={concepts}/>:page===0?<Home {...{show,setSection,shot,setShot,zoom,plan,choose,imgs}}/>:page===1?<Sim key={station?station.key+(station.scene?.id||''):(route===4?'assembly':runId)} writing={writing} autoStart={route===8} tool={route===4||route===8?'sim':routes[route]} startExploded={route===4} {...{state,setState,show,setSection,plan:station||plan,choose}} blocked={Boolean(modal)}/>:<Article station={station} key={station?.key||page} market={page===3} imgs={gallery} {...{zoom,plan}}/>}
-    {modal==='zoom'&&<Modal cls="lightbox" title={titles[large]+(page===3?' · 产品概念图':' · 方案 '+plan.id+' '+plan.name)} close={close}>
+    <Header station={station} page={page} show={show} editor={editor}/>
+    {page==='workflow'?<Workflow editor={editor}/>:page==='playground'?<Playground hash={hashValue} photos={concepts}/>:page==='design'?<Home {...{show,setSection,shot,setShot,zoom,plan,choose,imgs}}/>:page==='sim'?<Sim key={station?station.key+(station.scene?.id||''):(route===4?'assembly':runId)} writing={writing} autoStart={route===8} tool={route===4||route===8?'sim':routes[route]} startExploded={route===4} {...{state,setState,show,setSection,plan:station||plan,choose}} blocked={Boolean(modal)}/>:<Article station={station} key={station?.key||page} market={page==='markets'} imgs={gallery} {...{zoom,plan}}/>}
+    {modal==='zoom'&&<Modal cls="lightbox" title={titles[large]+(page==='markets'?' · 产品概念图':' · 方案 '+plan.id+' '+plan.name)} close={close}>
       <div className="bigImage"><button aria-label="上一张" onClick={()=>cycle(-1)}><ChevronLeft/></button><img src={gallery[large]} alt={titles[large]}/>
         <button aria-label="下一张" onClick={()=>cycle(1)}><ChevronRight/></button></div>
       <a className="save" href={gallery[large]} download={files[large]}><Download/>下载原图</a></Modal>}
@@ -480,7 +492,7 @@ function App(){
       {[['整机设计评审稿','Markdown · A、B 双方案与校核',reportFile,'SophiRobot-V2.md'],
         ['工作台接入说明','Markdown · Arduino Q 编程、I/O、串口与 ROS 2',guideFile,'WORKBENCH.md'],
         ['手动调节目标姿态','JSON · 设定值，不含设备或仿真反馈','data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(exportState(state,plan),null,2)),'SophiRobot-'+version+'-pose.json'],
-        ...titles.map((name,i)=>[name,page===3?'PNG · 应用概念图':'PNG · '+version+' 装配渲染',gallery[i],files[i]]),
+        ...titles.map((name,i)=>[name,page==='markets'?'PNG · 应用概念图':'PNG · '+version+' 装配渲染',gallery[i],files[i]]),
         ['臂座安装尺寸','SVG · 侧视与俯视剖面',interfaceFile,'SophiRobot-'+version+'-mount.svg']
       ].map(([name,desc,url,save])=><a key={name} href={url} download={save}><div>{name}<small>{desc}</small></div><FileDown/></a>)}</Modal>}
     {modal==='help'&&station&&<Modal title={station.title} close={close} cls="helpPanel">

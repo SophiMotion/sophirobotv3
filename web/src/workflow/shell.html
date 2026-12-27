@@ -1,0 +1,23 @@
+<header id="head"></header>
+<div id="menu" hidden></div>
+<main>
+  <section id="canvas" aria-label="工作流画布">
+    <div id="world"></div>
+    <div class="bar" id="edit"></div>
+    <div class="bar" id="directory"></div>
+    <div class="bar" id="zoom"></div>
+    <div id="mini" aria-label="工作流小地图"></div>
+  </section>
+  <aside id="panel" hidden></aside>
+</main>
+<div id="toast" role="status" hidden></div>
+<input type="file" accept="application/json,.json" id="importer" hidden />
+<dialog id="dlg">
+  <div class="dialoghead">
+    <h2 id="modalTitle" class="grow"></h2>
+    <button class="ico" data-act="close" aria-label="关闭"></button>
+  </div>
+  <div class="modalbody" id="body"></div>
+  <div id="modalError" role="alert" hidden></div>
+  <div class="dialogfoot" id="foot"></div>
+</dialog>
