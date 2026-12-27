@@ -62,6 +62,8 @@ bricks: []
             z.write(root / f, www + f)
         for f in sorted((root / 'assets/scenes').glob('*.webp')):
             z.write(f, www + 'assets/scenes/' + f.name)
+        for f in sorted((root / 'assets/studio').glob('*.jpg')):
+            z.write(f, www + 'assets/studio/' + f.name)
         for f in sorted((root / 'licenses').glob('*.txt')):
             z.write(f, folder + 'licenses/' + f.name)
     print('App Lab', path.name, path.stat().st_size, 'bytes')

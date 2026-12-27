@@ -1,0 +1,184 @@
+{
+  "release": {
+    "views": "unit/js/views.js?v=20261212-atom-order",
+    "config": "unit/js/config.js?v=20261023-1"
+  },
+  "categories": [
+    {
+      "id": "learning",
+      "title": "教育课程"
+    },
+    {
+      "id": "robotics",
+      "title": "机器人设计"
+    },
+    {
+      "id": "simulation",
+      "title": "仿真验证"
+    },
+    {
+      "id": "manufacturing",
+      "title": "工程制造"
+    },
+    {
+      "id": "creative",
+      "title": "创作体验"
+    }
+  ],
+  "projects": [
+    {
+      "id": "fab",
+      "title": "Fab 科技学习",
+      "description": "校园问题驱动的科学探究，连接 20 周课程、数字制造、历届作品与建模竞赛。",
+      "category": "learning",
+      "href": "https://sophistudio.com/fab/"
+    },
+    {
+      "id": "sophiatom",
+      "title": "SophiAtom 舵机小车工作台",
+      "description": "调整底盘和车轮、查看装配动画、搭建顶板附件，并导出 STEP。",
+      "category": "robotics",
+      "href": "https://sophistudio.com/sophiatom/"
+    },
+    {
+      "id": "sophirobot",
+      "title": "SophiRobot V2 三维机器人工作台",
+      "description": "机器人参数与外观配置、关节动作预览、BOM 报价及 STEP 模型导出。",
+      "category": "robotics",
+      "href": "https://sophimotion.github.io/sophirobotv2/"
+    },
+    {
+      "id": "tanyuan",
+      "title": "FoldBot 折叠机器人模拟控制台",
+      "description": "履带底盘驱动、双板折叠与六轴机械臂姿态模拟，支持三维预览和离线体验。",
+      "category": "robotics",
+      "href": "https://sophimotion.github.io/tanyuan/?v=20261020-camera-v3"
+    },
+    {
+      "id": "ae",
+      "title": "AE · Auto Engineering",
+      "description": "机器人需求梳理、硬件选型、接线与程序设计，提供三维预览和部署流程体验。",
+      "category": "robotics",
+      "href": "https://sophistudio.com/ae/?project=public-sophicore-wave"
+    },
+    {
+      "id": "ducko",
+      "title": "DUCKO 诺丁鸭语音交互",
+      "description": "中英文语音问答、三种声线试听与校园导览，支持浏览器本地识别和有限追问。",
+      "category": "creative",
+      "href": "https://sophistudio.com/ducko/?v=20261102-3"
+    },
+    {
+      "id": "weld",
+      "title": "机械臂焊接",
+      "description": "机器人焊接工作站、焊道策略、温度场与焊后风险分析。",
+      "category": "manufacturing",
+      "href": "https://sophistudio.com/weld/weld.html"
+    },
+    {
+      "id": "pen",
+      "title": "Pen 个性化刻字笔",
+      "description": "自定义刻字，浏览器内生成笔身 STL，支持空白笔身与多语言界面。",
+      "category": "manufacturing",
+      "href": "https://sophistudio.com/pen/"
+    },
+    {
+      "id": "karting",
+      "title": "Karting 卡丁车外观配置",
+      "description": "调整车身尺寸、挡泥板与配色，查看转向、悬架和装配间隙。",
+      "category": "robotics",
+      "href": "https://sophistudio.com/karting/"
+    },
+    {
+      "id": "rc",
+      "title": "SophiRC 遥控车设计",
+      "description": "六款遥控车三维预览、尺寸设计实验室及车壳与底盘 CAD 下载。",
+      "category": "robotics",
+      "href": "https://sophistudio.com/rc/"
+    },
+    {
+      "id": "sophicarv2",
+      "title": "SophiCar V2",
+      "description": "底盘设计与仿真基础。",
+      "category": "robotics",
+      "href": "https://sophistudio.com/sophicarv2/index.html"
+    },
+    {
+      "id": "sophikart",
+      "title": "SophiKart 卡丁车驾驶实验",
+      "description": "干湿路面制动对比、越野悬架与绕桩驾驶，探索路况和车辆动态。",
+      "category": "simulation",
+      "href": "https://sophistudio.com/sophikart/"
+    },
+    {
+      "id": "hil",
+      "title": "HIL 车辆硬件在环检测",
+      "description": "车辆动力学仿真、实验室三维预览、试验任务与实时遥测分析。",
+      "category": "simulation",
+      "href": "https://sophistudio.com/hil/hil.html"
+    },
+    {
+      "id": "sophicar-formate",
+      "title": "SophiCAD Bridge",
+      "description": "检查 F3D 装配并导出 STL、URDF 工程数据。",
+      "category": "manufacturing",
+      "href": "https://sophistudio.com/sophicar-formate/web/dist/index.html"
+    },
+    {
+      "id": "pcb",
+      "title": "PCB 外壳设计工作台",
+      "description": "导入 STEP 电路板模型，自由设计外壳、安装孔与开口，并导出制造文件。",
+      "category": "manufacturing",
+      "href": "https://sophistudio.com/pcb/"
+    },
+    {
+      "id": "airless-tire",
+      "title": "Airless Tire 无气轮胎设计",
+      "description": "四种轮胎结构的二维参数预览，支持手工重量报价与 Fusion 插件下载。",
+      "category": "manufacturing",
+      "href": "https://sophistudio.com/airless-tire/"
+    },
+    {
+      "id": "stlquote",
+      "title": "STL Quote",
+      "description": "工程模型分析与制造报价。",
+      "category": "manufacturing",
+      "href": "https://sophistudio.com/stlquote/index.html"
+    },
+    {
+      "id": "cfd",
+      "title": "CFD",
+      "description": "SophiCar V2 的空气动力学仿真模块。",
+      "category": "simulation",
+      "href": "https://sophistudio.com/cfd/dist/index.html"
+    },
+    {
+      "id": "traffic-scene-lab",
+      "title": "交通场景实验室地图",
+      "description": "三维场景装配、车辆路径演示、赛车赛道与多路面测试道路。",
+      "category": "simulation",
+      "href": "https://sophistudio.com/worldlabstest/worldlabstestv2.html"
+    },
+    {
+      "id": "mooncake",
+      "title": "Mooncake 月饼定制工坊",
+      "description": "月饼尺寸、花纹与文字定制，三维预览及 Fusion 模具建模。",
+      "category": "manufacturing",
+      "href": "https://sophistudio.com/mooncake/mooncake/Mooncake.html"
+    },
+    {
+      "id": "santi",
+      "title": "三体漫游",
+      "description": "基于《三体》策展方案的第三人称虚拟展馆，探索 13 个展区与文明抉择。",
+      "category": "creative",
+      "href": "https://sophistudio.com/santi/santi.html"
+    },
+    {
+      "id": "drone-formation",
+      "title": "点阵飞行",
+      "description": "上传 GLB，生成 1000 架无人机三维点阵与飞行成形动画。",
+      "category": "creative",
+      "href": "https://sophistudio.com/drone-formation/index.html"
+    }
+  ]
+}

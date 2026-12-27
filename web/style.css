@@ -15,7 +15,7 @@ svg{flex-shrink:0;vertical-align:middle}
 header{height:var(--hh);background:white;border-bottom:1px solid #d5dae4;position:sticky;top:0;padding:0 var(--pad);z-index:10}
 .logo{font-size:clamp(24px,2.03vw,35px);letter-spacing:-.044em;font-weight:800;gap:.32em}
 .logo img{height:1.4em}
-nav{height:100%;margin-left:clamp(54px,7.55vw,152px);gap:clamp(32px,4.25vw,86px);font-size:clamp(16px,1.32vw,23px);font-weight:600}
+nav{height:100%;margin-left:clamp(36px,4.7vw,110px);gap:clamp(24px,3.1vw,76px);font-size:clamp(16px,1.32vw,23px);font-weight:600}
 nav a{position:relative;display:grid;place-items:center;height:100%}
 nav a[aria-current],nav a:hover,.tools button:hover,.textbtn:hover,.outline:hover,.reset:hover,.help:hover,.leader:hover,.leader:focus,.save:hover,.zoom:hover,.saveMenu a:hover,summary:hover,.expandArm:hover{color:var(--blue)}
 nav a[aria-current]:after{content:'';position:absolute;bottom:-1px;height:4px;border-radius:3px 3px 0 0;background:var(--blue);width:100%}
@@ -442,7 +442,7 @@ dd{text-align:right;font-weight:550}
 body:has(.bench){--bar:clamp(49px,3.85vw,64px);--pane:calc(100svh - var(--hh) - var(--bar))}
 @media (min-width:801px) and (min-aspect-ratio:4/5){
  body:has(.bench,.workflowHost){--hh:clamp(56px,4.05vw,74px);--pad:1.75vw}
- body:has(.bench,.workflowHost) nav{margin-left:4.9vw;gap:3.6vw;font-size:clamp(15px,1.2vw,20px)}
+ body:has(.bench,.workflowHost) nav{margin-left:4.4vw;gap:3vw;font-size:clamp(15px,1.2vw,20px)}
  body:has(.bench,.workflowHost) .logo{font-size:clamp(21px,1.75vw,29px)}
  body:has(.bench,.workflowHost) .tools{font-size:clamp(14px,1.08vw,19px);gap:1.6em}
  body:has(.bench,.workflowHost) .tools button:first-child{border:1px solid var(--hair);border-radius:7px;padding:.45em .88em}
@@ -1458,4 +1458,46 @@ nav a{white-space:nowrap}
   header nav,body:has(.workflowHost,.bench) nav{gap:2vw;margin-left:3vw}
   header .tools{gap:8px}
 }
+@media (min-width:801px) and (max-width:970px) and (min-aspect-ratio:4/5){
+  header{padding:0 1.5vw}
+  header nav,body:has(.workflowHost,.bench) nav{gap:1.55vw;margin-left:2vw;font-size:14px}
+  header .logo{font-size:19px}
+  header .tools,body:has(.workflowHost,.bench) header .tools{gap:6px;font-size:14px}
+}
 @media (max-width:480px){header nav{overflow-x:auto;gap:15px}}
+
+/* SophiStudio desktop directory */
+.studioPage{min-width:960px;max-width:2050px;margin:0 auto;padding:clamp(30px,2.8vw,56px) var(--pad) 64px}
+.studioHeading,.studioPartners,.studioPartners a,.studioSearch,.studioTabs,.studioTabs a,.studioInfo h2{display:flex;align-items:center}
+.studioHeading{gap:clamp(26px,2.5vw,56px);margin-bottom:clamp(19px,1.65vw,30px)}
+.studioHeading h1{font-size:clamp(34px,3vw,56px);letter-spacing:-.05em;line-height:1.15;font-weight:750}
+.studioHeading h1:after{content:'';display:inline-block;width:.22em;height:.22em;margin-left:.16em;background:var(--blue)}
+.studioPartners{gap:1.45em;font-size:clamp(14px,1vw,18px);color:var(--muted);font-weight:560}
+.studioPartners a{gap:4px}
+.studioPartners a:hover,.studioTabs a:hover,.studioProject:hover h2,.studioProject:focus-visible h2{color:var(--blue)}
+.studioSearch{margin-left:auto;width:clamp(288px,24vw,450px);gap:.65em;height:3em;padding:0 .9em;border:1px solid #ccd4e2;border-radius:8px;font-size:clamp(14px,1vw,18px);background:#f8faff;color:#68748a}
+.studioSearch:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #1051f912;background:#fff}
+.studioSearch input{width:100%;min-width:0;color:var(--ink);border:0;outline:0;padding:0;background:transparent}
+.studioSearch input::placeholder{color:#717c90}
+.studioSearch kbd{font:500 .87em Geist,sans-serif;white-space:nowrap;background:#fff;border:1px solid var(--hair);border-radius:4px;padding:1px 6px}
+.studioTabs{gap:clamp(25px,3vw,65px);border-bottom:1px solid #c6cedd;margin-bottom:clamp(22px,1.8vw,36px);font-size:clamp(15px,1.15vw,20px);font-weight:600;color:#384256}
+.studioTabs a{position:relative;gap:.5em;padding:.85em 0}
+.studioTabs a span{font-size:.8em;color:#626e84;border-radius:5px;background:#f1f4f8;min-width:1.55em;line-height:1.55;padding:0 .32em;text-align:center;font-variant-numeric:tabular-nums}
+.studioTabs a[aria-current]{color:var(--blue)}
+.studioTabs a[aria-current] span{color:inherit;background:#eaf0ff}
+.studioTabs a[aria-current]:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:3px;background:currentColor}
+.studioGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,1.65vw,34px)}
+.studioProject{border:1px solid var(--hair);border-radius:11px;overflow:hidden;background:white;transition:border-color .18s,box-shadow .18s}
+.studioProject:hover,.studioProject:focus-visible{border-color:#97b4ff;box-shadow:0 6px 20px #14347910}
+.studioPhoto{overflow:hidden;aspect-ratio:16/9;background:var(--paper);border-bottom:1px solid #e1e6ef}
+.studioPhoto img{width:100%;height:100%;object-fit:cover}
+.studioPhoto span{display:grid;place-items:center;height:100%;font-weight:600;color:var(--muted)}
+.studioInfo{padding:clamp(15px,1.15vw,22px);font-size:clamp(14px,1vw,17px)}
+.studioInfo h2{gap:.25em;justify-content:space-between;align-items:baseline;text-wrap:balance;font-size:clamp(15px,1.14vw,21px);font-weight:650;line-height:1.4;letter-spacing:-.018em}
+.studioInfo h2 svg{width:1.05em;height:1.05em;align-self:flex-start;margin-top:.12em;color:#677790}
+.studioProject:hover h2 svg,.studioProject:focus-visible h2 svg{color:inherit}
+.studioInfo p{margin-top:.5em;color:var(--muted);line-height:1.6;text-wrap:pretty}
+.studioEmpty{display:grid;gap:14px;justify-items:center;margin:12vh 0;color:var(--muted)}
+.studioEmpty h2{font-size:19px;color:var(--ink)}
+.studioEmpty :is(button,a){color:var(--blue);font-weight:600}
+@media (max-width:1319px){.studioGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
