@@ -4,6 +4,7 @@ import {Gamepad2,Camera} from 'lucide-react'
 import {TeleopHandles,TeleopPanel} from './teleopPanel'
 import {Studio} from './studio/Studio'
 import {studioHome} from './studio/catalog'
+import {Wiki,WikiExport} from './wiki/Wiki'
 import {Workflow} from './workflow/Workflow'
 import {Training,useTraining} from './training'
 import {TaskPanel} from './taskPanel'
@@ -28,8 +29,8 @@ import {createViewer} from './machine'
 import {pages,sections} from './reviews'
 import {drawing} from './interface'
 const diagrams=plans.map(plan=>URL.createObjectURL(new Blob([drawing(plan)],{type:'image/svg+xml;charset=utf-8'})))
-const routes=['design','sim','roadmap','markets','assembly','device','flash','ros','pick','wiring','deploy','playground','teleop','train','workflow','studio']
-const navigation={design:'整机设计',workflow:'工作流编排',sim:'工作台',studio:'SophiStudio'}
+const routes=['design','sim','roadmap','markets','assembly','device','flash','ros','pick','wiring','deploy','playground','teleop','train','workflow','studio','wiki']
+const navigation={design:'整机设计',workflow:'工作流编排',sim:'工作台',studio:'SophiStudio',wiki:'Wiki'}
 const pageTitles={...navigation,markets:'应用',playground:'仿真库'}
 // file:// treats sibling paths as opaque origins. Local Blob URLs preserve downloads.
 import mainRender from '../assets/SophiRobot-V2.png'
@@ -107,6 +108,7 @@ function Header({page,show,station,editor}){
       {page==='sim'&&<button className="guideTrigger" aria-haspopup="dialog" onClick={()=>show('guide')}><BookOpen/>工作台介绍</button>}
       {page==='studio'?<a className="textbtn" href={studioHome} target="_blank" rel="noopener noreferrer">访问官网<ArrowUpRight/></a>
       :page==='playground'?<a className="textbtn" href="#markets"><Box/>四款机型</a>
+      :page==='wiki'?<button onClick={()=>show('wikiExport')}><Download/>导出知识库</button>
       :page==='workflow'?<button onClick={()=>editor.current?.showExport()}><Download/>导出工作流</button>
       :<button className="exportAction" onClick={()=>show('export')}><Download/>导出方案</button>}
     {document.fullscreenEnabled&&<><i/><button aria-label={full?'退出全屏':'全屏'} onClick={()=>full?document.exitFullscreen():document.documentElement.requestFullscreen()}>{full?<Minimize2/>:<Maximize2/>}</button></>}</div>
@@ -472,14 +474,14 @@ function App(){
       const nextModal=redirectRoadmap()
       if(current()===8){choose(plans[1]);restart(i=>i+1)}
       setHashValue(location.hash);const next=readStation()
-      if(!['workflow','studio'].includes(routes[current()]))setStation(old=>next?.key===old?.key&&next?.scene===old?.scene?old:next)
+      if(!['workflow','studio','wiki'].includes(routes[current()]))setStation(old=>next?.key===old?.key&&next?.scene===old?.scene?old:next)
       setPage(current());show(nextModal);window.scrollTo(0,0)
     }
     function warn(e){if(writing.current){e.preventDefault();e.returnValue=''}}
     window.addEventListener('hashchange',hash);window.addEventListener('beforeunload',warn)
     return()=>{window.removeEventListener('hashchange',hash);window.removeEventListener('beforeunload',warn)}
   },[])
-  useEffect(()=>{if(page!=='playground')document.title='SophiRobot V2 · '+(['workflow','studio'].includes(page)?navigation[page]:station?.name||pageTitles[page])+' | SophiMotion'},[page,station])
+  useEffect(()=>{if(page!=='playground')document.title='SophiRobot V2 · '+(['workflow','studio','wiki'].includes(page)?navigation[page]:station?.name||pageTitles[page])+' | SophiMotion'},[page,station])
   useEffect(()=>{
     function key(e){
       const d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0
@@ -493,7 +495,8 @@ function App(){
   const tab=specs[sect]
   return <>
     <Header station={station} page={page} show={show} editor={editor}/>
-    {page==='studio'?<Studio hash={hashValue}/>:page==='workflow'?<Workflow editor={editor}/>:page==='playground'?<Playground hash={hashValue} photos={concepts}/>:page==='design'?<Home {...{show,setSection,shot,setShot,zoom,plan,choose,imgs}}/>:page==='sim'?<Sim key={station?station.key+(station.scene?.id||''):(route===4?'assembly':runId)} writing={writing} autoStart={route===8} tool={route===4||route===8?'sim':routes[route]} startExploded={route===4} {...{state,setState,show,setSection,plan:station||plan,choose}} blocked={Boolean(modal)}/>:<Article station={station} key={station?.key||page} market={page==='markets'} imgs={gallery} {...{zoom,plan}}/>}
+    {modal==='wikiExport'&&<Modal title="导出 Wiki 知识库" cls="wikiExportDialog" close={close}><WikiExport hash={hashValue}/></Modal>}
+    {page==='wiki'?<Wiki hash={hashValue}/>:page==='studio'?<Studio hash={hashValue}/>:page==='workflow'?<Workflow editor={editor} hash={hashValue}/>:page==='playground'?<Playground hash={hashValue} photos={concepts}/>:page==='design'?<Home {...{show,setSection,shot,setShot,zoom,plan,choose,imgs}}/>:page==='sim'?<Sim key={station?station.key+(station.scene?.id||''):(route===4?'assembly':runId)} writing={writing} autoStart={route===8} tool={route===4||route===8?'sim':routes[route]} startExploded={route===4} {...{state,setState,show,setSection,plan:station||plan,choose}} blocked={Boolean(modal)}/>:<Article station={station} key={station?.key||page} market={page==='markets'} imgs={gallery} {...{zoom,plan}}/>}
     {modal==='models'&&<Modal title="选择机型" cls="pickerDialog modelPicker" close={close}>
       <ModelPicker station={station} photos={concepts} names={conceptNames} close={close}/>
     </Modal>}

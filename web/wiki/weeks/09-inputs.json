@@ -1,0 +1,88 @@
+{
+  "week": "09",
+  "slug": "inputs",
+  "title": "输入设备",
+  "english": "Input Devices",
+  "question": "头部定位与腕部对位怎样共享一套可验证的观测？",
+  "nodes": [
+    "B03",
+    "A02",
+    "K03"
+  ],
+  "keywords": [
+    "编码器",
+    "限位",
+    "相机",
+    "UART",
+    "手眼标定"
+  ],
+  "project": {
+    "steps": [
+      "对同一标靶分别记录头部、左腕和右腕的设备编号、内参版本、外参方向和采集时刻。",
+      "将三个视角的目标变换到底座系，对比静止与运动时的偏差，并检查限位事件是否对时。"
+    ],
+    "deliverable": "多视角对照.csv",
+    "check": "遮挡、丢帧或时间戳异常可被识别，单独报告各路误差与不可用区间。",
+    "path": "web/src/electrical.jsx",
+    "route": "#wiring/research/A13_printing/vision",
+    "label": "相机与标定"
+  },
+  "sources": [
+    {
+      "id": "fab-ning9",
+      "collection": "fab",
+      "type": "student",
+      "course": "Chaihuo",
+      "year": 2026,
+      "author": "Ning Zhang",
+      "original_week": 9,
+      "original_title": "9. Input Devices",
+      "url": "https://fabacademy.org/2026/labs/chaihuo/students/ning-zhang/assignments/week09.html",
+      "title": "从距离读数追到电信号",
+      "note": "将 HC-SR04 连接到自制 XIAO ESP32-C3 板读取距离，另用示波器观察输入信号。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "fab-jose9",
+      "collection": "fab",
+      "type": "student",
+      "course": "Puebla",
+      "year": 2025,
+      "author": "Jose Carlos Matanzo Perez",
+      "original_week": 9,
+      "original_title": "09. Input Devices",
+      "url": "https://fabacademy.org/2025/labs/puebla/students/josecarlos-matanzo/assignments/week09.html",
+      "title": "相机检测与串口接收",
+      "note": "用 OpenMV H7 将检测结果传给 XIAO，记录接入后出现的问题，并把 UART 缓冲列为待查原因。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-chi8",
+      "collection": "mit",
+      "type": "student",
+      "course": "MAS.863",
+      "year": 2024,
+      "author": "Chiun Lee",
+      "original_week": 8,
+      "original_title": "HTMAA 2024 Chiun Lee · Week 8",
+      "url": "https://fab.cba.mit.edu/classes/863.24/people/ChiunLee/week8.html",
+      "title": "传感器和主控板的匹配",
+      "note": "用 XIAO RP2040 试验超声测距，把接近程度转为机器人状态，讨论器件接口适配。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-measure",
+      "collection": "mit",
+      "type": "course",
+      "course": "MAS.865",
+      "year": 2024,
+      "author": "MIT CBA · MAS.865",
+      "original_week": null,
+      "original_title": "Metrology | Lecture material on metrology for MAS.865 2024 taught by Professor Neil Gershenfeld.",
+      "url": "https://fab.cba.mit.edu/classes/865.24/topics/metrology/",
+      "title": "测量精度与采样速率",
+      "note": "课程区分准确度、精密度、相对与绝对测量，并介绍采样速率和差分信号。",
+      "checked": "2026-12-27"
+    }
+  ]
+}

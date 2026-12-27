@@ -1,0 +1,90 @@
+{
+  "week": "10",
+  "slug": "outputs",
+  "title": "输出设备",
+  "english": "Output Devices",
+  "question": "怎样用同一段动作筛选肩部电机和升降驱动？",
+  "nodes": [
+    "B04",
+    "B01",
+    "K03"
+  ],
+  "keywords": [
+    "电机",
+    "扭矩",
+    "达妙",
+    "汇川",
+    "CANopen",
+    "STEP",
+    "DIR"
+  ],
+  "project": {
+    "steps": [
+      "在品牌选型中选左右关节，对照开门、夹板、换卷各段的力矩和转速。把腕部负载一起记入。",
+      "把关节相电流、驱动输入和电源容量分列，核对通信版本与升降传动，保留待测的温升项。"
+    ],
+    "deliverable": "逐轴选型对照.csv",
+    "check": "每轴可追溯到动作段、候选型号和限制条件，峰值与持续负载分别审查。",
+    "path": "web/src/hardware.js",
+    "route": "#wiring/research/A13_printing/parts",
+    "label": "品牌选型"
+  },
+  "sources": [
+    {
+      "id": "fab-ning10",
+      "collection": "fab",
+      "type": "student",
+      "course": "Chaihuo",
+      "year": 2026,
+      "author": "Ning Zhang",
+      "original_week": 10,
+      "original_title": "10. Output Devices",
+      "url": "https://fabacademy.org/2026/labs/chaihuo/students/ning-zhang/assignments/week10.html",
+      "title": "将距离映射到灯带",
+      "note": "用超声距离控制 WS2812B 点亮数量，把输入值和输出变化做成可观察的对应关系。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "fab-jose10",
+      "collection": "fab",
+      "type": "student",
+      "course": "Puebla",
+      "year": 2025,
+      "author": "Jose Carlos Matanzo Perez",
+      "original_week": 10,
+      "original_title": "10. Output Devices",
+      "url": "https://fabacademy.org/2025/labs/puebla/students/josecarlos-matanzo/assignments/week10.html",
+      "title": "两只舵机与一个步进电机",
+      "note": "改版控制板以驱动不同类型的电机，记录供电分配和功率测试。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-kye9",
+      "collection": "mit",
+      "type": "student",
+      "course": "MAS.863",
+      "year": 2024,
+      "author": "Kye Shimizu",
+      "original_week": 9,
+      "original_title": "HTMAAA Week 9 / Output Devices",
+      "url": "https://fab.cba.mit.edu/classes/863.24/people/KyeShimizu/posts/week9/",
+      "title": "板卡方向与步进驱动调试",
+      "note": "记录排针方向、步进驱动器供电和开发环境中目标板选择引起的调试问题。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-motors",
+      "collection": "mit",
+      "type": "course",
+      "course": "MAS.865",
+      "year": 2024,
+      "author": "Dexter Callender & John Zhang",
+      "original_week": null,
+      "original_title": "Motors_and_Actuators",
+      "url": "https://fab.cba.mit.edu/classes/865.24/topics/motors_and_actuators/index.html",
+      "title": "电机与执行器导读",
+      "note": "MAS.865 资料梳理电机和伺服系统，适合在比较力矩与速度前核对执行器类型。",
+      "checked": "2026-12-27"
+    }
+  ]
+}

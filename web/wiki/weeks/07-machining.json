@@ -1,0 +1,75 @@
+{
+  "week": "07",
+  "slug": "machining",
+  "title": "计算机控制加工",
+  "english": "Computer-Controlled Machining",
+  "question": "双侧滑台安装板如何避免翻面后基准错位？",
+  "nodes": [
+    "K02",
+    "K04",
+    "P01",
+    "P02"
+  ],
+  "keywords": [
+    "CNC",
+    "装夹",
+    "刀路",
+    "基准",
+    "滑台"
+  ],
+  "project": {
+    "steps": [
+      "在图纸上标出导轨基准、定位孔与翻面基准，为左右镜像件分别编号。",
+      "用低成本样件检查夹具避让、孔距和装配顺序，再把正式材料的工艺参数单独评审。"
+    ],
+    "deliverable": "首件尺寸.csv",
+    "check": "图纸、加工坐标和检验表使用相同基准，左右件的安装方向能从编号追溯。",
+    "path": "web/src/machine.js",
+    "route": "#design",
+    "label": "整机设计"
+  },
+  "sources": [
+    {
+      "id": "fab-ning7",
+      "collection": "fab",
+      "type": "student",
+      "course": "Chaihuo",
+      "year": 2026,
+      "author": "Ning Zhang",
+      "original_week": 7,
+      "original_title": "7. Computer-Controlled Machining",
+      "url": "https://fabacademy.org/2026/labs/chaihuo/students/ning-zhang/assignments/week07.html",
+      "title": "大幅面 CNC 与平板拼装",
+      "note": "用胶合板制作平板拼装凳，串联二维展开、机床加工与部件装配。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "fab-jose7",
+      "collection": "fab",
+      "type": "student",
+      "course": "Puebla",
+      "year": 2025,
+      "author": "Jose Carlos Matanzo Perez",
+      "original_week": 7,
+      "original_title": "07. Computer Controlled Machining",
+      "url": "https://fabacademy.org/2025/labs/puebla/students/josecarlos-matanzo/assignments/week07.html",
+      "title": "从材料固定到成品处理",
+      "note": "记录 CNC 路由机的跳动、对齐、装夹及刀路检查，并展示加工后打磨的工序。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-kye10",
+      "collection": "mit",
+      "type": "student",
+      "course": "MAS.863",
+      "year": 2024,
+      "author": "Kye Shimizu",
+      "original_week": 10,
+      "original_title": "HTMAAA Week 10 / Make something big!",
+      "url": "https://fab.cba.mit.edu/classes/863.24/people/KyeShimizu/posts/week10/",
+      "title": "折叠结构与板材刚度",
+      "note": "尝试将折纸求解得到的几何转为木板家具，记录结构需额外加强的问题。",
+      "checked": "2026-12-27"
+    }
+  ]
+}

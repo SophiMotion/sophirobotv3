@@ -1,0 +1,91 @@
+{
+  "week": "16",
+  "slug": "integration",
+  "title": "系统集成",
+  "english": "System Integration",
+  "question": "怎样把结构、固件与算法的独立结果合成一份可复现的交付包？",
+  "nodes": [
+    "M04",
+    "K05",
+    "B05",
+    "A05"
+  ],
+  "keywords": [
+    "装配",
+    "线束",
+    "ROS",
+    "2",
+    "MCAP",
+    "MuJoCo",
+    "联调"
+  ],
+  "project": {
+    "steps": [
+      "以同一试验编号关联装配清单、I/O 选型、URDF、仿真控制目标和反馈记录。",
+      "导出本地工程，比较关节名称、时间范围、端子版本和传感器话题，记录未安装的硬件。"
+    ],
+    "deliverable": "ROS2复测报告.md",
+    "check": "换一个工作目录仍能定位同一组配置，目标与反馈数据可分别识别。",
+    "path": "web/src/rosFiles.js",
+    "route": "#deploy/research/A13_printing",
+    "label": "本地部署"
+  },
+  "sources": [
+    {
+      "id": "fab-ning16",
+      "collection": "fab",
+      "type": "student",
+      "course": "Chaihuo",
+      "year": 2026,
+      "author": "Ning Zhang",
+      "original_week": 16,
+      "original_title": "16. System Integration",
+      "url": "https://fabacademy.org/2026/labs/chaihuo/students/ning-zhang/assignments/week16.html",
+      "title": "布线与封装的装配顺序",
+      "note": "用图纸和封装记录规划灯具集成，把线路、支架、电子部件和最后装配的顺序放在一起。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "fab-jose15",
+      "collection": "fab",
+      "type": "student",
+      "course": "Puebla",
+      "year": 2025,
+      "author": "Jose Carlos Matanzo Perez",
+      "original_week": 15,
+      "original_title": "15. System Integration",
+      "url": "https://fabacademy.org/2025/labs/puebla/students/josecarlos-matanzo/assignments/week15.html",
+      "title": "视觉机械臂的整机约束",
+      "note": "回顾视觉引导机械臂的部件选择、平行四边形连杆关系、布线和系统集成。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-mj",
+      "collection": "mit",
+      "type": "student",
+      "course": "MAS.865",
+      "year": 2024,
+      "author": "miana（课程账号）",
+      "original_week": null,
+      "original_title": "Assembly Robots",
+      "url": "https://fab.cba.mit.edu/classes/865.24/people/miana/robot_log.html",
+      "title": "五自由度装配机器人",
+      "note": "开发日志记录模块化装配机器人的电机及连接点设计，也记下更换打印机后出现的尺寸差异。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-coop",
+      "collection": "mit",
+      "type": "course",
+      "course": "MAS.865",
+      "year": 2024,
+      "author": "MIT CBA · MAS.865",
+      "original_week": null,
+      "original_title": "Collaborative Path Planning",
+      "url": "https://fab.cba.mit.edu/classes/865.24/topics/path_planning/collaborative.html",
+      "title": "协作建造中的任务分配",
+      "note": "课程以集体建造为线索收集机器人协作研究，可用于讨论多执行端如何分担装配任务。",
+      "checked": "2026-12-27"
+    }
+  ]
+}

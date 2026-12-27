@@ -1,3 +1,4 @@
+import {wikiFiles} from '../src/wiki/knowledge.js'
 import {build} from 'esbuild'
 import {cpSync, mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
@@ -19,7 +20,8 @@ execFileSync('python3',['tools/package-q.py'],{stdio:'inherit'})
 if(process.argv.includes('--pages')){
   // Only the following public runtime files are included in the Pages artifact.
   rmSync('dist',{recursive:true,force:true})
-  mkdirSync('dist')
+  mkdirSync('dist/wiki/weeks',{recursive:true})
+  for(const [file,data] of Object.entries(wikiFiles()))writeFileSync('dist/wiki/'+file,data)
   const {metafile} = await build({
     ...common, outdir:'dist', metafile:true, entryNames:'app-[hash]',
     assetNames:'static/[name]-[hash]', loader:{...text,'.png':'file','.wasm':'file'}

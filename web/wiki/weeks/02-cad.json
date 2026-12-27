@@ -1,0 +1,89 @@
+{
+  "week": "02",
+  "slug": "cad",
+  "title": "计算机辅助设计",
+  "english": "Computer Aided Design",
+  "question": "一体立柱变宽时，哪些安装基准和关节坐标必须跟着变？",
+  "nodes": [
+    "M02",
+    "K01",
+    "K02",
+    "A01"
+  ],
+  "keywords": [
+    "CAD",
+    "Fusion",
+    "Onshape",
+    "URDF",
+    "坐标系"
+  ],
+  "project": {
+    "steps": [
+      "选底座中心作装配基准，分别定义两侧导轨偏置、肩部行程和工具中心点。",
+      "改一项立柱宽度，对比装配体、URDF 零位和碰撞体的偏移，记录毫米到米的换算位置。"
+    ],
+    "deliverable": "装配基准表.csv",
+    "check": "左右肩的偏置方向正确，改尺寸后关节轴与安装面仍然重合。",
+    "path": "web/src/urdf.js",
+    "route": "#design",
+    "label": "整机设计"
+  },
+  "sources": [
+    {
+      "id": "fab-ning2",
+      "collection": "fab",
+      "type": "student",
+      "course": "Chaihuo",
+      "year": 2026,
+      "author": "Ning Zhang",
+      "original_week": 2,
+      "original_title": "2. Computer Aided Design",
+      "url": "https://fabacademy.org/2026/labs/chaihuo/students/ning-zhang/assignments/week02.html",
+      "title": "参数化机械臂灯",
+      "note": "在 Fusion 360 和 Onshape 中探索机械臂灯的参数与装配关系，展示从草图到部件的过程。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "fab-jose2",
+      "collection": "fab",
+      "type": "student",
+      "course": "Puebla",
+      "year": 2025,
+      "author": "Jose Carlos Matanzo Perez",
+      "original_week": 2,
+      "original_title": "02. Computer Aided Design",
+      "url": "https://fabacademy.org/2025/labs/puebla/students/josecarlos-matanzo/assignments/week02.html",
+      "title": "将执行器外形纳入装配",
+      "note": "为机械臂准备矢量、栅格和三维表达，列出舵机与步进电机的参考模型。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-kye1",
+      "collection": "mit",
+      "type": "student",
+      "course": "MAS.863",
+      "year": 2024,
+      "author": "Kye Shimizu",
+      "original_week": 1,
+      "original_title": "HTMAAA Week 1 - Computer Design",
+      "url": "https://fab.cba.mit.edu/classes/863.24/people/KyeShimizu/posts/week1/",
+      "title": "绳驱机器人的初步建模",
+      "note": "围绕绳驱运动构想组织设计表达，给后续运动部件和结构布局留下参考。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-amit",
+      "collection": "mit",
+      "type": "course",
+      "course": "MAS.865",
+      "year": 2024,
+      "author": "MIT CBA · MAS.865",
+      "original_week": null,
+      "original_title": "865 Mechanical Design | 865 Meche Design",
+      "url": "https://fab.cba.mit.edu/classes/865.24/topics/mechanical_design/index.html",
+      "title": "机器结构设计资料",
+      "note": "课程从机械设计方法延伸到 Clank、Jubilee 等参考机器，适合对照机架与部件组织方式。",
+      "checked": "2026-12-27"
+    }
+  ]
+}

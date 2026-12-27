@@ -1,0 +1,74 @@
+{
+  "week": "17",
+  "slug": "wildcard",
+  "title": "自由探索周",
+  "english": "Wildcard Week",
+  "question": "抓取示教怎样切分，才能看出算法对新初态是否有效？",
+  "nodes": [
+    "A02",
+    "A04",
+    "A03"
+  ],
+  "keywords": [
+    "机器学习",
+    "模仿学习",
+    "数据采集",
+    "视觉",
+    "推理"
+  ],
+  "project": {
+    "steps": [
+      "按完整轨迹划分训练和复测集合，保存场景种子、相机可见性、失败阶段和动作时间戳。",
+      "以当前轨迹拟合为基线，单独改变位置或遮挡，比较重放误差和任务完成率。"
+    ],
+    "deliverable": "示教索引.jsonl",
+    "check": "同一条示教的邻近帧不跨集合，回放拟合与独立测试分栏展示。",
+    "path": "web/src/learning.js",
+    "route": "#train/research/A13_printing",
+    "label": "采集训练"
+  },
+  "sources": [
+    {
+      "id": "fab-ning17",
+      "collection": "fab",
+      "type": "student",
+      "course": "Chaihuo",
+      "year": 2026,
+      "author": "Ning Zhang",
+      "original_week": 17,
+      "original_title": "17. Wildcard Week",
+      "url": "https://fabacademy.org/2026/labs/chaihuo/students/ning-zhang/assignments/week17.html",
+      "title": "端侧模型训练与部署",
+      "note": "记录用 Edge Impulse 和 XIAO ESP32S3 Sense 开展表情检测的流程，分别检查训练结果与设备推理。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-mike",
+      "collection": "mit",
+      "type": "student",
+      "course": "MAS.863",
+      "year": 2024,
+      "author": "Michael D. Wong",
+      "original_week": null,
+      "original_title": "Smart Lock with Facial Recognition",
+      "url": "https://fab.cba.mit.edu/classes/863.24/people/MichaelDWong/finalproject.html",
+      "title": "把检测结果接到硬件反馈",
+      "note": "智能锁项目记录将视觉识别结果与指示灯等硬件反馈连接的调试过程。这里仅借鉴分段验证方法。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-control",
+      "collection": "mit",
+      "type": "course",
+      "course": "MAS.865",
+      "year": 2024,
+      "author": "MIT CBA · MAS.865",
+      "original_week": null,
+      "original_title": "Introduction | Machine Control",
+      "url": "https://fab.cba.mit.edu/classes/865.24/topics/control_ml/",
+      "title": "开环、反馈与学习控制",
+      "note": "课程以是否测量实际输出区分开环和闭环，提供经典控制、无模型控制及最优控制的后续入口。",
+      "checked": "2026-12-27"
+    }
+  ]
+}

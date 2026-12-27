@@ -1,0 +1,74 @@
+{
+  "week": "04",
+  "slug": "embedded",
+  "title": "嵌入式编程",
+  "english": "Embedded Programming",
+  "question": "如何确认换主控后，左右限位信号的方向和含义仍然一致？",
+  "nodes": [
+    "B01",
+    "B03",
+    "B05"
+  ],
+  "keywords": [
+    "ESP32-S3",
+    "Arduino",
+    "GPIO",
+    "串口",
+    "固件"
+  ],
+  "project": {
+    "steps": [
+      "选 Jetson Orin NX 与 ESP32-S3，再切换到独立 UNO Q，比较生成的引脚名和触发逻辑。",
+      "建立左右计数、上限和下限六列测试向量，比较常开、常闭和缺线时的程序状态。"
+    ],
+    "deliverable": "输入测试向量.csv",
+    "check": "两种板型的同一输入事件得到相同语义，缺线时页面停止提供完整程序。",
+    "path": "web/src/qIO.js",
+    "route": "#wiring/research/A13_printing/graph",
+    "label": "拖拽配线"
+  },
+  "sources": [
+    {
+      "id": "fab-ning4",
+      "collection": "fab",
+      "type": "student",
+      "course": "Chaihuo",
+      "year": 2026,
+      "author": "Ning Zhang",
+      "original_week": 4,
+      "original_title": "4. Embedded Programming",
+      "url": "https://fabacademy.org/2026/labs/chaihuo/students/ning-zhang/assignments/week04.html",
+      "title": "用串口核对输入状态",
+      "note": "比较 Arduino Uno 和 ESP32，编写气流传感器与灯带的交互程序，用串口查看状态变化。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "fab-jose4",
+      "collection": "fab",
+      "type": "student",
+      "course": "Puebla",
+      "year": 2025,
+      "author": "Jose Carlos Matanzo Perez",
+      "original_week": 4,
+      "original_title": "04. Embedded Programming",
+      "url": "https://fabacademy.org/2025/labs/puebla/students/josecarlos-matanzo/assignments/week04.html",
+      "title": "先模拟，再核对目标板",
+      "note": "给出 RP2040 的 Python 仿真和 ESP32 的 C++ 仿真材料，并列出不同开发板的资料入口。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-kye3",
+      "collection": "mit",
+      "type": "student",
+      "course": "MAS.863",
+      "year": 2024,
+      "author": "Kye Shimizu",
+      "original_week": 3,
+      "original_title": "HTMAAA Week 3 / Embedded Programming",
+      "url": "https://fab.cba.mit.edu/classes/863.24/people/KyeShimizu/posts/week3/",
+      "title": "处理器与调试接口笔记",
+      "note": "整理微控制器资料、工具链和 JTAG、SWD 接口差异，适合作为查阅开发板文档的线索。",
+      "checked": "2026-12-27"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "week": "19",
+  "slug": "licensing",
+  "title": "知识产权与收益",
+  "english": "Invention, Intellectual Property, and Income",
+  "question": "哪些资料可以进入团队知识库，哪些只保留出处和阅读笔记？",
+  "nodes": [
+    "M05",
+    "P03",
+    "E03"
+  ],
+  "keywords": [
+    "授权",
+    "署名",
+    "来源",
+    "数据集",
+    "开源",
+    "许可"
+  ],
+  "project": {
+    "steps": [
+      "把设计文件、程序、图像和示教数据分开登记，记录作者、原始链接、许可声明所在位置和用途。",
+      "检查每条检索片段能否回到原作。对没有明确复用范围的资料只保存链接和独立笔记，另行评估再分发。"
+    ],
+    "deliverable": "来源与许可清单.csv",
+    "check": "每份交付物和每条外部笔记可追溯，未确认许可的原作不随语料包分发。",
+    "path": "web/src/workflow/workflow.json",
+    "route": "#workflow/M05",
+    "label": "发布与复盘"
+  },
+  "sources": [
+    {
+      "id": "fab-ning19",
+      "collection": "fab",
+      "type": "student",
+      "course": "Chaihuo",
+      "year": 2026,
+      "author": "Ning Zhang",
+      "original_week": 19,
+      "original_title": "19. Invention, Intellectual Property, And Income",
+      "url": "https://fabacademy.org/2026/labs/chaihuo/students/ning-zhang/assignments/week19.html",
+      "title": "区分文档发布与商业计划",
+      "note": "作者在 JeLamp 传播计划中讨论 CC BY-NC 4.0 的选择，并说明个人站点、源文件和后续产品构想。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "fab-jose18",
+      "collection": "fab",
+      "type": "student",
+      "course": "Puebla",
+      "year": 2025,
+      "author": "Jose Carlos Matanzo Perez",
+      "original_week": 18,
+      "original_title": "18. Invention, Intellectual Property and Income",
+      "url": "https://fabacademy.org/2025/labs/puebla/students/josecarlos-matanzo/assignments/week18.html",
+      "title": "记录授权选择与后续设计",
+      "note": "作者在成果传播作业中列出 CC BY 4.0，并讨论无线通信与滑环等后续设计方向。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-kyef",
+      "collection": "mit",
+      "type": "student",
+      "course": "MAS.863",
+      "year": 2024,
+      "author": "Kye Shimizu",
+      "original_week": null,
+      "original_title": "Final Project - How to Make Almost Anything",
+      "url": "https://fab.cba.mit.edu/classes/863.24/people/KyeShimizu/posts/final/",
+      "title": "梳理绳驱机器人的设计资产",
+      "note": "项目末尾汇总电机与卷筒支架、线缆配件、电路、软件和固件的设计文件。文件入口可用于建立清单，复用权限须另查。",
+      "checked": "2026-12-27"
+    }
+  ]
+}

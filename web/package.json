@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "mesh": "esbuild tools/export.mjs --bundle --platform=node --outfile=build/export.cjs && node build/export.cjs build",
+    "test:wiki": "node tools/test-wiki.mjs",
     "test:gallery": "node tools/test-gallery.mjs",
     "sync:studio": "node tools/sync-studio.mjs",
     "build": "node tools/build.mjs",

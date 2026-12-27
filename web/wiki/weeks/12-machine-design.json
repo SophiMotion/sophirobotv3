@@ -1,0 +1,104 @@
+{
+  "week": "12",
+  "slug": "machine-design",
+  "title": "机械与机器设计",
+  "english": "Mechanical Design and Machine Design",
+  "question": "错层升降怎样让两侧夹爪在同一台打印机前交替作业？",
+  "nodes": [
+    "K01",
+    "K02",
+    "K03",
+    "A03",
+    "B04"
+  ],
+  "keywords": [
+    "独立升降",
+    "直线导轨",
+    "双臂",
+    "轨迹",
+    "避碰"
+  ],
+  "project": {
+    "steps": [
+      "把打印机门、热床、料架和 AMS 开合区域标到公共坐标系，给每个动作记录进入与退出姿态。",
+      "将两肩高度与末端路径叠加到时间轴，检查一侧抽板时另一侧的等待位与扫掠体。"
+    ],
+    "deliverable": "错层动作表.csv",
+    "check": "能够标出必要接触、干涉和双方同时占用共享空间的区间。",
+    "path": "web/src/printPath.js",
+    "route": "#sim/research/A13_printing",
+    "label": "打印工位"
+  },
+  "sources": [
+    {
+      "id": "fab-ning12",
+      "collection": "fab",
+      "type": "student",
+      "course": "Chaihuo",
+      "year": 2026,
+      "author": "Ning Zhang",
+      "original_week": 12,
+      "original_title": "12. Mechanical Design, Machine Design",
+      "url": "https://fabacademy.org/2026/labs/chaihuo/students/ning-zhang/assignments/week12.html",
+      "title": "出料机构与总线舵机",
+      "note": "团队用 RFID 触发分列出料，个人部分研究 STS3215 串行总线舵机与机构之间的配合。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "fab-jose12",
+      "collection": "fab",
+      "type": "student",
+      "course": "Puebla",
+      "year": 2025,
+      "author": "Jose Carlos Matanzo Perez",
+      "original_week": 12,
+      "original_title": "12. Mechanical Design, Machine Design",
+      "url": "https://fabacademy.org/2025/labs/puebla/students/josecarlos-matanzo/assignments/week12.html",
+      "title": "绘图机的运动链",
+      "note": "团队制作 CNC 绘图机，作业保留直线轴承、步进电机、同步轮与绘图过程等资料。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-chi11",
+      "collection": "mit",
+      "type": "student",
+      "course": "MAS.863",
+      "year": 2024,
+      "author": "Chiun Lee",
+      "original_week": 11,
+      "original_title": "HTMAA 2024 Chiun Lee · Week 11",
+      "url": "https://fab.cba.mit.edu/classes/863.24/people/ChiunLee/week11.html",
+      "title": "绘图机框架分工",
+      "note": "在绘图机小组中负责框架相关工作，说明结构团队如何与机器搭建任务衔接。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-kye11",
+      "collection": "mit",
+      "type": "student",
+      "course": "MAS.863",
+      "year": 2024,
+      "author": "Kye Shimizu",
+      "original_week": 11,
+      "original_title": "HTMAAA Week 11 / Machine Week",
+      "url": "https://fab.cba.mit.edu/classes/863.24/people/KyeShimizu/posts/week11/",
+      "title": "机架、挡块与控制服务",
+      "note": "围绕抛硬币机器，记录型材角件和挡块的打印，以及控制电子部件的服务端工作。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-motion",
+      "collection": "mit",
+      "type": "course",
+      "course": "MAS.865",
+      "year": 2024,
+      "author": "MIT CBA · MAS.865",
+      "original_week": null,
+      "original_title": "Robotic Path Planning",
+      "url": "https://fab.cba.mit.edu/classes/865.24/topics/path_planning/robotic.html",
+      "title": "从障碍地图到构型空间",
+      "note": "课程通过地图和构型空间讨论机器人占据的体积，介绍图搜索与采样式路径规划。",
+      "checked": "2026-12-27"
+    }
+  ]
+}

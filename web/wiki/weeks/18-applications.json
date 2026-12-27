@@ -1,0 +1,76 @@
+{
+  "week": "18",
+  "slug": "applications",
+  "title": "应用与影响",
+  "english": "Applications and Implications",
+  "question": "哪些任务值得从科研原型扩展到教学、行业或康养场景？",
+  "nodes": [
+    "M01",
+    "A04",
+    "K01",
+    "E01"
+  ],
+  "keywords": [
+    "需求",
+    "康养",
+    "科研",
+    "教学",
+    "行业",
+    "辅助"
+  ],
+  "project": {
+    "steps": [
+      "分别记录操作者、对象、环境边界、失败代价及人工接管条件。康养案例先用无人场景和替代物验证。",
+      "用同一张表比较任务完成率、介入次数和复位成本，明确现有仿真没有覆盖的风险。"
+    ],
+    "deliverable": "应用边界表.md",
+    "check": "每个场景有可复现任务和明确的排除项，仿真结果不作为医疗有效性证据。",
+    "path": "web/src/stations.js",
+    "route": "#sim/care",
+    "label": "康养仿真"
+  },
+  "sources": [
+    {
+      "id": "fab-ning18",
+      "collection": "fab",
+      "type": "student",
+      "course": "Chaihuo",
+      "year": 2026,
+      "author": "Ning Zhang",
+      "original_week": 18,
+      "original_title": "18. Applications & Implications",
+      "url": "https://fabacademy.org/2026/labs/chaihuo/students/ning-zhang/assignments/week18.html",
+      "title": "从愿景收敛到可交付功能",
+      "note": "把 JeLamp 的手势交互、固定臂结构、材料清单与评价计划并列，明确阶段目标。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "fab-jose17",
+      "collection": "fab",
+      "type": "student",
+      "course": "Puebla",
+      "year": 2025,
+      "author": "Jose Carlos Matanzo Perez",
+      "original_week": 17,
+      "original_title": "17. Applications and Implications, Project Development",
+      "url": "https://fabacademy.org/2025/labs/puebla/students/josecarlos-matanzo/assignments/week17.html",
+      "title": "定义视觉跟随任务",
+      "note": "说明相机如何提供目标位置、控制器如何驱动机械臂，并讨论用途与评价方式。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-chif",
+      "collection": "mit",
+      "type": "student",
+      "course": "MAS.863",
+      "year": 2024,
+      "author": "Chiun Lee",
+      "original_week": null,
+      "original_title": "HTMAA 2024 Chiun Lee",
+      "url": "https://fab.cba.mit.edu/classes/863.24/people/ChiunLee/finalproject.html",
+      "title": "面向扩展的模块化机器人",
+      "note": "以可加入不同传感器的交互机器人为目标，记录结构、操纵杆和连续旋转舵机的组合。",
+      "checked": "2026-12-27"
+    }
+  ]
+}

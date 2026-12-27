@@ -1,0 +1,74 @@
+{
+  "week": "01",
+  "slug": "management",
+  "title": "项目管理",
+  "english": "Project Management",
+  "question": "如何让机械、固件和算法团队复现同一轮开门试验？",
+  "nodes": [
+    "M01",
+    "M03",
+    "B05",
+    "A05"
+  ],
+  "keywords": [
+    "版本管理",
+    "GitLab",
+    "任务拆解",
+    "复现"
+  ],
+  "project": {
+    "steps": [
+      "给 A13 的每次试验分配任务号，关联装配图版次、主控型号、固件版本和仿真场景。",
+      "保留一次成功与一次失败的时间线，分别记录谁改变了什么、复现步骤和预期状态。"
+    ],
+    "deliverable": "试验索引.csv",
+    "check": "由另一人按任务号找回同一配置，并能解释失败发生在哪一步。",
+    "path": "web/src/workflow/workflow.json",
+    "route": "#workflow/M01",
+    "label": "工作流编排"
+  },
+  "sources": [
+    {
+      "id": "fab-ning1",
+      "collection": "fab",
+      "type": "student",
+      "course": "Chaihuo",
+      "year": 2026,
+      "author": "Ning Zhang",
+      "original_week": 1,
+      "original_title": "1. Project management",
+      "url": "https://fabacademy.org/2026/labs/chaihuo/students/ning-zhang/assignments/week01.html",
+      "title": "把项目进度放进版本库",
+      "note": "将项目草图、调研与时间线放到个人站点，记录了 GitLab Pages 的搭建和更新流程。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "fab-jose1",
+      "collection": "fab",
+      "type": "student",
+      "course": "Puebla",
+      "year": 2025,
+      "author": "Jose Carlos Matanzo Perez",
+      "original_week": 1,
+      "original_title": "01. Project Management and Version Control",
+      "url": "https://fabacademy.org/2025/labs/puebla/students/josecarlos-matanzo/assignments/week01.html",
+      "title": "从方案草图到每周记录",
+      "note": "把机械臂初步构想、个人网页和版本管理过程放在同一份作业中，能够回查方案的起点。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-jon2",
+      "collection": "mit",
+      "type": "student",
+      "course": "MAS.863",
+      "year": 2024,
+      "author": "Jonathan Cohen",
+      "original_week": 2,
+      "original_title": "Week 2: Project Management and Computer Controlled Cutting",
+      "url": "https://fab.cba.mit.edu/classes/863.24/people/JonathanCohen/week_2/week2.html",
+      "title": "把工具和实物试验放在一起",
+      "note": "页面同时记录 Git、HTML 与激光切割，附有用于比较过盈配合的梳形试片。",
+      "checked": "2026-12-27"
+    }
+  ]
+}

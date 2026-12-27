@@ -1680,3 +1680,104 @@ dialog.productDialog{--edge:clamp(18px,1.55vw,30px);width:min(94vw,max(460px,cal
  .fieldCentre>div:not(.fieldLink){padding-block:.48em}
  .fieldLower svg{max-height:12em}
 }
+
+/* Weekly reference desk */
+.wikiPage{--line:#dfe5ef;--slate:#53647b;--wash:#eff3ff;font-size:clamp(14px,1.06vw,18px);min-width:1130px;display:grid;grid-template-columns:clamp(250px,19.5vw,330px) minmax(0,1fr);height:calc(100dvh - var(--hh));min-height:540px}
+.wikiPage :is(button,a):hover,.wikiExport button:hover{color:var(--blue)}
+.wikiPage :focus-visible{outline-offset:1px}
+.wikiAside,.wikiBody,.wikiList{min-height:0;scrollbar-width:thin;scrollbar-color:#cad3e5 transparent}
+.wikiAside{padding:1.45em 1.15em .9em;border-right:1px solid var(--line);display:flex;flex-direction:column;background:#f8fafe}
+.wikiAside h1,.wikiSearch,.wikiTracks,.wikiList a,.wikiFrom,.wikiFrom a,.wikiTrail,.wikiPaging,.wikiPaging a,.wikiFilter,.wikiMeta,.wikiCitation,.wikiPractice h2,.wikiCriteria :is(strong,div),.wikiLaunch,.wikiNode,.wikiCode,.wikiResultTop,.wikiResults>a,.wikiExport button{display:flex;align-items:center;gap:.6em}
+.wikiAside h1{font-size:1.32em;line-height:1.3;gap:.5em}
+.wikiAside h1 svg,.wikiPractice h2 svg{color:var(--blue)}
+.wikiSearch{border:1px solid #d2dbea;background:#fff;padding:.58em .65em;border-radius:7px;margin:1.18em 0 .9em;color:#667692;font-size:.9em}
+.wikiSearch svg{flex:none;display:block}
+.wikiSearch:focus-within{border-color:#4f77ff;box-shadow:0 0 0 2px #1e4aff11}
+.wikiSearch input{border:0;outline:none;min-width:0;flex:1;padding:0;color:var(--ink)}
+.wikiSearch kbd{font:inherit;font-size:.85em;white-space:nowrap}
+.wikiTracks{justify-content:space-between;gap:.1em;margin-bottom:.7em}
+.wikiTracks button{border-radius:5px;font-size:.88em;font-weight:600;color:var(--slate);padding:.36em .6em;white-space:nowrap}
+.wikiTracks button[aria-pressed=true]{background:#e6edff;color:#1846ea}
+.wikiList{overflow:auto;flex:1}
+.wikiList a{font-size:.96em;font-weight:530;color:#33445c;gap:.92em;border-radius:6px;height:clamp(32px,3.55vh,45px);padding:0 .74em;white-space:nowrap}
+.wikiList b{color:#78869d;font-size:.89em;font-weight:540;font-variant-numeric:tabular-nums}
+.wikiList a:hover{background:#edf1f8}
+.wikiList a[aria-current],.wikiList a[aria-current] b{color:var(--blue);font-weight:670;background:#e7eeff}
+.wikiList svg,.wikiNode svg{margin-left:auto}
+.wikiFrom{border-top:1px solid var(--line);justify-content:space-between;font-size:.84em;padding:1em .5em .28em;margin-top:.62em;font-weight:550;color:var(--slate)}
+.wikiFrom a{gap:.28em}
+.wikiBody{overflow:auto;background:white}
+.wikiLayout,.wikiResults{max-width:1540px;padding:clamp(26px,2.35vw,52px) clamp(30px,3vw,65px) 4em;margin:auto}
+.wikiLayout{display:grid;grid-template-columns:minmax(0,1fr) clamp(316px,25vw,452px);gap:1.8em clamp(28px,3.1vw,68px)}
+.wikiHeading{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;padding-bottom:1.68em;border-bottom:1px solid var(--line)}
+.wikiTrail{font-size:.94em;font-weight:540;color:var(--slate);gap:.85em}
+.wikiTrail span{color:var(--blue);font-weight:720;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wikiTrail i{height:1.04em;width:1px;background:#bec8da}
+.wikiPaging{gap:1.2em}
+.wikiPaging a{gap:.2em;font-size:.93em;font-weight:530;color:#4a5d75}
+.wikiHeading h2,.wikiHeading p{grid-column:1/-1}
+.wikiHeading h2{font-size:clamp(32px,2.52vw,50px);margin:.42em 0 .34em;line-height:1.25;letter-spacing:-.02em}
+.wikiHeading p{font-size:1.1em;line-height:1.58;color:#36465f}
+.wikiFilter{border-bottom:1px solid var(--line);gap:1.85em}
+.wikiFilter button{padding:.12em .05em .88em;position:relative;color:#64728a;font-weight:590}
+.wikiFilter button[aria-pressed=true]{color:var(--blue)}
+.wikiFilter button[aria-pressed=true]:after{content:'';background:currentColor;height:3px;bottom:-1px;left:0;right:0;position:absolute;border-radius:2px}
+.wikiFilter button span{font-size:.9em;margin-left:.12em;font-variant-numeric:tabular-nums}
+.wikiEntry{padding:1.52em 0;border-bottom:1px solid var(--line)}
+.wikiMeta{font-size:.86em;color:var(--slate);gap:.75em;flex-wrap:wrap}
+.wikiMeta b{color:#146656;font-weight:650}
+[data-source=mit] .wikiMeta b{color:#a23648}
+.wikiMeta i{height:3px;width:3px;background:#9caabd;border-radius:50%}
+.wikiOrigin{margin-left:auto;font-size:.98em}
+.wikiEntry h3{font-size:1.31em;line-height:1.4;margin:.49em 0 .32em;letter-spacing:-.01em}
+.wikiEntry h3 svg{color:#687993;vertical-align:middle;margin-left:.35em}
+.wikiEntry p,.wikiTask p,.wikiTask li{line-height:1.76;color:#364760}
+.wikiCitation{font-size:.86em;color:var(--slate);margin-top:.8em;gap:.45em;max-width:100%;width:max-content}
+.wikiCitation svg,.wikiCode svg{flex:none}
+.wikiCitation span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.wikiCredit,.wikiTags{margin-top:1.3em;font-size:.86em;color:#65758d;line-height:1.75}
+.wikiPractice{align-self:start;min-width:0;font-size:.96em}
+.wikiTask{padding:1.38em 1.45em 1.45em;background:#f5f8ff;border-radius:10px;border:1px solid #dde6fa}
+.wikiPractice h2{font-size:1.13em;gap:.5em}
+.wikiTask ol{margin:1.08em 0;padding:0}
+.wikiTask li{display:flex;gap:.68em;margin-top:.68em}
+.wikiTask li b{background:#e2eaff;color:var(--blue);font-size:.87em;line-height:1.6;text-align:center;min-width:1.6em;align-self:flex-start;border-radius:5px;margin-top:.18em}
+.wikiCriteria{padding:1em 0 1.18em;border-top:1px solid #d7e1f4}
+.wikiCriteria strong{font-size:.95em;gap:.4em}
+.wikiCriteria strong svg{color:#087467}
+.wikiCriteria p{margin:.45em 0 .73em}
+.wikiCriteria div{font-size:.89em;color:#4d607d}
+.wikiLaunch{justify-content:center;background:var(--blue);padding:.75em 1em;border-radius:6px;color:white;font-weight:610}
+.wikiPage .wikiLaunch:hover{background:#0a30ca;color:white}
+.wikiPractice section{margin:1.5em 0 1em}
+.wikiPractice section h2{margin-bottom:.58em}
+.wikiNode{gap:.85em;font-size:.96em;padding:.62em 0;border-bottom:1px solid #e6ebf4}
+.wikiNode b{font-size:.9em;min-width:3.2em;text-align:center;color:#244fe2;background:#eaf0ff;font-variant-numeric:tabular-nums;padding:.25em;border-radius:4px}
+.wikiNode [data-track=K]{background:#e1f6f7;color:#087484}
+.wikiNode [data-track=B]{background:#eeeaff;color:#634cc9}
+.wikiNode [data-track=A]{background:#fce6f2;color:#ac2d70}
+.wikiNode svg{color:#76849b}
+.wikiCode{font-size:.88em;color:#476080;gap:.4em;overflow-wrap:anywhere}
+.wikiResultTop{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:1em}
+.wikiResultTop h2{font-size:1.45em}
+.wikiResultTop button,.wikiResults b{color:var(--blue)}
+.wikiResults>a{padding:1.25em 0;gap:1.45em;border-bottom:1px solid var(--line)}
+.wikiResults span{flex:1;line-height:1.62}
+.wikiResults strong{display:block;font-size:1.16em}
+.wikiResults small,.wikiResults em{display:block;font-size:.93em;color:var(--slate)}
+.wikiResults em{font-style:normal;color:#697e9b;font-size:.86em;margin-top:.32em}
+dialog.wikiExportDialog{width:550px;font-size:16px}
+.wikiExport button{width:100%;gap:1em;padding:1.15em .65em;border-block-start:1px solid var(--line,#e0e6f0)}
+.wikiExport button:hover{background:#f7f9ff}
+.wikiExport button span{flex:1}
+.wikiExport :is(svg,b){color:var(--blue)}
+.wikiExport small{display:block;margin-top:.35em;color:var(--muted)}
+.wikiExport p{font-size:.88em;line-height:1.7;color:#4b5a74;background:#f5f7fc;padding:1em;border-radius:6px}
+.wikiList{container-type:size}
+.wikiList a{height:clamp(26px,5.25cqh,44px)}
+@media(max-height:810px){
+  .wikiAside{padding-top:.95em;padding-bottom:.62em}
+  .wikiSearch{margin-block:.75em .62em}
+  .wikiTracks{margin-bottom:.4em}
+  .wikiFrom{margin-top:.45em;padding-top:.6em}
+}

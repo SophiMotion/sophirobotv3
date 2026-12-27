@@ -1,5 +1,7 @@
 import React, { useLayoutEffect, useRef } from 'react'
 import mountWorkflow from './editor.js'
+import {wikiByNode} from '../wiki/knowledge.js'
+import legacyNodes from './legacy-nodes.json'
 import seed from './workflow.json'
 import markup from './shell.html' with { type: 'text' }
 import css from './workflow.css' with { type: 'text' }
@@ -23,12 +25,12 @@ mountWorkflow(document.querySelector('.workflow'), JSON.parse(document.getElemen
 <!-- ${license} -->
 </body></html>`
 
-export function Workflow({ editor }) {
+export function Workflow({ editor, hash }) {
   const host = useRef(null)
   useLayoutEffect(() => {
     const root = host.current.shadowRoot ?? host.current.attachShadow({ mode: 'open' })
     root.innerHTML = surface
-    const instance = mountWorkflow(root.querySelector('.workflow'), seed, standalone)
+    const instance = mountWorkflow(root.querySelector('.workflow'), seed, standalone, wikiByNode, legacyNodes)
     editor.current = instance
     return () => {
       editor.current = null
@@ -36,5 +38,6 @@ export function Workflow({ editor }) {
       root.replaceChildren()
     }
   }, [editor])
+  useLayoutEffect(() => { editor.current?.focusNode(hash.split('/')[1]) }, [hash, editor])
   return <div ref={host} className="workflowHost" role="region" aria-label="工作流编排" />
 }

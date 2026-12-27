@@ -1,0 +1,74 @@
+{
+  "week": "08",
+  "slug": "pcb",
+  "title": "电子制作",
+  "english": "Electronics Production",
+  "question": "怎样让下位机样板从设计版本追溯到第一次可复现的输入记录？",
+  "nodes": [
+    "B02",
+    "B05",
+    "P03"
+  ],
+  "keywords": [
+    "制板",
+    "焊接",
+    "PCB",
+    "测试点",
+    "通断"
+  ],
+  "project": {
+    "steps": [
+      "给裸板、装配件与固件打同一批次标记，按设计版本列出必测电源网络与测试点。",
+      "把未上电通断检查、受控逻辑电源检查和输入回放分栏记录，隔离保存不合格样板。"
+    ],
+    "deliverable": "样板验收表.csv",
+    "check": "能够从板号回查图纸、焊接检查、测试条件、固件版本及异常处置。",
+    "path": "web/src/wiringSheet.js",
+    "route": "#wiring/research/A13_printing/power",
+    "label": "型号与供电"
+  },
+  "sources": [
+    {
+      "id": "fab-ning8",
+      "collection": "fab",
+      "type": "student",
+      "course": "Chaihuo",
+      "year": 2026,
+      "author": "Ning Zhang",
+      "original_week": 8,
+      "original_title": "8. Electronics Production",
+      "url": "https://fabacademy.org/2026/labs/chaihuo/students/ning-zhang/assignments/week08.html",
+      "title": "复用第六周的板型",
+      "note": "将前期设计导入 Mods CE 生成加工数据，在 KEXU 上制板，再装配并测试。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "fab-jose8",
+      "collection": "fab",
+      "type": "student",
+      "course": "Puebla",
+      "year": 2025,
+      "author": "Jose Carlos Matanzo Perez",
+      "original_week": 8,
+      "original_title": "08. Electronics Production",
+      "url": "https://fabacademy.org/2025/labs/puebla/students/josecarlos-matanzo/assignments/week08.html",
+      "title": "按功能拆开板级测试",
+      "note": "提供指示灯、按钮和电机测试材料，并保留控制板生产用图形文件。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-kye6",
+      "collection": "mit",
+      "type": "student",
+      "course": "MAS.863",
+      "year": 2024,
+      "author": "Kye Shimizu",
+      "original_week": 6,
+      "original_title": "HTMAAA Week 6 / Electronics Production",
+      "url": "https://fab.cba.mit.edu/classes/863.24/people/KyeShimizu/posts/week6/",
+      "title": "寻找板材加工误差的来源",
+      "note": "用 KiCad 设计开发板，记录 Carvera 测高流程对加工调试的影响。",
+      "checked": "2026-12-27"
+    }
+  ]
+}

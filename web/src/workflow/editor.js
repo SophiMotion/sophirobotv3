@@ -1,4 +1,4 @@
-export default function mountWorkflow(surface, seed, standalone) {
+export default function mountWorkflow(surface, seed, standalone, wikiByNode = {}, legacyNodes = {}) {
   const icons = {
     layers:
       '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>',
@@ -265,11 +265,14 @@ export default function mountWorkflow(surface, seed, standalone) {
     copy = (x) => JSON.parse(JSON.stringify(x))
   const meta = {
       M: ['SophiMotion', '主线', '#0856fa', '#e0ebff'],
+      K: ['机械', '结构与制造', '#087f92', '#dcf5f6'],
+      B: ['嵌入式', '电控与固件', '#634cc9', '#eeeaff'],
+      A: ['算法', '感知与控制', '#bd417b', '#fce6f2'],
       E: ['SophiGo', '教育', '#009957', '#d9f8ee'],
       P: ['ProFabX', '工程模型', '#f47b07', '#fff0df']
     },
-    keys = ['M', 'E', 'P'],
-    branches = ['E', 'P']
+    keys = Object.keys(meta),
+    branches = keys.slice(1)
   const roleInfo = {
     sophimotion: '系统、控制与整机验证',
     sophigo: '课程、教具与教学评价',
@@ -280,7 +283,7 @@ export default function mountWorkflow(surface, seed, standalone) {
     sophimedia: '试验影像与案例剪辑',
     'bob-advisor': '跨业务判断与经营复盘'
   }
-  const labels = { M: 'SophiMotion 主线', E: 'SophiGo 教育', P: 'ProFabX 工程模型' }
+  const labels = Object.fromEntries(keys.map(k => [k, meta[k].slice(0, 2).join(' · ')]))
   const theme = (k) => `--accent:${meta[k][2]};--pale:${meta[k][3]}`
   function icon(k, s = 18) {
     return `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${icons[k] || icons.box}</svg>`
@@ -308,7 +311,7 @@ export default function mountWorkflow(surface, seed, standalone) {
     val = (id) => $('#' + id).value.trim(),
     sep = '<div class="sep"></div>',
     bar = '<i class="line"></i>'
-  const cacheKey = 'sophi-harness-1:' + location.pathname
+  const cacheKey = 'sophi-harness-2:' + location.pathname
   const nodes = (s = state) => keys.flatMap((k) => s.lanes[k]),
     find = (id, s = state) => nodes(s).find((n) => n.id === id),
     roles = (s) => [...Object.keys(bindings), ...s.customAgents],
@@ -323,8 +326,8 @@ export default function mountWorkflow(surface, seed, standalone) {
     const str = (v, max = 2500, min = 0) => typeof v === 'string' && v.length <= max && v.trim().length >= min
     const list = (v, len = 60) => Array.isArray(v) && v.length <= len
     required(
-      s?.version === 1 && s.lanes && s.branches && str(s.project, 100, 1) && str(s.brief),
-      '需要本页导出的工作流 JSON（版本 1）。'
+      s?.version === 2 && s.lanes && s.branches && str(s.project, 100, 1) && str(s.brief),
+      '需要本页导出的工作流 JSON（版本 1 或 2）。'
     )
     for (let k of ['customSkills', 'customAgents'])
       required(list(s[k], 160) && s[k].every(safeID), '自定义名称格式不正确')
@@ -338,7 +341,7 @@ export default function mountWorkflow(surface, seed, standalone) {
       )
       for (let n of row) {
         required(
-          n && typeof n.id === 'string' && /^[MEP][0-9]{2,5}$/.test(n.id) && n.id[0] === k && !ids.has(n.id),
+          n && typeof n.id === 'string' && /^[MKBAEP][0-9]{2,5}$/.test(n.id) && n.id[0] === k && !ids.has(n.id),
           '节点编号无效或重复'
         )
         ids.add(n.id)
@@ -388,19 +391,38 @@ export default function mountWorkflow(surface, seed, standalone) {
     }
     return s
   }
-  let state = copy(seed),
-    storageOK = true,
-    loaded = false
-  try {
-    let raw = localStorage.getItem(cacheKey)
-    if (raw) {
-      state = validate(JSON.parse(raw))
-      loaded = true
+  // Keep the original cache intact. A custom main line may no longer contain M03/M04.
+  function readDraft(raw) {
+    const s = JSON.parse(raw)
+    if (s?.version === 1 && Array.isArray(s.lanes?.M) && s.branches) {
+      for (const n of s.lanes.M) {
+        required(n && typeof n.id === 'string', '无效的主线节点')
+        const before = legacyNodes[n.id]
+        if (!before) continue
+        // Migrate only unmodified defaults. Retain roles, owners, edits and user-added steps.
+        const next = seed.lanes.M.find(item => item.id === n.id)
+        if (next && Object.entries(before).every(([k,v]) => JSON.stringify(n[k]) === JSON.stringify(v))) {
+          for (const k of Object.keys(before)) n[k] = copy(next[k])
+        }
+      }
+      const ids = s.lanes.M.map(n => n.id)
+      const standard = ids.includes('M03') && ids.indexOf('M04') > ids.indexOf('M03')
+      for (const k of ['K','B','A']) {
+        s.lanes[k] = copy(seed.lanes[k])
+        s.branches[k] = { enabled: true, source: standard ? 'M03' : ids[0], target: standard ? 'M04' : ids.at(-1) }
+      }
+      s.version = 2
     }
+    return validate(s)
+  }
+  let state = copy(seed), storageOK = true
+  try {
+    const raw = localStorage.getItem(cacheKey) ?? localStorage.getItem('sophi-harness-1:' + location.pathname)
+    if (raw) state = readDraft(raw)
   } catch {
     storageOK = false
   }
-  let selected = innerWidth <= 960 ? null : find('M02') ? 'M02' : state.lanes.M[0].id,
+  let selected = innerWidth <= 960 ? null : find('M03') ? 'M03' : state.lanes.M[0].id,
     tab = 0,
     undo = [],
     redo = [],
@@ -413,7 +435,6 @@ export default function mountWorkflow(surface, seed, standalone) {
     layout = {},
     w = 0,
     h = 0,
-    mobile = false,
     drag = null,
     toastTime,
     dx = 0,
@@ -531,46 +552,17 @@ export default function mountWorkflow(surface, seed, standalone) {
     $('#hand').classList.toggle('active', p)
     $('#pointer').classList.toggle('active', !p)
   }
-  let W = 160,
-    H = 110
+  const W = 166, H = 82, firstX = 198, laneY = i => i ? 136 + (i - 1) * 102 : 3
   function coords() {
-    mobile = canvas.clientWidth < 680
-    world.classList.toggle('vertical', mobile)
     layout = {}
-    let count = Math.max(5, state.lanes.M.length, ...branches.map((k) => state.lanes[k].length + 2))
-    if (mobile) {
-      W = 112
-      H = 86
-      w = 404
-      h = 615 + 111 * (count - 5)
-      keys.forEach((k, i) => {
-        let a = state.lanes[k],
-          start = i ? 233 : 57,
-          end = h - (i ? 79 : 10) - H
-        a.forEach(
-          (n, j) =>
-            (layout[n.id] = {
-              x: 8 + 138 * i,
-              y: Math.round(a.length === 1 ? (start + end) / 2 : start + (j * (end - start)) / (a.length - 1))
-            })
-        )
-      })
-      return
-    }
-    W = 160
-    H = 110
-    w = 1024 + 196 * (count - 5)
-    h = 580
-    keys.forEach((k, i) => {
-      let a = state.lanes[k],
-        start = i ? 305 : 60,
-        end = w - (i ? 95 : 20) - W,
-        y = [60, 274, 468][i]
-      a.forEach((n, idx) => {
-        layout[n.id] = {
-          x: Math.round(a.length === 1 ? (start + end) / 2 : start + (idx * (end - start)) / (a.length - 1)),
-          y
-        }
+    const count = Math.max(5, ...keys.map(k => state.lanes[k].length))
+    w = firstX + (W + 34) * (count - 1) + W + 74
+    h = laneY(keys.length - 1) + H + 4
+    keys.forEach((k,i) => {
+      const row = state.lanes[k]
+      row.forEach((n,j) => {
+        const fraction = row.length === 1 ? .5 : j / (row.length - 1)
+        layout[n.id] = { x: firstX + Math.round(fraction * (w - firstX - W - 74)), y: laneY(i) }
       })
     })
   }
@@ -596,66 +588,16 @@ export default function mountWorkflow(surface, seed, standalone) {
       y = A.y + H / 2,
       X = B.x,
       Y = B.y + H / 2
-    if (mobile) {
-      let a = A.y + H,
-        b = A.x + W / 2,
-        c = B.x + W / 2,
-        d = B.y
-      if (kind === 'line') return 'M' + b + ',' + a + ' V' + (d - 6)
-      if (kind === 'start') {
-        let r = k === 'P' ? 126 : 136,
-          t = k === 'P' ? 192 : 209
-        return elbow(
-          [
-            [x, y + (k === 'P' ? -9 : 9)],
-            [r, y + (k === 'P' ? -9 : 9)],
-            [r, t],
-            [c, t],
-            [c, d - 6]
-          ],
-          7
-        )
-      }
-      let t = h - (k === 'P' ? 46 : 64),
-        r = k === 'P' ? 127 : 137
-      return elbow(
-        [
-          [b, a],
-          [b, t],
-          [r, t],
-          [r, Y + (k === 'P' ? -9 : 9)],
-          [X + W + 1, Y + (k === 'P' ? -9 : 9)]
-        ],
-        6
-      )
-    }
     if (kind === 'line') return `M${x},${y} H${X - 6}`
-    let mid = A.x + W / 2,
-      dst = X + W / 2
-    if (kind === 'start' && k === 'E')
-      return elbow([
-        [mid, A.y + H],
-        [mid, 191],
-        [Math.max(373, dst), 191],
-        [Math.max(373, dst), B.y - 1]
-      ])
-    if (kind === 'start')
-      return elbow([
-        [mid - 10, A.y + H],
-        [mid - 10, 190],
-        [16, 190],
-        [16, Y],
-        [X - 6, Y]
-      ])
-    let side = w - (k === 'E' ? 57 : 29),
-      top = k === 'E' ? 209 : 193
-    return elbow([
-      [x, y],
-      [side, y],
-      [side, top],
-      [dst + (k === 'P' ? -12 : 12), top],
-      [dst + (k === 'P' ? -12 : 12), B.y + H + 2]
-    ])
+    // Independent tracks along both edges keep each branch clear of the node cards.
+    const i = branches.indexOf(k), offset = (i - 2) * 10
+    const track = laneY(0) + H + 10 + 8 * i
+    if (kind === 'start') {
+      const sx = A.x + W / 2 + offset, rail = firstX - 18 - i * 10
+      return elbow([[sx,A.y+H],[sx,track],[rail,track],[rail,Y],[X-6,Y]], 6)
+    }
+    const tx = B.x + W / 2 - offset, rail = w - 56 + i * 10
+    return elbow([[x,y],[rail,y],[rail,track],[tx,track],[tx,B.y+H+6]], 6)
   }
   function lines(mini = false) {
     let defs = keys
@@ -681,10 +623,10 @@ export default function mountWorkflow(surface, seed, standalone) {
     let html = `<svg id="wires" width="${w}" height="${h}">${lines()}</svg>`
     keys.forEach((k, i) => {
       let [brand, caption] = meta[k]
-      html += `<button data-act="${i ? 'routes' : 'products'}" class="lane" title="${i ? '设置接入位置和分支开关' : '选择产品与站点分支'}" style="${theme(k)};left:${mobile ? 8 + 138 * i : 30}px;top:${mobile ? 0 : [3, 219, 413][i]}px"><i></i><b>${brand}</b>${caption}<span>${brand.toLowerCase()}.com</span>${active(k) ? '' : ' · 已停用'}</button>`
+      html += `<button data-act="${i ? 'routes' : 'products'}" class="lane" title="${i ? '设置接入位置和分支开关' : '选择产品与站点分支'}" style="${theme(k)};left:6px;top:${laneY(i)+8}px"><i></i><b>${i ? brand : '主线'}</b><span>${active(k) ? i ? caption : brand : '已停用'}</span></button>`
       state.lanes[k].forEach((n) => {
         let { x, y } = layout[n.id]
-        html += `<button class="node ${selected === n.id ? 'sel' : ''} ${active(k) ? '' : 'off'}" data-id="${n.id}" aria-label="${n.id} ${esc(n.name)}" title="${esc(n.name)} · ${n.steps.length} 个细分步骤" style="${theme(k)};left:${x}px;top:${y}px;width:${W}px;height:${H}px"><div class="nodehead"><span class="iconbox">${icon(n.icon, 23)}</span>${n.id}</div><strong>${esc(n.name)}</strong><div class="nodeagent">${icon('bot', 17)}<span>${esc(n.agent)}</span></div><i class="port left"></i><i class="port right"></i></button>`
+        html += `<button class="node ${selected === n.id ? 'sel' : ''} ${active(k) ? '' : 'off'}" data-id="${n.id}" aria-label="${n.id} ${esc(n.name)}" title="${esc(n.name)} · ${n.steps.length} 个细分步骤" style="${theme(k)};left:${x}px;top:${y}px;width:${W}px;height:${H}px"><div class="nodehead"><span class="iconbox">${icon(n.icon, 20)}</span>${n.id}<small>${n.steps.length} 步</small></div><strong>${esc(n.name)}</strong><div class="nodeagent">${icon('bot', 17)}<span>${esc(n.agent)}</span></div><i class="port left"></i><i class="port right"></i></button>`
       })
     })
     world.innerHTML = html
@@ -700,15 +642,11 @@ export default function mountWorkflow(surface, seed, standalone) {
   function camera() {
     let a = canvas.clientWidth,
       b = canvas.clientHeight
-    if (mobile !== a < 680) {
-      draw()
-      return
-    }
-    fit = Math.min((a - 12) / w, (b - (mobile ? 130 : b < 700 ? 150 : 206)) / h, 1.45)
+    fit = Math.min((a - 24) / w, (b - 152) / h, 1.5)
     fit = Math.max(0.26, fit)
     scale = fit * zoom
     let left = (a - w * scale) / 2,
-      top = (b - h * scale) / 2 + (mobile ? 0 : b < 700 ? -1 : -7)
+      top = (b - h * scale) / 2 - 9
     let limitX = Math.max(0, (w * scale - a) / 2) + a * 0.4,
       limitY = Math.max(0, (h * scale - b) / 2) + b * 0.38
     tx = Math.max(-limitX, Math.min(limitX, tx))
@@ -797,12 +735,11 @@ export default function mountWorkflow(surface, seed, standalone) {
     }
     let id = d.node.dataset.id,
       a = state.lanes[id[0]],
-      axis = mobile ? 'y' : 'x',
-      aim = layout[id][axis] + (mobile ? y : x) / scale
+      aim = layout[id].x + x / scale
     d.node.classList.add('drag')
     d.node.style.transform = `translate(${x / scale}px,${y / scale}px)`
     d.index = a
-      .map((n) => Math.abs(layout[n.id][axis] - aim))
+      .map((n) => Math.abs(layout[n.id].x - aim))
       .reduce((v, vv, i, arr) => (vv < arr[v] ? i : v), 0)
     $$('.node').forEach((b) => b.classList.toggle('drop', b.dataset.id === a[d.index].id))
   })
@@ -892,7 +829,9 @@ export default function mountWorkflow(surface, seed, standalone) {
       `<div class="pair">${field('负责人', input('owner', n.owner, '待指派', 80))}${field('截止日', `<input id="due" type="date" value="${esc(n.due)}">`)}</div>`
     let steps = `<div class="row"><h3 class="grow">${n.id} · ${n.steps.length} 个步骤</h3>${btn('step', 'plus', '新增', 'tiny blue')}</div>${n.steps.map((a, i) => `<div class="step"><h3 class="titlewrap"><span class="num">${String(i + 1).padStart(2, '0')}</span>${esc(a.title)}</h3><p>${esc(a.text)}</p><div class="sub">${esc(a.agent)}　/　${esc(a.skill)}</div><div class="row">${btn('step:' + i, 'square-pen', '编辑', 'tiny')}<div class="grow"></div>${tiny('stepup:' + i, 'arrow-up', '上移', i ? '' : 'disabled')}${tiny('stepdown:' + i, 'arrow-down', '下移', i === n.steps.length - 1 ? 'disabled' : '')}${tiny('stepdel:' + i, 'trash-2', '删除步骤')}</div></div>`).join('')}`
     let end = `${state.brief ? `<div class="note" style="white-space:pre-line;margin-top:12px"><b>${esc(state.project)}</b><br>${esc(state.brief)}</div>` : ''}<div class="note" style="margin-top:12px"><b>参考依据</b><br>${esc(n.ref || '用户新增节点')}<br>${btn('sources', 'book-open', '查看资料说明', 'tiny blue')}</div>${sep}<div class="row">${btn('prev', 'arrow-left', '前移', 'tiny', '', idx ? '' : 'disabled')}${btn('next', 'arrow-right', '后移', 'tiny', '', idx === a.length - 1 ? 'disabled' : '')}<div class="grow"></div>${btn('delete', 'trash-2', '删除节点', 'tiny danger')}</div>`
-    panel.innerHTML = title + '<div id="content">' + (tab ? steps : config) + end + '</div>'
+    const refs = (wikiByNode[n.id] || []).map(({week,title}) =>
+      `<a href="#wiki/${week}">W${week} · ${esc(title)} ↗</a>`).join('')
+    panel.innerHTML = title + '<div id="content">' + (refs ? '<div class="wikiLinks">' + refs + '</div>' : '') + (tab ? steps : config) + end + '</div>'
     $('#content').scrollTop = old
     for (let f of ['name', 'task', 'owner', 'due', 'check', 'agent']) {
       let el = $('#' + f)
@@ -1024,7 +963,7 @@ export default function mountWorkflow(surface, seed, standalone) {
         [['0', '插在最前'], ...a.map((n, i) => [String(i + 1), n.id + ' ' + n.name + ' 之后'])],
         String(l === k && selected ? a.indexOf(find(selected)) + 1 : a.length)
       )
-      $('#newRole').value = { M: 'sophimotion', E: 'sophigo', P: 'profabx' }[l]
+      $('#newRole').value = ({ E: 'sophigo', P: 'profabx' }[l] || 'sophimotion')
     }
     sync()
     $('#laneChoice').onchange = sync
@@ -1204,7 +1143,7 @@ export default function mountWorkflow(surface, seed, standalone) {
   function sources() {
     modal(
       '编排依据',
-      `<div class="stack"><p>主线按《mfszv2.pptx》第 8–19 页组织。两条分支和汇合位置是本工作流的建议，可以调整。</p><div class="note"><b>sophi2026</b> · 立项模板、参数化设计、SophiFold、SophiRobot、飞行模拟器与网页会议纪要。<br><br><b>FAB</b> · AI 移动机器人、SophiAtom 操作手册、AI 协作闭环及 UNNC 应用课程。<br><br><b>ProFabX-工艺</b> · 风险评估、沙盘、报价 PRD、CMF、复模与 QC 标准。</div><p>画布使用内置模板。项目内容保存在此浏览器，未连接团队知识库。</p></div>`,
+      `<div class="stack"><p>主线按《mfszv2.pptx》第 8–19 页组织。五条分支和汇合位置是本工作流的建议，可以调整。</p><div class="note"><b>sophi2026</b> · 立项模板、参数化设计、SophiFold、SophiRobot、飞行模拟器与网页会议纪要。<br><br><b>FAB</b> · AI 移动机器人、SophiAtom 操作手册、AI 协作闭环及 UNNC 应用课程。<br><br><b>ProFabX-工艺</b> · 风险评估、沙盘、报价 PRD、CMF、复模与 QC 标准。</div><p>画布使用内置模板。项目内容保存在此浏览器，未连接团队知识库。</p></div>`,
       btn('close', '', '知道了', 'primary')
     )
   }
@@ -1475,7 +1414,7 @@ export default function mountWorkflow(surface, seed, standalone) {
       let f = input.files[0]
       if (!f) return
       required(f.size < 2500000, '文件超过 2.5 MB')
-      let s = validate(JSON.parse(await f.text()))
+      let s = readDraft(await f.text())
       if (lifetime.signal.aborted) return
       edit(
         '导入工作流',
@@ -1528,7 +1467,7 @@ export default function mountWorkflow(surface, seed, standalone) {
 {"op":"step","id":"M02","index":1,"agent":"product","skill":"create-prd","position":2} 调整某个步骤，index 和 position 均从1开始，没改的可选字段省略。
 {"op":"add","lane":"P","position":2,"name":"复核","agent":"profabx","skills":["test-scenarios"],"task":"说明","check":"放行条件","inputs":["尺寸图.pdf"],"outputs":["记录.md"]} 新增节点，不能自设编号。
 {"op":"remove","id":"P01"} 仅显式要求时删除节点。
-{"op":"route","lane":"E","source":"M02","target":"M05","enabled":true} 设置支线接入与启用，可省略未改项。仅可使用已列出的角色和技能。主线 M 至少2个，每条支线 E、P 至少1个，分出必须早于汇合。`
+{"op":"route","lane":"E","source":"M02","target":"M05","enabled":true} 设置支线接入与启用，可省略未改项。仅可使用已列出的角色和技能。主线 M 至少2个，每条支线 K（机械）、B（嵌入式）、A（算法）、E（教育）、P（工程模型） 至少1个，分出必须早于汇合。`
   function showAI() {
     modal(
       'AI 编排',
@@ -1571,7 +1510,7 @@ M02 步骤 2 移到 1</p></details>
       .map((s) => s.trim())
       .filter(Boolean)
       .map((line) => {
-        let a = line.match(/^([MEP]\d+)\s*(角色|Agent|技能|Skills?|移到|移至|名称)\s*[:：]?\s*(.+)$/i)
+        let a = line.match(/^([MKBAEP]\d+)\s*(角色|Agent|技能|Skills?|移到|移至|名称)\s*[:：]?\s*(.+)$/i)
         if (a) {
           let [, id, key, v] = a
           id = id.toUpperCase()
@@ -1587,9 +1526,9 @@ M02 步骤 2 移到 1</p></details>
                 : { skills: v.split(/[,，、\s]+/).filter(Boolean) })
           }
         }
-        a = line.match(/^([EP])\s*(开启|关闭|启用|停用)$/i)
+        a = line.match(/^([KBAEP])\s*(开启|关闭|启用|停用)$/i)
         if (a) return { op: 'route', lane: a[1].toUpperCase(), enabled: /开启|启用/.test(a[2]) }
-        a = line.match(/^([EP])\s*分支\s*(M\d+)\s+(M\d+)$/i)
+        a = line.match(/^([KBAEP])\s*分支\s*(M\d+)\s+(M\d+)$/i)
         if (a)
           return {
             op: 'route',
@@ -1597,7 +1536,7 @@ M02 步骤 2 移到 1</p></details>
             source: a[2].toUpperCase(),
             target: a[3].toUpperCase()
           }
-        a = line.match(/^([MEP]\d+)\s*步骤\s*(\d+)\s*移到\s*(\d+)$/i)
+        a = line.match(/^([MKBAEP]\d+)\s*步骤\s*(\d+)\s*移到\s*(\d+)$/i)
         if (a) return { op: 'step', id: a[1].toUpperCase(), index: +a[2], position: +a[3] }
         throw Error('无法解析「' + line.slice(0, 45) + '」，请查看离线指令格式或使用模型。')
       })
@@ -2008,6 +1947,11 @@ M02 步骤 2 移到 1</p></details>
   )
   if (!storageOK) toast('无法读取本地草稿，请使用 JSON 导出保存。')
   return {
+    focusNode(id) {
+      if (!id) return
+      if (!find(id)) return toast('当前草稿中没有该节点，请查看节点目录。')
+      select(id,true)
+    },
     showExport() {
       $('#menu').hidden = true
       modal(

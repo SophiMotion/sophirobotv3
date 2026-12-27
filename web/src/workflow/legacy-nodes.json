@@ -1,0 +1,90 @@
+{
+  "M03": {
+    "icon": "code-xml",
+    "name": "软硬件开发",
+    "skills": [
+      "sprint-plan",
+      "test-scenarios"
+    ],
+    "task": "按接口版本拆开电控、感知、运动与人机交互。选择适用的仿真与硬件台架，先用可回放的输入验证软件。",
+    "outputs": [
+      "软硬件版本清单.md",
+      "通信与信号表.csv",
+      "仿真回放记录.json"
+    ],
+    "check": "可从版本清单复现同一任务，记录各信号单位、频率、异常处理和日志。固件与实物板卡逐项对应。",
+    "ref": "MFSZ 10–15 页 · sophi2026《控制工作流》《Fusion to URDF》《Electrical & debug》 · SophiRobot 电机选型",
+    "steps": [
+      {
+        "title": "电控与板卡",
+        "text": "按项目选 ESP32、STM32 或上位机。核对供电、引脚、驱动器、传感器和接插件，建立板卡版本与固件映射。",
+        "agent": "sophimotion",
+        "skill": "sprint-plan"
+      },
+      {
+        "title": "通信与动作",
+        "text": "定义指令、反馈、时间戳、心跳和失联状态。用模拟输入检查 CAN 或串口收发、异常包和指令限幅。",
+        "agent": "sophimotion",
+        "skill": "test-scenarios"
+      },
+      {
+        "title": "感知与机器人控制",
+        "text": "Fold 核对关节、零位与折叠包络，Robot 分开验证底盘、头颈、双臂与末端。按需将 Fusion 装配转 URDF，校验 ROS 2、语音与视觉动作。",
+        "agent": "sophimotion",
+        "skill": "sprint-plan"
+      },
+      {
+        "title": "交通模拟与数据",
+        "text": "模拟器项目映射方向盘、踏板和场景事件。核对驾驶输入、时间同步、遥测导出与回放，保留实验配置。",
+        "agent": "sophimotion",
+        "skill": "test-scenarios"
+      },
+      {
+        "title": "复现一条任务",
+        "text": "记录初始姿态、输入序列、期望响应与异常路径。保留可重复执行的测试脚本和版本标签。",
+        "agent": "sophimotion",
+        "skill": "test-scenarios"
+      }
+    ]
+  },
+  "M04": {
+    "inputs": [
+      "软硬件版本清单.md",
+      "通信与信号表.csv",
+      "仿真回放记录.json",
+      "样件检验报告或自备平台记录.csv"
+    ],
+    "steps": [
+      {
+        "title": "核对制造交接",
+        "text": "启用 ProFabX 时先核样件编号、孔位和检验报告。客户自备平台则记录其版本、来源和适配范围。",
+        "agent": "sophimotion",
+        "skill": "test-scenarios"
+      },
+      {
+        "title": "仿真与台架",
+        "text": "复现正常任务、通信中断和传感器异常。记录仿真模型与实物差异，按需执行硬件在环测试。",
+        "agent": "sophimotion",
+        "skill": "test-scenarios"
+      },
+      {
+        "title": "实机前检查",
+        "text": "由现场工程负责人确认工作区域、保护措施、停机条件和恢复步骤。缺少条件时保留待测状态。",
+        "agent": "sophimotion",
+        "skill": "pre-mortem"
+      },
+      {
+        "title": "实机任务复测",
+        "text": "依任务保存负载、距离、响应时间、视频同步和异常日志。结果注明重复次数及未覆盖的工况。",
+        "agent": "sophimotion",
+        "skill": "test-scenarios"
+      },
+      {
+        "title": "关闭缺陷",
+        "text": "几何问题回参数设计，通信问题回开发，工艺偏差回打样。版本变更后重跑受影响用例，再交现场确认。",
+        "agent": "sophimotion",
+        "skill": "test-scenarios"
+      }
+    ]
+  }
+}

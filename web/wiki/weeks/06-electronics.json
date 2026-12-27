@@ -1,0 +1,88 @@
+{
+  "week": "06",
+  "slug": "electronics",
+  "title": "电子设计",
+  "english": "Electronics Design",
+  "question": "ESP32-S3 原型板怎样区分现场电源、隔离输入和板内逻辑？",
+  "nodes": [
+    "B01",
+    "B02",
+    "B03"
+  ],
+  "keywords": [
+    "原理图",
+    "PCB",
+    "KiCad",
+    "接插件",
+    "隔离"
+  ],
+  "project": {
+    "steps": [
+      "按端子名整理上下限位的 VCC、GND、SIGNAL 与编码器的差分信号，单独标明现场侧和逻辑侧。",
+      "以设备端和板端两个观察方向核对针序，记录电源域、器件手册版本和隔离边界。"
+    ],
+    "deliverable": "板端接口复核表.csv",
+    "check": "每个端子都有去向、回流路径和核对人。未制板的接口保留原型标记。",
+    "path": "web/src/fieldIO.js",
+    "route": "#wiring/research/A13_printing",
+    "label": "端子接线表"
+  },
+  "sources": [
+    {
+      "id": "fab-ning6",
+      "collection": "fab",
+      "type": "student",
+      "course": "Chaihuo",
+      "year": 2026,
+      "author": "Ning Zhang",
+      "original_week": 6,
+      "original_title": "6. Electronics Design",
+      "url": "https://fabacademy.org/2026/labs/chaihuo/students/ning-zhang/assignments/week06.html",
+      "title": "从原理图到生产数据",
+      "note": "用 KiCad 完成原理图与布局，说明设计如何转到 PCB、Gerber 和后续加工数据。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "fab-jose6",
+      "collection": "fab",
+      "type": "student",
+      "course": "Puebla",
+      "year": 2025,
+      "author": "Jose Carlos Matanzo Perez",
+      "original_week": 6,
+      "original_title": "06. Electronics Design",
+      "url": "https://fabacademy.org/2025/labs/puebla/students/josecarlos-matanzo/assignments/week06.html",
+      "title": "通用板与电机控制板",
+      "note": "在通用电路板之外设计面向最终项目的电机控制板，并讨论控制板外壳。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-kye5",
+      "collection": "mit",
+      "type": "student",
+      "course": "MAS.863",
+      "year": 2024,
+      "author": "Kye Shimizu",
+      "original_week": 5,
+      "original_title": "HTMAAA Week 5 / Electronics Design",
+      "url": "https://fab.cba.mit.edu/classes/863.24/people/KyeShimizu/posts/week5/",
+      "title": "在画板前重审接口",
+      "note": "记录为 ESP32 尝试有线连接的初衷，以及讨论后重新评估 PoE 方案的过程。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-chi5",
+      "collection": "mit",
+      "type": "student",
+      "course": "MAS.863",
+      "year": 2024,
+      "author": "Chiun Lee",
+      "original_week": 5,
+      "original_title": "HTMAA 2024 Chiun Lee · Week 5",
+      "url": "https://fab.cba.mit.edu/classes/863.24/people/ChiunLee/week5.html",
+      "title": "把相机需求带进电路设计",
+      "note": "根据视觉试验需要尝试 XIAO ESP32S3 摄像头，记录硬件和软件环境的准备过程。",
+      "checked": "2026-12-27"
+    }
+  ]
+}

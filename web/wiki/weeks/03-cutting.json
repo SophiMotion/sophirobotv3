@@ -1,0 +1,75 @@
+{
+  "week": "03",
+  "slug": "cutting",
+  "title": "计算机控制切割",
+  "english": "Computer-Controlled Cutting",
+  "question": "怎样用廉价试片验证料架槽宽和打印板边缘的夹持空间？",
+  "nodes": [
+    "K03",
+    "K04",
+    "P02",
+    "E02"
+  ],
+  "keywords": [
+    "激光",
+    "刀缝",
+    "板材",
+    "配合",
+    "DXF"
+  ],
+  "project": {
+    "steps": [
+      "测量实际板厚，制作多档槽宽和不同指尖避让量的试片，给每档刻上尺寸编号。",
+      "保留切割方向与实测刀缝，装入等厚板件，分别检查插入阻力与横向晃动。"
+    ],
+    "deliverable": "槽宽试片记录.csv",
+    "check": "复测时能从试片编号还原图纸尺寸和材料批次，明确用于轻载样件的配合范围。",
+    "path": "web/src/printGeometry.js",
+    "route": "#sim/research/A13_printing",
+    "label": "打印工位"
+  },
+  "sources": [
+    {
+      "id": "fab-ning3",
+      "collection": "fab",
+      "type": "student",
+      "course": "Chaihuo",
+      "year": 2026,
+      "author": "Ning Zhang",
+      "original_week": 3,
+      "original_title": "3. Computer-controlled cutting",
+      "url": "https://fabacademy.org/2026/labs/chaihuo/students/ning-zhang/assignments/week03.html",
+      "title": "切割参数与装配练习",
+      "note": "从激光机参数表征进入拼装练习和纸盒切割，分别记录材料及设计过程。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "fab-jose3",
+      "collection": "fab",
+      "type": "student",
+      "course": "Puebla",
+      "year": 2025,
+      "author": "Jose Carlos Matanzo Perez",
+      "original_week": 3,
+      "original_title": "03. Computer Controlled Cutting",
+      "url": "https://fabacademy.org/2025/labs/puebla/students/josecarlos-matanzo/assignments/week03.html",
+      "title": "参数化插接套件",
+      "note": "采用参数化构件做激光切割拼装，提供 SolidWorks 设计与装配用 DXF 文件。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-kye2",
+      "collection": "mit",
+      "type": "student",
+      "course": "MAS.863",
+      "year": 2024,
+      "author": "Kye Shimizu",
+      "original_week": 2,
+      "original_title": "HTMAAA Week 2 / Computer Controlled Cutting",
+      "url": "https://fab.cba.mit.edu/classes/863.24/people/KyeShimizu/posts/week2/",
+      "title": "刀缝测试与原点偏差",
+      "note": "记录首轮切割定位失误，并在后续拼装中用测得的刀缝调整配合。",
+      "checked": "2026-12-27"
+    }
+  ]
+}

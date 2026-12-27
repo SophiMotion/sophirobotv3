@@ -1,0 +1,75 @@
+{
+  "week": "13",
+  "slug": "midterm",
+  "title": "期中评审",
+  "english": "Mid Term Review",
+  "question": "三条分支在哪些证据齐备后才能进入整机联调？",
+  "nodes": [
+    "M03",
+    "K05",
+    "B05",
+    "A03"
+  ],
+  "keywords": [
+    "里程碑",
+    "风险",
+    "验收",
+    "接口",
+    "方案评审"
+  ],
+  "project": {
+    "steps": [
+      "对机械净空、输入极性、模型关节名各选一项已确认和一项待确认内容，分别登记证据。",
+      "选用同一开门动作做跨组演示。每个问题写明负责人、复测条件与最晚决策时间。"
+    ],
+    "deliverable": "联调准入表.md",
+    "check": "所有未解决项均有影响范围，明确哪些动作只在仿真中通过。",
+    "path": "web/src/workflow/workflow.json",
+    "route": "#workflow/M03",
+    "label": "工作流编排"
+  },
+  "sources": [
+    {
+      "id": "fab-ning13",
+      "collection": "fab",
+      "type": "student",
+      "course": "Chaihuo",
+      "year": 2026,
+      "author": "Ning Zhang",
+      "original_week": 13,
+      "original_title": "13. Mid Term Review",
+      "url": "https://fabacademy.org/2026/labs/chaihuo/students/ning-zhang/assignments/week13.html",
+      "title": "对照前十二周的证据",
+      "note": "回顾前十二周文档与 JeLamp 进度，对剩余任务和最终展示时间作安排。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "fab-jf",
+      "collection": "fab",
+      "type": "student",
+      "course": "Puebla",
+      "year": 2025,
+      "author": "Jose Carlos Matanzo Perez",
+      "original_week": null,
+      "original_title": "Final Project Development History",
+      "url": "https://fabacademy.org/2025/labs/puebla/students/josecarlos-matanzo/finalproject.html",
+      "title": "从构想到板卡迭代",
+      "note": "将机械臂的初始概念、期中讨论以及多版电路板的变化串联，能追溯设计选择的原因。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-jonf",
+      "collection": "mit",
+      "type": "student",
+      "course": "MAS.863",
+      "year": 2024,
+      "author": "Jonathan Cohen",
+      "original_week": null,
+      "original_title": "Final Project Ideation",
+      "url": "https://fab.cba.mit.edu/classes/863.24/people/JonathanCohen/Final_Project/finalproject.html",
+      "title": "在评审中缩小机器人选题",
+      "note": "列出四足、执行器和配送机器人等候选方向，记录期中讨论怎样帮助聚焦现有研究。",
+      "checked": "2026-12-27"
+    }
+  ]
+}

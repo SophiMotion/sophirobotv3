@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "lanes": {
     "M": [
       {
@@ -115,53 +115,41 @@
       },
       {
         "id": "M03",
-        "icon": "code-xml",
-        "name": "软硬件开发",
+        "icon": "network",
+        "name": "系统接口定义",
         "agent": "sophimotion",
         "skills": [
-          "sprint-plan",
+          "create-prd",
+          "pre-mortem",
           "test-scenarios"
         ],
-        "task": "按接口版本拆开电控、感知、运动与人机交互。选择适用的仿真与硬件台架，先用可回放的输入验证软件。",
+        "task": "确定机械、嵌入式和算法共用的装配基准、信号语义与验证场景。",
         "inputs": [
           "接口与坐标约定.json",
           "配置参数表.csv"
         ],
         "outputs": [
-          "软硬件版本清单.md",
-          "通信与信号表.csv",
-          "仿真回放记录.json"
+          "接口基线.yaml",
+          "联调场景表.csv"
         ],
-        "check": "可从版本清单复现同一任务，记录各信号单位、频率、异常处理和日志。固件与实物板卡逐项对应。",
-        "ref": "MFSZ 10–15 页 · sophi2026《控制工作流》《Fusion to URDF》《Electrical & debug》 · SophiRobot 电机选型",
+        "check": "三组对照同一版关节名、方向、坐标、量纲和故障码，接口变更有记录。",
+        "ref": "SophiRobot V2 · 系统接口",
         "steps": [
           {
-            "title": "电控与板卡",
-            "text": "按项目选 ESP32、STM32 或上位机。核对供电、引脚、驱动器、传感器和接插件，建立板卡版本与固件映射。",
+            "title": "冻结机型和工位",
+            "text": "记录研究平台、双侧升降行程、末端工具和 A13 打印机布置版本。",
             "agent": "sophimotion",
-            "skill": "sprint-plan"
+            "skill": "create-prd"
           },
           {
-            "title": "通信与动作",
-            "text": "定义指令、反馈、时间戳、心跳和失联状态。用模拟输入检查 CAN 或串口收发、异常包和指令限幅。",
+            "title": "分配接口",
+            "text": "列出机械基准、编码器零位、主机与采集板边界，指定每个字段的产生端、使用端与负责人。",
             "agent": "sophimotion",
-            "skill": "test-scenarios"
+            "skill": "pre-mortem"
           },
           {
-            "title": "感知与机器人控制",
-            "text": "Fold 核对关节、零位与折叠包络，Robot 分开验证底盘、头颈、双臂与末端。按需将 Fusion 装配转 URDF，校验 ROS 2、语音与视觉动作。",
-            "agent": "sophimotion",
-            "skill": "sprint-plan"
-          },
-          {
-            "title": "交通模拟与数据",
-            "text": "模拟器项目映射方向盘、踏板和场景事件。核对驾驶输入、时间同步、遥测导出与回放，保留实验配置。",
-            "agent": "sophimotion",
-            "skill": "test-scenarios"
-          },
-          {
-            "title": "复现一条任务",
-            "text": "记录初始姿态、输入序列、期望响应与异常路径。保留可重复执行的测试脚本和版本标签。",
+            "title": "约定共同测试",
+            "text": "三组分别提供同一开门任务的结构包络、输入记录和仿真轨迹，统一时间和版本标记。",
             "agent": "sophimotion",
             "skill": "test-scenarios"
           }
@@ -180,9 +168,12 @@
         ],
         "task": "对照需求逐条验证。将仿真、台架、实机和客户现场分栏记录，配套同版本样件、测试数据和失效复测记录。",
         "inputs": [
-          "软硬件版本清单.md",
+          "试装与干涉记录.csv",
+          "机械发布包.zip",
+          "固件版本清单.md",
           "通信与信号表.csv",
           "仿真回放记录.json",
+          "ROS2复测报告.md",
           "样件检验报告或自备平台记录.csv"
         ],
         "outputs": [
@@ -192,6 +183,12 @@
         "check": "每条需求能追到工况、样机版本、结果与证据。没有实物记录时只能标记待实测。未通过项指回结构、控制或制造负责人。",
         "ref": "MFSZ 10、14–16 页 · sophi2026《飞行模拟器项目总结》《爬索机器人_测试报告模板包》 · Sophirobot - UNNC 群 11/10",
         "steps": [
+          {
+            "title": "核对三路交付",
+            "text": "对齐装配版本、限位方向和 URDF 零位。对比相同任务编号的实测记录与仿真，分开标注未实测项。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          },
           {
             "title": "核对制造交接",
             "text": "启用 ProFabX 时先核样件编号、孔位和检验报告。客户自备平台则记录其版本、来源和适配范围。",
@@ -277,6 +274,673 @@
             "text": "把已验证参数、工艺和教学误区整理为知识条目。新增需求另起版本，记录来源和待验证假设。",
             "agent": "product",
             "skill": "outcome-roadmap"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      }
+    ],
+    "K": [
+      {
+        "id": "K01",
+        "icon": "ruler",
+        "name": "基准与工作域",
+        "agent": "sophimotion",
+        "skills": [
+          "pre-mortem",
+          "test-scenarios"
+        ],
+        "task": "统一底座、立柱、两肩与打印机的装配坐标，建立独立升降的空间约束。",
+        "inputs": [
+          "接口基线.yaml",
+          "联调场景表.csv"
+        ],
+        "outputs": [
+          "工作域参数.csv",
+          "工位基准图.step"
+        ],
+        "check": "左右肩极限、夹爪可达区、门扇扫掠体与料架位置有同基准尺寸。",
+        "ref": "SophiRobot V2 · 立柱、滑台与夹爪",
+        "steps": [
+          {
+            "title": "测量工位",
+            "text": "记录热床、门把手、AMS 盖和空板立架的位置与测量误差。",
+            "agent": "nvidiausd",
+            "skill": "usd-brep-development"
+          },
+          {
+            "title": "叠加运动空间",
+            "text": "分别画出左右肩行程、自然下垂包络与腕部相机突出量。",
+            "agent": "sophimotion",
+            "skill": "pre-mortem"
+          },
+          {
+            "title": "核对极限姿态",
+            "text": "检查单臂最高、最低及错层交叉时的可达性和净空。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      },
+      {
+        "id": "K02",
+        "icon": "layers",
+        "name": "立柱与滑台",
+        "agent": "sophimotion",
+        "skills": [
+          "pre-mortem",
+          "test-scenarios"
+        ],
+        "task": "为一体立柱左右侧装滑台设计导向、传动、安装面和维护空间。",
+        "inputs": [
+          "工作域参数.csv",
+          "工位基准图.step",
+          "接口基线.yaml"
+        ],
+        "outputs": [
+          "立柱滑台.step",
+          "传动计算表.csv"
+        ],
+        "check": "两个滑台独立运动，偏载、装配误差和断电保持都有核算或待测项。",
+        "ref": "SophiRobot V2 · 立柱、滑台与夹爪",
+        "steps": [
+          {
+            "title": "定义装配面",
+            "text": "以同一基准约束导轨安装面、滑块孔距和肩部定位销。",
+            "agent": "nvidiausd",
+            "skill": "usd-brep-development"
+          },
+          {
+            "title": "核算传动载荷",
+            "text": "按臂重、工具和偏心距分解倾覆力矩，核对导轨与驱动选型依据。",
+            "agent": "sophimotion",
+            "skill": "pre-mortem"
+          },
+          {
+            "title": "检查维护空间",
+            "text": "在上下止点检查拖链弯曲、限位靶片、抱闸和拆装路径。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      },
+      {
+        "id": "K03",
+        "icon": "settings",
+        "name": "关节与夹爪",
+        "agent": "sophimotion",
+        "skills": [
+          "pre-mortem",
+          "test-scenarios"
+        ],
+        "task": "分别校核关节载荷和夹爪接触面，兼顾开门、夹板、取卷和腕部视野。",
+        "inputs": [
+          "立柱滑台.step",
+          "传动计算表.csv",
+          "接口基线.yaml"
+        ],
+        "outputs": [
+          "关节载荷.csv",
+          "夹爪与相机座.step"
+        ],
+        "check": "按动作列出扭矩、速度、接触区与遮挡风险，打印机保持原装。",
+        "ref": "SophiRobot V2 · 立柱、滑台与夹爪",
+        "steps": [
+          {
+            "title": "还原工具坐标",
+            "text": "标记指尖中心、夹持深度、开口和相机光心相对法兰的变换。",
+            "agent": "nvidiausd",
+            "skill": "usd-brep-development"
+          },
+          {
+            "title": "分动作校核",
+            "text": "逐项对比拉门切向力、板边悬臂和满卷偏载下的关节需求。",
+            "agent": "sophimotion",
+            "skill": "pre-mortem"
+          },
+          {
+            "title": "制作抓取试样",
+            "text": "用等厚板边、把手样件和料卷检验指垫间隙、滑移与视野。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      },
+      {
+        "id": "K04",
+        "icon": "box",
+        "name": "加工与装配",
+        "agent": "sophimotion",
+        "skills": [
+          "pre-mortem",
+          "test-scenarios"
+        ],
+        "task": "拆分机加工、板材和打印件，管理配合、公差链与首件测量。",
+        "inputs": [
+          "关节载荷.csv",
+          "夹爪与相机座.step",
+          "接口基线.yaml"
+        ],
+        "outputs": [
+          "装配BOM.csv",
+          "首件尺寸.csv"
+        ],
+        "check": "关键尺寸都有图纸版本、实测值、工具和偏差处置。",
+        "ref": "SophiRobot V2 · 立柱、滑台与夹爪",
+        "steps": [
+          {
+            "title": "拆分制造清单",
+            "text": "将滑台板、相机座、护罩和标准件绑定到装配版本。",
+            "agent": "nvidiausd",
+            "skill": "usd-brep-development"
+          },
+          {
+            "title": "验证工艺余量",
+            "text": "用孔距和插接试片比较刀缝、打印方向与后加工误差。",
+            "agent": "sophimotion",
+            "skill": "pre-mortem"
+          },
+          {
+            "title": "按基准试装",
+            "text": "先测导向平行度，再核对肩部定位和双臂自然垂放。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      },
+      {
+        "id": "K05",
+        "icon": "clipboard-check",
+        "name": "干涉与复测",
+        "agent": "sophimotion",
+        "skills": [
+          "pre-mortem",
+          "test-scenarios"
+        ],
+        "task": "对照 CAD 和试装件复核错层作业、设备开合与线束空间。",
+        "inputs": [
+          "装配BOM.csv",
+          "首件尺寸.csv",
+          "接口基线.yaml"
+        ],
+        "outputs": [
+          "试装与干涉记录.csv",
+          "机械发布包.zip"
+        ],
+        "check": "干涉点、最小间隙、证据来源和复测状态逐项可查。",
+        "ref": "SophiRobot V2 · 立柱、滑台与夹爪",
+        "steps": [
+          {
+            "title": "建立姿态清单",
+            "text": "覆盖门全开、板退出、空板回装、AMS 开盖和换卷。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          },
+          {
+            "title": "标记风险位置",
+            "text": "分别记录指爪、腕相机、肘部、拖链与外壳的最近距离。",
+            "agent": "sophimotion",
+            "skill": "pre-mortem"
+          },
+          {
+            "title": "回写结构模型",
+            "text": "把复测偏差同步到结构版本及碰撞几何变更单。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      }
+    ],
+    "B": [
+      {
+        "id": "B01",
+        "icon": "cpu",
+        "name": "主控与供电",
+        "agent": "sophimotion",
+        "skills": [
+          "create-prd",
+          "pre-mortem",
+          "test-scenarios"
+        ],
+        "task": "明确主控、采集板、驱动器和传感器的供电与通信边界。",
+        "inputs": [
+          "接口基线.yaml",
+          "联调场景表.csv"
+        ],
+        "outputs": [
+          "配电与接口表.csv",
+          "控制架构图.svg"
+        ],
+        "check": "每支路有型号、供电依据、回流路径和待核项，区分相电流与输入电流。",
+        "ref": "SophiRobot V2 · I/O 接线和控制程序",
+        "steps": [
+          {
+            "title": "划分控制职责",
+            "text": "记录 Jetson、树莓派或 Arduino 主控与 ESP32-S3 或板内 MCU 的职责。",
+            "agent": "sophimotion",
+            "skill": "create-prd"
+          },
+          {
+            "title": "拆分电源预算",
+            "text": "分列逻辑、相机、隔离 I/O、关节和升降电源，区分额定、峰值与预留。",
+            "agent": "sophimotion",
+            "skill": "pre-mortem"
+          },
+          {
+            "title": "核对接口",
+            "text": "对照板卡版本核查 USB 角色、收发器、逻辑电平和连接器方向。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      },
+      {
+        "id": "B02",
+        "icon": "layers-3",
+        "name": "原理图与制板",
+        "agent": "sophimotion",
+        "skills": [
+          "pre-mortem",
+          "test-scenarios"
+        ],
+        "task": "把可视化接线转换为端子定义、原理图检查项和样板测试计划。",
+        "inputs": [
+          "配电与接口表.csv",
+          "控制架构图.svg",
+          "接口基线.yaml"
+        ],
+        "outputs": [
+          "原理图与PCB版本.md",
+          "端子核对表.csv"
+        ],
+        "check": "板端与设备端每根线都可追溯，未验证的原型与实物分开标记。",
+        "ref": "SophiRobot V2 · I/O 接线和控制程序",
+        "steps": [
+          {
+            "title": "定义端子",
+            "text": "按左右侧分配限位、A/B 差分接收、供电和回流，记录板端观察方向。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          },
+          {
+            "title": "复核版图",
+            "text": "检查接口保护、隔离边界、测试点与机壳固定孔，记录 ERC 和 DRC 结果。",
+            "agent": "sophimotion",
+            "skill": "pre-mortem"
+          },
+          {
+            "title": "验证样板",
+            "text": "记录未上电通断检查、受控逻辑电源测试和 USB 枚举结果。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      },
+      {
+        "id": "B03",
+        "icon": "sliders-horizontal",
+        "name": "采集与限位",
+        "agent": "sophimotion",
+        "skills": [
+          "pre-mortem",
+          "test-scenarios"
+        ],
+        "task": "定义编码器计数方向、限位触发语义和输入状态上报。",
+        "inputs": [
+          "原理图与PCB版本.md",
+          "端子核对表.csv",
+          "接口基线.yaml"
+        ],
+        "outputs": [
+          "输入测试向量.csv",
+          "io_config.h"
+        ],
+        "check": "左右方向、四个开关状态及断线用例可复现，未判定状态不会被记为正常。",
+        "ref": "SophiRobot V2 · I/O 接线和控制程序",
+        "steps": [
+          {
+            "title": "映射信号",
+            "text": "逐项对齐 A/B 相、常开常闭、传感器供电与隔离后的 GPIO。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          },
+          {
+            "title": "检查异常",
+            "text": "区分抖动、信号断开和供电缺失，记录哪些故障仅靠数字输入无法判断。",
+            "agent": "sophimotion",
+            "skill": "pre-mortem"
+          },
+          {
+            "title": "回放输入",
+            "text": "用固定计数和触发序列检查左右侧、时间戳与上位机显示。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      },
+      {
+        "id": "B04",
+        "icon": "network",
+        "name": "总线与驱动",
+        "agent": "sophimotion",
+        "skills": [
+          "pre-mortem",
+          "test-scenarios"
+        ],
+        "task": "核对达妙关节总线、升降 CANopen 或 STEP / DIR 与主机桥接。",
+        "inputs": [
+          "输入测试向量.csv",
+          "io_config.h",
+          "接口基线.yaml"
+        ],
+        "outputs": [
+          "总线节点表.csv",
+          "接口回放日志.jsonl"
+        ],
+        "check": "节点标识无冲突，通信异常均有可识别的状态与恢复条件。",
+        "ref": "SophiRobot V2 · I/O 接线和控制程序",
+        "steps": [
+          {
+            "title": "分配通道",
+            "text": "登记两臂、两路升降、转接器序列号、节点 ID 和协议版本。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          },
+          {
+            "title": "估算带宽",
+            "text": "按反馈频率、帧长度和心跳核算占用，给重发和仲裁留余量。",
+            "agent": "sophimotion",
+            "skill": "pre-mortem"
+          },
+          {
+            "title": "检查故障上报",
+            "text": "回放丢帧、超时和节点重复用例，对比预期状态与诊断记录。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      },
+      {
+        "id": "B05",
+        "icon": "code-xml",
+        "name": "固件与台架",
+        "agent": "sophimotion",
+        "skills": [
+          "release-notes",
+          "pre-mortem",
+          "test-scenarios"
+        ],
+        "task": "锁定输入固件、主机配置和无动力台架记录，交给系统联调。",
+        "inputs": [
+          "总线节点表.csv",
+          "接口回放日志.jsonl",
+          "接口基线.yaml"
+        ],
+        "outputs": [
+          "固件版本清单.md",
+          "通信与信号表.csv"
+        ],
+        "check": "板型、构建版本、接线配置与日志一致，清楚区分软件模拟和实物输入。",
+        "ref": "SophiRobot V2 · I/O 接线和控制程序",
+        "steps": [
+          {
+            "title": "核查生成程序",
+            "text": "检查 io_config.h 中的引脚、极性和节点与当前选型一致。",
+            "agent": "sophimotion",
+            "skill": "release-notes"
+          },
+          {
+            "title": "限制测试范围",
+            "text": "独立记录输入测试、目标映射与执行器使能状态，禁止把模拟结果当作实测。",
+            "agent": "sophimotion",
+            "skill": "pre-mortem"
+          },
+          {
+            "title": "记录回归结果",
+            "text": "将换板、改线和重连前后的输入记录与对应构建编号归档。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      }
+    ],
+    "A": [
+      {
+        "id": "A01",
+        "icon": "box",
+        "name": "模型与运动学",
+        "agent": "sophimotion",
+        "skills": [
+          "create-prd",
+          "pre-mortem",
+          "test-scenarios"
+        ],
+        "task": "统一 CAD、URDF 和 MJCF 的关节树、轴向、行程与末端坐标。",
+        "inputs": [
+          "接口基线.yaml",
+          "联调场景表.csv"
+        ],
+        "outputs": [
+          "模型映射.yaml",
+          "位姿测试集.json"
+        ],
+        "check": "零位和边界姿态正解可比，逆解失败原因可定位。",
+        "ref": "SophiRobot V2 · URDF、MuJoCo 与 ROS 2",
+        "steps": [
+          {
+            "title": "比对关节树",
+            "text": "核对双肩滑动关节、两臂、夹爪和三个相机坐标系。",
+            "agent": "sophimotion",
+            "skill": "create-prd"
+          },
+          {
+            "title": "建立位姿样本",
+            "text": "覆盖自然下垂、错层、接近板边及接近行程极限的目标。",
+            "agent": "sophimotion",
+            "skill": "pre-mortem"
+          },
+          {
+            "title": "验证正逆解",
+            "text": "记录末端位置、姿态残差和关节余量，标出不可达点。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      },
+      {
+        "id": "A02",
+        "icon": "sliders-horizontal",
+        "name": "感知与标定",
+        "agent": "sophimotion",
+        "skills": [
+          "pre-mortem",
+          "test-scenarios"
+        ],
+        "task": "用头部全局视角和双腕近距视角建立工件与机器人之间的变换。",
+        "inputs": [
+          "模型映射.yaml",
+          "位姿测试集.json",
+          "接口基线.yaml"
+        ],
+        "outputs": [
+          "相机外参与时差.yaml",
+          "目标位姿样本.json"
+        ],
+        "check": "每路相机独立记录内参、手眼变换与时差，保留独立验证帧。",
+        "ref": "SophiRobot V2 · URDF、MuJoCo 与 ROS 2",
+        "steps": [
+          {
+            "title": "确定观察任务",
+            "text": "头部定位工位，腕部观察门把、板边与夹爪接近区域。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          },
+          {
+            "title": "核对变换方向",
+            "text": "对同一标记分别经头部和手腕坐标链投影到底座系，对比误差。",
+            "agent": "sophimotion",
+            "skill": "pre-mortem"
+          },
+          {
+            "title": "测试遮挡",
+            "text": "改变手腕姿态和光照，记录丢失帧与停止使用过期位姿的条件。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      },
+      {
+        "id": "A03",
+        "icon": "git-branch",
+        "name": "轨迹与避碰",
+        "agent": "sophimotion",
+        "skills": [
+          "pre-mortem",
+          "test-scenarios"
+        ],
+        "task": "把双臂操作划为接近、接触、搬运、释放和撤离，安排两侧升降时序。",
+        "inputs": [
+          "相机外参与时差.yaml",
+          "目标位姿样本.json",
+          "接口基线.yaml"
+        ],
+        "outputs": [
+          "双臂轨迹.json",
+          "接触对清单.csv"
+        ],
+        "check": "任务接触与意外碰撞分列，碰撞、不可达和抓取失败可重放。",
+        "ref": "SophiRobot V2 · URDF、MuJoCo 与 ROS 2",
+        "steps": [
+          {
+            "title": "约束抓取方向",
+            "text": "沿门的铰链轨迹移动，夹板时保持板面姿态与退出方向。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          },
+          {
+            "title": "分配共享空间",
+            "text": "明确两腕进入共享区的先后次序与等待位，检查工具和相机。",
+            "agent": "sophimotion",
+            "skill": "pre-mortem"
+          },
+          {
+            "title": "注入扰动",
+            "text": "在 MuJoCo 中改变起始位置、加入障碍，检查失败状态及回退记录。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      },
+      {
+        "id": "A04",
+        "icon": "layers-3",
+        "name": "示教与训练",
+        "agent": "sophimotion",
+        "skills": [
+          "pre-mortem",
+          "test-scenarios"
+        ],
+        "task": "采集遥操示教，定义观测与动作，并按轨迹和场景切分训练与验证。",
+        "inputs": [
+          "双臂轨迹.json",
+          "接触对清单.csv",
+          "接口基线.yaml"
+        ],
+        "outputs": [
+          "示教索引.jsonl",
+          "训练与验证记录.md"
+        ],
+        "check": "每段数据有场景版本和成功标签，训练内重放与独立测试分开统计。",
+        "ref": "SophiRobot V2 · URDF、MuJoCo 与 ROS 2",
+        "steps": [
+          {
+            "title": "对齐采集时间",
+            "text": "核对关节目标、实测状态、接触、任务阶段与相机时间戳。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          },
+          {
+            "title": "筛查数据",
+            "text": "标记缺帧、复位和失抓，按完整示教分组避免相邻帧跨集合。",
+            "agent": "sophimotion",
+            "skill": "pre-mortem"
+          },
+          {
+            "title": "建立基线",
+            "text": "用已有轨迹拟合回放作对照，记录初态扰动对放置误差的影响。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
+          }
+        ],
+        "owner": "",
+        "due": ""
+      },
+      {
+        "id": "A05",
+        "icon": "rocket",
+        "name": "ROS 2 回放",
+        "agent": "sophimotion",
+        "skills": [
+          "release-notes",
+          "pre-mortem",
+          "test-scenarios"
+        ],
+        "task": "将仿真记录与当前机型的 ROS 2 工程关联，核对时间和话题语义。",
+        "inputs": [
+          "示教索引.jsonl",
+          "训练与验证记录.md",
+          "接口基线.yaml"
+        ],
+        "outputs": [
+          "仿真回放记录.json",
+          "ROS2复测报告.md"
+        ],
+        "check": "离线回放可复现，目标与反馈可区分，缺失的真实输入已注明。",
+        "ref": "SophiRobot V2 · URDF、MuJoCo 与 ROS 2",
+        "steps": [
+          {
+            "title": "检查导出物",
+            "text": "核对 URDF、关节映射、MCAP、硬件配置和运行说明的版本。",
+            "agent": "sophimotion",
+            "skill": "release-notes"
+          },
+          {
+            "title": "验证话题",
+            "text": "比较目标与反馈的关节名、单位、时间范围和 TF 方向。",
+            "agent": "sophimotion",
+            "skill": "pre-mortem"
+          },
+          {
+            "title": "复现异常",
+            "text": "重放一条完成任务及一条故障轨迹，核查停止原因与最后有效状态。",
+            "agent": "sophimotion",
+            "skill": "test-scenarios"
           }
         ],
         "owner": "",
@@ -578,6 +1242,21 @@
     ]
   },
   "branches": {
+    "K": {
+      "enabled": true,
+      "source": "M03",
+      "target": "M04"
+    },
+    "B": {
+      "enabled": true,
+      "source": "M03",
+      "target": "M04"
+    },
+    "A": {
+      "enabled": true,
+      "source": "M03",
+      "target": "M04"
+    },
     "E": {
       "enabled": true,
       "source": "M02",

@@ -1,0 +1,88 @@
+{
+  "week": "15",
+  "slug": "interface",
+  "title": "界面与应用编程",
+  "english": "Interface and Application Programming",
+  "question": "操作员怎样看出界面请求、仿真状态与真实设备反馈的区别？",
+  "nodes": [
+    "B05",
+    "A05",
+    "M04"
+  ],
+  "keywords": [
+    "Web",
+    "串口",
+    "遥操",
+    "界面",
+    "数据可视化"
+  ],
+  "project": {
+    "steps": [
+      "为选择主控、断开线芯、恢复连接、启动仿真分别定义按钮状态、数据来源与反馈文案。",
+      "从遥操切回接线页，更换板型并检查引脚和程序预览。断开必需线芯，确认无法下载旧配置。"
+    ],
+    "deliverable": "界面状态矩阵.csv",
+    "check": "操作者无需读代码即可判断当前是离线、仿真运行、配置失效还是已收到硬件反馈。",
+    "path": "web/src/wirePanel.jsx",
+    "route": "#teleop/research/A13_printing",
+    "label": "键鼠遥操"
+  },
+  "sources": [
+    {
+      "id": "fab-ning15",
+      "collection": "fab",
+      "type": "student",
+      "course": "Chaihuo",
+      "year": 2026,
+      "author": "Ning Zhang",
+      "original_week": 15,
+      "original_title": "15. Interface and Application Programming",
+      "url": "https://fabacademy.org/2026/labs/chaihuo/students/ning-zhang/assignments/week15.html",
+      "title": "为机械臂灯做浏览器界面",
+      "note": "把灯光和舵机原型的控制入口放进 Web 页面，描述界面设计与设备交互过程。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "fab-jose14",
+      "collection": "fab",
+      "type": "student",
+      "course": "Puebla",
+      "year": 2025,
+      "author": "Jose Carlos Matanzo Perez",
+      "original_week": 14,
+      "original_title": "14. Interface and Application Programming",
+      "url": "https://fabacademy.org/2025/labs/puebla/students/josecarlos-matanzo/assignments/week14.html",
+      "title": "从操作面板到串口命令",
+      "note": "把 LED、舵机和步进电机操作编码成结构化指令，记录串口访问受限时的调试过程。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-kye13",
+      "collection": "mit",
+      "type": "student",
+      "course": "MAS.863",
+      "year": 2024,
+      "author": "Kye Shimizu",
+      "original_week": 13,
+      "original_title": "HTMAAA Week 13 / Application Week",
+      "url": "https://fab.cba.mit.edu/classes/863.24/people/KyeShimizu/posts/week13/",
+      "title": "用界面组织 OSC 控制",
+      "note": "围绕小组项目搭建应用界面，尝试把此前的 OSC 操作整理成可交互入口。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-chi13",
+      "collection": "mit",
+      "type": "student",
+      "course": "MAS.863",
+      "year": 2024,
+      "author": "Chiun Lee",
+      "original_week": 13,
+      "original_title": "HTMAA 2024 Chiun Lee · Week 13",
+      "url": "https://fab.cba.mit.edu/classes/863.24/people/ChiunLee/week13.html",
+      "title": "把摇杆动作映射到应用",
+      "note": "用连接到 XIAO RP2040 的摇杆提供方向输入，展示物理操作与屏幕反馈的联动。",
+      "checked": "2026-12-27"
+    }
+  ]
+}

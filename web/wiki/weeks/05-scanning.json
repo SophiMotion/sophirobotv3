@@ -1,0 +1,75 @@
+{
+  "week": "05",
+  "slug": "scanning",
+  "title": "3D 扫描与打印",
+  "english": "3D Scanning and Printing",
+  "question": "如何在保持打印机原装的前提下拟合夹爪和门把手？",
+  "nodes": [
+    "K03",
+    "K04",
+    "K05",
+    "A01"
+  ],
+  "keywords": [
+    "3D打印",
+    "扫描",
+    "打印板",
+    "间隙",
+    "碰撞体"
+  ],
+  "project": {
+    "steps": [
+      "用实际把手与板边的可测尺寸约束扫描模型，将视觉网格和仿真碰撞体分开保存。",
+      "打印带不同间隙的指尖试件，对照开门圆弧与板面抽出方向逐帧检查。"
+    ],
+    "deliverable": "指尖间隙表.csv",
+    "check": "标清扫描缺失区域，门把手接触点与板边接触点可在同一坐标系复核。",
+    "path": "web/src/printGeometry.js",
+    "route": "#sim/research/A13_printing",
+    "label": "打印工位"
+  },
+  "sources": [
+    {
+      "id": "fab-ning5",
+      "collection": "fab",
+      "type": "student",
+      "course": "Chaihuo",
+      "year": 2026,
+      "author": "Ning Zhang",
+      "original_week": 5,
+      "original_title": "5. 3D Scanning and Printing",
+      "url": "https://fabacademy.org/2026/labs/chaihuo/students/ning-zhang/assignments/week05.html",
+      "title": "活动铰链与扫描跟踪",
+      "note": "设计带铰链的盒体并打印，用 Revopoint 扫描椅子，记录跟踪起点和光照条件。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "fab-jose5",
+      "collection": "fab",
+      "type": "student",
+      "course": "Puebla",
+      "year": 2025,
+      "author": "Jose Carlos Matanzo Perez",
+      "original_week": 5,
+      "original_title": "05. 3D Scanning and Printing",
+      "url": "https://fabacademy.org/2025/labs/puebla/students/josecarlos-matanzo/assignments/week05.html",
+      "title": "扫描与可动打印件",
+      "note": "将实物扫描和陀螺仪模型打印并列记录，附有可回到原始几何的 SolidWorks 文件。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-kye4",
+      "collection": "mit",
+      "type": "student",
+      "course": "MAS.863",
+      "year": 2024,
+      "author": "Kye Shimizu",
+      "original_week": 4,
+      "original_title": "HTMAAA Week 4 / 3D Scanning and Printing",
+      "url": "https://fab.cba.mit.edu/classes/863.24/people/KyeShimizu/posts/week4/",
+      "title": "打印机成形能力测试",
+      "note": "记录悬垂等打印测试，将打印机的实际表现与可制造几何联系起来。",
+      "checked": "2026-12-27"
+    }
+  ]
+}

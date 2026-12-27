@@ -1,0 +1,78 @@
+{
+  "week": "11",
+  "slug": "networking",
+  "title": "网络与通信",
+  "english": "Networking and Communications",
+  "question": "怎样区分双臂同号节点、升降驱动掉线和传感器延迟？",
+  "nodes": [
+    "B04",
+    "B03",
+    "B05",
+    "A05"
+  ],
+  "keywords": [
+    "CAN",
+    "RS485",
+    "USB",
+    "CDC",
+    "I2C",
+    "ESP-NOW",
+    "ROS",
+    "2"
+  ],
+  "project": {
+    "steps": [
+      "为每条消息标注物理接口、逻辑总线、协议、节点和时间基准，建立接收记录到设备的反向索引。",
+      "在虚拟接线中分别断开左右 CAN，注入同通道重复 ID，用上位机日志核对故障范围。"
+    ],
+    "deliverable": "通信与信号表.csv",
+    "check": "节点号在相应总线内无冲突，掉线定位到正确支路并能复现恢复过程。",
+    "path": "web/src/terminals.js",
+    "route": "#wiring/research/A13_printing/graph",
+    "label": "拖拽配线"
+  },
+  "sources": [
+    {
+      "id": "fab-ning11",
+      "collection": "fab",
+      "type": "student",
+      "course": "Chaihuo",
+      "year": 2026,
+      "author": "Ning Zhang",
+      "original_week": 11,
+      "original_title": "11. Networking and Communications",
+      "url": "https://fabacademy.org/2026/labs/chaihuo/students/ning-zhang/assignments/week11.html",
+      "title": "分离采集端与执行端",
+      "note": "用 ESP-NOW 将 C3 端的超声输入传给 S3 端的舵机，形成两个独立设备之间的数据链。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "fab-jose11",
+      "collection": "fab",
+      "type": "student",
+      "course": "Puebla",
+      "year": 2025,
+      "author": "Jose Carlos Matanzo Perez",
+      "original_week": 11,
+      "original_title": "11. Networking and Communications",
+      "url": "https://fabacademy.org/2025/labs/puebla/students/josecarlos-matanzo/assignments/week11.html",
+      "title": "改版双板 I²C 通信",
+      "note": "第三版板卡用于双板通信，记录主从程序、接收回调和 I²C 信号脚的匹配。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-kye12",
+      "collection": "mit",
+      "type": "student",
+      "course": "MAS.863",
+      "year": 2024,
+      "author": "Kye Shimizu",
+      "original_week": 12,
+      "original_title": "HTMAAA Week 12 / Networking Week",
+      "url": "https://fab.cba.mit.edu/classes/863.24/people/KyeShimizu/posts/week12/",
+      "title": "网络指令和方向控制",
+      "note": "复用先前的电机程序，用 OSC 消息区分左右运动，展示网络命令和物理动作的对应。",
+      "checked": "2026-12-27"
+    }
+  ]
+}

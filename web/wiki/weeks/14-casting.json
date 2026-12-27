@@ -1,0 +1,74 @@
+{
+  "week": "14",
+  "slug": "casting",
+  "title": "制模与浇注",
+  "english": "Molding and Casting",
+  "question": "夹爪指垫怎样在小批试制中保留几何和材料差异？",
+  "nodes": [
+    "K03",
+    "K04",
+    "P02"
+  ],
+  "keywords": [
+    "指垫",
+    "模具",
+    "硅胶",
+    "浇注",
+    "脱模"
+  ],
+  "project": {
+    "steps": [
+      "从门把手与板边两种接触形状出发，为指垫样件编号，记录厚度、表面和定位结构。",
+      "在相同夹持条件下比较位移、压痕和释放残留，并把批次、缺陷照片与模具版本关联。"
+    ],
+    "deliverable": "指垫试样对照.csv",
+    "check": "能区分几何、工艺与材料批次造成的差异，实测前不写入已验证摩擦系数。",
+    "path": "web/src/printGeometry.js",
+    "route": "#sim/research/A13_printing",
+    "label": "抓取工位"
+  },
+  "sources": [
+    {
+      "id": "fab-ning14",
+      "collection": "fab",
+      "type": "student",
+      "course": "Chaihuo",
+      "year": 2026,
+      "author": "Ning Zhang",
+      "original_week": 14,
+      "original_title": "14. Mold and Casting",
+      "url": "https://fabacademy.org/2026/labs/chaihuo/students/ning-zhang/assignments/week14.html",
+      "title": "打印母模再翻制",
+      "note": "用 Fusion 360 设计徽章，导出 STL 打印母模，讨论打印和铣削母模的差异。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "fab-jose13",
+      "collection": "fab",
+      "type": "student",
+      "course": "Puebla",
+      "year": 2025,
+      "author": "Jose Carlos Matanzo Perez",
+      "original_week": 13,
+      "original_title": "13. Molding and Casting",
+      "url": "https://fabacademy.org/2025/labs/puebla/students/josecarlos-matanzo/assignments/week13.html",
+      "title": "两片模具的定位问题",
+      "note": "以棋子模具复盘导向特征方向、铣刀选择和硅胶浇注中的气泡问题。",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mit-kye7",
+      "collection": "mit",
+      "type": "student",
+      "course": "MAS.863",
+      "year": 2024,
+      "author": "Kye Shimizu",
+      "original_week": 7,
+      "original_title": "HTMAAA Week 7 / Molding and Casting",
+      "url": "https://fab.cba.mit.edu/classes/863.24/people/KyeShimizu/posts/week7/",
+      "title": "从刀路准备到翻模",
+      "note": "记录模型和模具文件处理、CNC 准备与翻模试验，区分已尝试和未完成的工艺。",
+      "checked": "2026-12-27"
+    }
+  ]
+}

@@ -1323,3 +1323,26 @@ details > p {
     gap: 6px;
   }
 }
+
+/* Six desktop lanes share fixed-height nodes and edge routing gutters. */
+#world .lane {
+  display:grid;
+  grid-template-columns:5px 1fr;
+  gap:4px 10px;
+  padding:8px 4px;
+  width:123px;
+  text-align:left;
+  line-height:1.15;
+  color:var(--accent);
+}
+#world .lane i {grid-row:span 2;width:5px;height:42px}
+#world .lane span {margin:0;font:inherit;font-size:14px;font-weight:500}
+#world .node {padding:9px 12px 11px;border-radius:10px}
+#world .nodehead {font-size:15px;color:var(--accent);font-weight:650}
+#world .nodehead small {margin-left:auto;font-size:14px;font-weight:500}
+#world .nodeagent {display:none}
+#world .node strong {font-size:19px}
+#world .iconbox {width:31px;height:29px}
+.wikiLinks {display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.wikiLinks a {font-size:13px;color:var(--blue);background:#eef4ff;padding:6px 9px;border-radius:5px;text-decoration:none}
+.wikiLinks a:hover {background:#dce9ff}
